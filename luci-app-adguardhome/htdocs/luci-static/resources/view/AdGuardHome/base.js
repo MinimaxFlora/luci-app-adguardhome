@@ -187,16 +187,6 @@ var UpdateCore = form.DummyValue.extend({
 
 		var nodes = [ updateBtn, forceBtn ];
 
-		if (this.info && !this.info.configExists) {
-			nodes.push(E('button', {
-				'class': 'btn cbi-button cbi-button-apply',
-				'id': 'to_configpage',
-				'click': function() {
-					location.href = L.url('admin', 'services', 'adguardhome', 'manual');
-				}
-			}, [ _('Fast config') ]));
-		}
-
 		nodes.push(logView);
 
 		/* 页面刷新时若仍有更新在跑（或上次失败留有标记），恢复进度显示 */
@@ -407,7 +397,6 @@ return view.extend({
 		o.default = 'latest';
 
 		o = s.taboption('basic', UpdateCore, 'restart', _('Upgrade Core'));
-		o.info = info;
 		o.rmempty = true;
 		o.write = function() {};
 		o.remove = function() {};

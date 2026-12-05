@@ -197,10 +197,6 @@ msgstr ""
 msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
 msgstr ""
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:239
-msgid "Fast config"
-msgstr ""
-
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:492
 msgid "filters"
 msgstr ""

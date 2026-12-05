@@ -211,10 +211,6 @@ msgstr "启用"
 msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
 msgstr "输入新密码，点『载入计算模块』，再点『计算』，最后保存并应用"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:239
-msgid "Fast config"
-msgstr "快速配置"
-
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:492
 msgid "filters"
 msgstr "过滤器"
