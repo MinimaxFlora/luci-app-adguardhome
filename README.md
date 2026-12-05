@@ -185,6 +185,9 @@ msgfmt --check -o /dev/null po/zh_Hans/adguardhome.po
   新版选项（`update_url` 等）不会自动出现。现在的 `uci-defaults` 和 postinst 会自动补齐缺失项。
 - **GFW 列表添加失败？** 需要能访问 `cdn.jsdelivr.net`；IPSET 模式还需要 `ipset` 包。
 - **日志页空白？** 日志文件为空或路径未配置；日志超过 200KB 时页面只加载末尾部分。
+- **升级后界面还是旧样子 / 报“没有配置文件 没有核心”？** LuCI 的静态资源版本号来自主题
+  （`?v=1.4.1`），本包更新不会改变它，浏览器可能仍在用缓存的旧 JS。按 `Ctrl+F5` 强制刷新
+  一次即可；标签页里一直开着的旧页面也需要刷新。
 
 ---
 
