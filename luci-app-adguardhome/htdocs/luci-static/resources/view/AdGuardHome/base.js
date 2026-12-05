@@ -403,8 +403,7 @@ return view.extend({
 		o.description = _('Current core version:') +
 			'<strong><font id="updateversion" color="green">' + info.versionStr + '</font></strong>';
 
-		o = s.taboption('basic', form.ListValue, 'redirect', _('Redirect mode'),
-			_('AdGuardHome DNS port:') + ' <b>' + info.dnsPort + '</b>');
+		o = s.taboption('basic', form.ListValue, 'redirect', _('Redirect mode'));
 		o.value('none', _('none'));
 		o.value('dnsmasq-upstream', _('Run as dnsmasq upstream server'));
 		o.value('redirect', _('Redirect 53 port to AdGuardHome'));
@@ -462,12 +461,6 @@ return view.extend({
 
 		o = s.taboption('core', form.Flag, 'verbose', _('Verbose log'));
 		o.default = '0';
-		o.rmempty = true;
-
-		o = s.taboption('core', form.Value, 'update_mirror', _('Download mirror (optional)'),
-			_('Space separated prefixes prepended to the GitHub download URL, e.g. https://gh-proxy.com/ . Leave empty to use the built-in list.'));
-		o.placeholder = 'https://gh-proxy.com/ https://ghfast.top/ https://gh-proxy.net/';
-		o.datatype = 'string';
 		o.rmempty = true;
 
 		/* 其它设置 */

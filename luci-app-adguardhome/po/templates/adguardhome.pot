@@ -37,10 +37,6 @@ msgstr ""
 msgid "AdGuardHome config path"
 msgstr ""
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
-msgid "AdGuardHome DNS port:"
-msgstr ""
-
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:424
 msgid "AdGuardHome redirect mode"
 msgstr ""
@@ -183,10 +179,6 @@ msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:192
 msgid "download log"
-msgstr ""
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
-msgid "Download mirror (optional)"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:403
@@ -382,10 +374,6 @@ msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:489
 msgid "sessions.db"
-msgstr ""
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
-msgid "Space separated prefixes prepended to the GitHub download URL, e.g. https://gh-proxy.com/ . Leave empty to use the built-in list."
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:438

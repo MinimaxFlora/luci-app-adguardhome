@@ -47,10 +47,6 @@ msgstr "AdGuardHome 执行文件路径 如果没有执行文件将自动下载"
 msgid "AdGuardHome config path"
 msgstr "AdGuardHome 配置文件路径"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
-msgid "AdGuardHome DNS port:"
-msgstr "AdGuardHome DNS 端口："
-
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:424
 msgid "AdGuardHome redirect mode"
 msgstr "AdGuardHome 重定向模式"
@@ -198,10 +194,6 @@ msgstr "删除日志"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:192
 msgid "download log"
 msgstr "下载日志"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
-msgid "Download mirror (optional)"
-msgstr "下载加速站（可选）"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:403
 msgid "Enable"
@@ -397,10 +389,6 @@ msgstr "运行日志路径"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:489
 msgid "sessions.db"
 msgstr "sessions.db"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
-msgid "Space separated prefixes prepended to the GitHub download URL, e.g. https://gh-proxy.com/ . Leave empty to use the built-in list."
-msgstr "多个前缀用空格分隔，会拼在 GitHub 下载地址前（例如 https://gh-proxy.com/）；留空使用内置加速站列表。"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:438
 msgid "Start up only when the network is normal"
