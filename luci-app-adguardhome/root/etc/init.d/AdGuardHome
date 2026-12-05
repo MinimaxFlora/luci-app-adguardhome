@@ -430,7 +430,20 @@ start_service() {
 		exit 0
 	fi
 	config_get httpport $CONFIGURATION httpport 3000
-	local ADDITIONAL_ARGS=" -c $configpath -w $workdir -p $httpport --no-check-update"
+	# AdGuardHome 1.x 已废弃 -p（启动时会打印 WARNING 且不生效），
+	# 管理端口以 yaml 的 http.address 为准；这里把 UCI 的 httpport 同步进 yaml，
+	# 保证「网页管理端口」这个设置仍然有效。
+	if [ -f "$configpath" ]; then
+		local http_addr cur_port host
+		http_addr=$(config_editor "http.address" "" "$configpath" "1")
+		cur_port=${http_addr##*:}
+		if [ -n "$http_addr" ] && [ "$cur_port" != "$httpport" ]; then
+			host=${http_addr%:*}
+			[ -n "$host" ] || host="0.0.0.0"
+			config_editor "http.address" "$host:$httpport" "$configpath"
+		fi
+	fi
+	local ADDITIONAL_ARGS=" -c $configpath -w $workdir --no-check-update"
 	config_get logfile $CONFIGURATION logfile ""
 	if [ -n "$logfile" ]; then
 		ADDITIONAL_ARGS="$ADDITIONAL_ARGS -l $logfile"
