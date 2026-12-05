@@ -37,18 +37,24 @@ msgstr ""
 msgid "AdGuardHome config path"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "AdGuardHome DNS port:"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:424
 msgid "AdGuardHome redirect mode"
 msgstr ""
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:475
-msgid ""
-"AdGuardHome runtime Log file if 'syslog': write to system log;if empty "
-"no log"
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:468
 msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Apply GFW list now"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:526
@@ -125,12 +131,20 @@ msgstr ""
 msgid "Config Path"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Configuration check failed"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:486
 msgid "core bin"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:399
 msgid "Core Config"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "core error"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:413
@@ -147,6 +161,10 @@ msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:420
 msgid "Current core version:"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Currently active:"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:531
@@ -167,8 +185,16 @@ msgstr ""
 msgid "download log"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Download mirror (optional)"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:403
 msgid "Enable"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:239
@@ -183,10 +209,12 @@ msgstr ""
 msgid "Force update"
 msgstr ""
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:359
-msgid ""
-"Free and open source, powerful network-wide ads & trackers blocking DNS "
-"server."
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "GFW list mode"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:582
@@ -195,6 +223,10 @@ msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:581
 msgid "Gfwlist upstream dns server"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "IPSET split"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:308
@@ -267,12 +299,24 @@ msgstr ""
 msgid "NOT RUNNING"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Only used in Upstream DNS split mode"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:375
 msgid "Open Web Interface"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:400
 msgid "Other Config"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Path is a directory:"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Path is a file:"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:200
@@ -303,6 +347,10 @@ msgstr ""
 msgid "Redirect 53 port to AdGuardHome"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Redirect mode"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:371
 msgid "Redirected"
 msgstr ""
@@ -316,12 +364,20 @@ msgstr ""
 msgid "reverse"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "rules"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:426
 msgid "Run as dnsmasq upstream server"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:370
 msgid "RUNNING"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Runs in background using the saved mode; list refresh needs network access"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:474
@@ -332,12 +388,24 @@ msgstr ""
 msgid "sessions.db"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Space separated prefixes prepended to the GitHub download URL, e.g. https://gh-proxy.com/ . Leave empty to use the built-in list."
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:438
 msgid "Start up only when the network is normal"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:490
 msgid "stats.db"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Sync"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Syncing..."
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:456
@@ -353,11 +421,19 @@ msgid "Update core version"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:183
+msgid "Update failed"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:183
 msgid "Updated"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:418
 msgid "Upgrade Core"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Upstream DNS split"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:428

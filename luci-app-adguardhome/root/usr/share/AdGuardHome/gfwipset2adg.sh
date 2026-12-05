@@ -1,5 +1,29 @@
 #!/bin/sh
 PATH="/usr/sbin:/usr/bin:/sbin:/bin"
+
+GFW_URL="https://cdn.jsdelivr.net/gh/gfwlist/gfwlist/gfwlist.txt"
+
+# 同 gfw2adg.sh：wget-ssl 包只提供 `wget` 命令；base64 可能未编译进 BusyBox。
+fetch_gfwlist(){
+	if command -v wget >/dev/null 2>&1; then
+		wget -q --no-check-certificate -O /tmp/gfwlist.b64 "$GFW_URL" || return 1
+	elif command -v curl >/dev/null 2>&1; then
+		curl -sSL --connect-timeout 10 -o /tmp/gfwlist.b64 "$GFW_URL" || return 1
+	else
+		echo "未安装 wget 或 curl, 无法下载 gfwlist" >&2
+		return 1
+	fi
+	if command -v base64 >/dev/null 2>&1; then
+		base64 -d /tmp/gfwlist.b64 > /tmp/gfwlist.txt || return 1
+	elif command -v openssl >/dev/null 2>&1; then
+		openssl base64 -d -A -in /tmp/gfwlist.b64 -out /tmp/gfwlist.txt || return 1
+	else
+		echo "缺少 base64/openssl, 无法解码 gfwlist, 请安装 coreutils-base64" >&2
+		return 1
+	fi
+	[ -s /tmp/gfwlist.txt ] || { echo "gfwlist 下载或解码失败" >&2; return 1; }
+}
+
 mkdir -p "/etc/AdGuardHome"
 checkmd5(){
 local nowmd5=$(md5sum /tmp/adguard.list 2>/dev/null)
@@ -27,7 +51,7 @@ if [ ! -f "$configpath" ]; then
 	echo "please make a config first"
 	exit 1
 fi
-wget-ssl --no-check-certificate https://cdn.jsdelivr.net/gh/gfwlist/gfwlist/gfwlist.txt -O- | base64 -d > /tmp/gfwlist.txt
+fetch_gfwlist || exit 1
 cat /tmp/gfwlist.txt | awk -v upst="$gfwupstream" 'BEGIN{getline;}{
 s1=substr($0,1,1);
 if (s1=="!")

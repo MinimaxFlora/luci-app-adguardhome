@@ -103,7 +103,7 @@ isrunning(){
 _isrunning(){
 	config_get binpath $CONFIGURATION binpath "/usr/bin/AdGuardHome"
 	[ ! -f "$binpath" ] && return 2
-	pgrep $binpath 2>&1 >/dev/null && return 0
+	pgrep -f "$binpath" >/dev/null 2>&1 && return 0
 	return 1
 }
 
@@ -349,10 +349,12 @@ backup() {
 
 _add_upprotect_file()
 {
-	local file="$1"
-	# Expand variables in the file path
-	local expanded_file=$(eval echo "$file")
-	echo "$expanded_file" >> /lib/upgrade/keep.d/luci-app-adguardhome
+	# 一个配置项里可能存在空格分隔的旧格式，逐个展开成真实路径
+	local one expanded
+	for one in $1; do
+		expanded=$(eval echo "$one")
+		[ -n "$expanded" ] && echo "$expanded" >> /lib/upgrade/keep.d/luci-app-adguardhome
+	done
 }
 start_service() {
 	# Reading config
@@ -405,18 +407,17 @@ start_service() {
 	fi
 
 	# hack to save config file when upgrade system
+	# 注意：_add_upprotect_file 里的 $binpath / $logfile 展开依赖这些变量，
+	# 必须在调用之前取好，否则会展开成空串而被丢掉。
+	config_get binpath $CONFIGURATION binpath "/usr/bin/AdGuardHome"
+	config_get logfile $CONFIGURATION logfile ""
+	config_get workdir $CONFIGURATION workdir "/etc/AdGuardHome"
 	config_get upprotect $CONFIGURATION upprotect ""
 	if [ -n "$upprotect" ]; then
-		# Handle both old MultiValue format (space-separated) and new DynamicList format
-		if echo "$upprotect" | grep -q " "; then
-			# Old format: space-separated values
-			eval upprotect=${upprotect// /\\\\n}
-			echo -e "$upprotect">/lib/upgrade/keep.d/luci-app-adguardhome
-		else
-			echo -n > /lib/upgrade/keep.d/luci-app-adguardhome
-			# New format: UCI list, get all values
-			config_list_foreach $CONFIGURATION upprotect _add_upprotect_file
-		fi
+		mkdir -p /lib/upgrade/keep.d
+		echo -n > /lib/upgrade/keep.d/luci-app-adguardhome
+		config_list_foreach $CONFIGURATION upprotect _add_upprotect_file
+		sort -u /lib/upgrade/keep.d/luci-app-adguardhome -o /lib/upgrade/keep.d/luci-app-adguardhome
 	fi
 
 
@@ -451,7 +452,9 @@ start_service() {
 	procd_set_param file "$configpath" "/etc/hosts" "/etc/config/AdGuardHome"
 	procd_close_instance
 	if [ -f "$configpath" ]; then
-        (sleep 5 && _do_redirect 1) &
+		# 同步执行：旧实现在 5 秒后再 _do_redirect 1，连续 reload 时会与
+		# 下一次 _do_redirect 0 抢跑，导致防火墙/dnsmasq 状态与配置不一致。
+		_do_redirect 1
 	else
 		_do_redirect 0
 		config_get "redirect" $CONFIGURATION "redirect" "none"
@@ -477,6 +480,34 @@ reload_service()
 	# 一定能触发 reload_service(若用 procd_kill 删除服务,procd 里
 	# 没有该服务,config.change 不再触发 reload,启用后无法启动)。
 	start
+	# UCI 里的 gfwmode 与实际配置文件不一致时,在后台补齐(下载 gfwlist 可能较慢)
+	sync_gfw_mode
+}
+
+# 让配置里的 gfwmode 成为唯一事实来源: 改了模式保存并应用后自动落地。
+sync_gfw_mode()
+{
+	config_load "${CONFIGURATION}"
+	config_get mode "$CONFIGURATION" gfwmode "none"
+	config_get configpath "$CONFIGURATION" configpath "/etc/AdGuardHome.yaml"
+	[ -n "$mode" ] || mode=none
+	[ -f "$configpath" ] || return 0
+
+	local cur=none
+	if grep -q 'programaddstart' "$configpath" 2>/dev/null; then
+		cur=upstream
+	elif grep -qE 'ipset_file:[[:space:]]*"?/etc/AdGuardHome/ipset\.txt' "$configpath" 2>/dev/null; then
+		cur=ipset
+	fi
+
+	[ "$cur" = "$mode" ] && return 0
+	echo "GFW 模式: $cur -> $mode, 后台同步中"
+	# 注意：rc.common 在调用 init 命令前会 flock 一个 fd 并一直持有。
+	# 后台子进程必须关闭该 fd，否则它会继承锁、再调用 `init reload` 时
+	# 等自己持有的锁 —— 死锁。GFWMODE_NO_RELOAD 让 gfwmode.sh 不再自己 reload，
+	# 由这里返回后 procd 的 config.change 或下一次 reload 完成。
+	( exec 1000>&- 2>/dev/null
+	  GFWMODE_NO_RELOAD=1 /usr/share/AdGuardHome/gfwmode.sh "$mode" >/tmp/AdGuardHome_gfw.log 2>&1 & )
 }
 
 del_querylog(){
@@ -569,6 +600,7 @@ do_crontab(){
 	crontab_editor
 	[ "$cronreload" -gt 0 ] && /etc/init.d/cron restart
 	#[ "$commit" -gt 0 ] && uci commit AdGuardHome
+	return 0
 }
 
 crontab_editor(){

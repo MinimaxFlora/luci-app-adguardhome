@@ -5,49 +5,59 @@
 'require dom';
 'require poll';
 'require view';
+'require view.AdGuardHome.common as common';
 
-function sh(cmd, args) {
-	return fs.exec('/bin/sh', ['-c', cmd, '_'].concat(args || []));
+var FILES = common.FILES;
+
+function pad(n) {
+	return n < 10 ? '0' + n : n;
 }
 
-function fileExists(path) {
-	return sh('[ -e "$1" ]', [path]).then(function(res) {
-		return res.code === 0;
-	}).catch(function() { return false; });
+/*
+ * AdGuardHome 日志行形如 `2026/12/05 15:25:28.775341 [info] ...`，时间戳是 UTC。
+ * 解析时必须显式补 UTC，不能依赖 "2026/12/05 15:25:28 UTC" 这种非标准写法
+ * （V8 会得到 Invalid Date）。
+ */
+function parseLogTime(str, utc) {
+	var s = String(str).substring(0, 19).replace(/\//g, '-').replace(' ', 'T') + (utc ? 'Z' : '');
+	var dt = new Date(s);
+	return isNaN(dt.getTime()) ? null : dt;
 }
 
-function p(s) {
-	return s < 10 ? '0' + s : s;
+function formatLogTime(dt, utc) {
+	var Y = utc ? dt.getUTCFullYear() : dt.getFullYear();
+	var M = utc ? dt.getUTCMonth() : dt.getMonth();
+	var D = utc ? dt.getUTCDate() : dt.getDate();
+	var h = utc ? dt.getUTCHours() : dt.getHours();
+	var m = utc ? dt.getUTCMinutes() : dt.getMinutes();
+	var s = utc ? dt.getUTCSeconds() : dt.getSeconds();
+
+	return Y + '/' + pad(M + 1) + '/' + pad(D) + ' ' +
+		pad(h) + ':' + pad(m) + ':' + pad(s);
 }
 
-function line_tolocal(str) {
-	var strt = [];
-	str.trim().split('\n').forEach(function(v, i) {
-		var dt = new Date(v.substring(0, 19) + ' UTC');
-		if (dt != 'Invalid Date') {
-			strt[i] = dt.getFullYear() + '/' + p(dt.getMonth() + 1) + '/' + p(dt.getDate()) + ' ' +
-				p(dt.getHours()) + ':' + p(dt.getMinutes()) + ':' + p(dt.getSeconds()) + v.substring(19);
-		}
-		else {
-			strt[i] = v;
-		}
+function convertLog(str, fromUtc) {
+	return String(str).split('\n').map(function(line) {
+		var dt = parseLogTime(line, fromUtc);
+		return dt ? formatLogTime(dt, !fromUtc) + line.substring(19) : line;
 	});
-	return strt;
 }
 
-function line_toUTC(str) {
-	var strt = [];
-	str.trim().split('\n').forEach(function(v, i) {
-		var dt = new Date(v.substring(0, 19));
-		if (dt != 'Invalid Date') {
-			strt[i] = dt.getUTCFullYear() + '/' + p(dt.getUTCMonth() + 1) + '/' + p(dt.getUTCDate()) + ' ' +
-				p(dt.getUTCHours()) + ':' + p(dt.getUTCMinutes()) + ':' + p(dt.getUTCSeconds()) + v.substring(19);
-		}
-		else {
-			strt[i] = v;
-		}
-	});
-	return strt;
+function lineToLocal(str) {
+	return convertLog(str, true);
+}
+
+function lineToUTC(str) {
+	return convertLog(str, false);
+}
+
+function createAndDownloadFile(fileName, content) {
+	var aTag = document.createElement('a');
+	var blob = new Blob([ content ]);
+	aTag.download = fileName;
+	aTag.href = URL.createObjectURL(blob);
+	aTag.click();
+	URL.revokeObjectURL(blob);
 }
 
 return view.extend({
@@ -57,17 +67,18 @@ return view.extend({
 
 	render: function() {
 		var logfile = uci.get('AdGuardHome', 'AdGuardHome', 'logfile') || '';
-		var timereplace = (logfile != 'syslog' && logfile != '');
-		var pollcheck = (logfile != '');
+		var hasLog = (logfile !== '');
+		var timereplace = (logfile !== 'syslog' && hasLog);
 
 		var logPos = 0;
 		var isLogReverse = true;
-		var isUtc2Local = timereplace;
+		var reading = false;
+		var isLocalTime = timereplace;
 
 		var ta = E('textarea', {
 			'id': 'cbid.logview.1.conf',
 			'class': 'cbi-input-textarea',
-			'style': 'width: 100%;display:inline',
+			'style': 'width:100%;display:block',
 			'rows': '32',
 			'cols': '60',
 			'readonly': 'readonly'
@@ -75,60 +86,65 @@ return view.extend({
 
 		var reverseCb = E('input', {
 			'type': 'checkbox',
-			'name': 'NAME',
 			'value': 'reverse',
 			'style': 'vertical-align:middle;height:auto',
 			'checked': 'checked'
 		});
-
-		function reverselog() {
+		reverseCb.addEventListener('click', function() {
 			ta.value = ta.value.split('\n').reverse().join('\n');
 			isLogReverse = !isLogReverse;
+		});
+
+		var headerNodes = [ reverseCb, _('reverse') ];
+
+		if (timereplace) {
+			var localCb = E('input', {
+				'type': 'checkbox',
+				'value': 'localtime',
+				'style': 'vertical-align:middle;height:auto',
+				'checked': 'checked'
+			});
+			localCb.addEventListener('click', function() {
+				if (isLocalTime) {
+					ta.value = lineToUTC(ta.value).join('\n');
+					isLocalTime = false;
+				}
+				else {
+					ta.value = lineToLocal(ta.value).join('\n');
+					isLocalTime = true;
+				}
+			});
+			headerNodes.push(localCb, _('localtime'));
 		}
 
-		function chlogtime() {
-			if (isUtc2Local) {
-				ta.value = line_toUTC(ta.value).join('\n');
-				isUtc2Local = false;
-			}
-			else {
-				ta.value = line_tolocal(ta.value).join('\n');
-				isUtc2Local = true;
-			}
-		}
-
-		function createAndDownloadFile(fileName, content) {
-			var aTag = document.createElement('a');
-			var blob = new Blob([content]);
-			aTag.download = fileName;
-			aTag.href = URL.createObjectURL(blob);
-			aTag.click();
-			URL.revokeObjectURL(blob);
-		}
-
-		function downloadLog() {
-			var dt = new Date();
-			var timestamp = (dt.getMonth() + 1) + '-' + dt.getDate() + '-' + dt.getHours() + '_' + dt.getMinutes();
-			createAndDownloadFile('AdGuardHome' + timestamp + '.log', ta.value);
-		}
-
-		function delLog() {
-			var target = (logfile == 'syslog') ? '/tmp/AdGuardHometmp.log' : logfile;
+		var delBtn = E('button', { 'class': 'btn cbi-button cbi-button-reset' }, [ _('dellog') ]);
+		delBtn.addEventListener('click', function(ev) {
+			ev.preventDefault();
+			var target = (logfile === 'syslog') ? '/tmp/AdGuardHometmp.log' : logfile;
 			fs.write(target, '').then(function() {
 				ta.value = '';
-			});
-		}
+				logPos = 0;   /* 文件被截断，读取位置也要归零 */
+			}).catch(function() {});
+		});
 
-		function pollOnce() {
+		var dlBtn = E('button', { 'class': 'btn cbi-button' }, [ _('download log') ]);
+		dlBtn.addEventListener('click', function(ev) {
+			ev.preventDefault();
+			var dt = new Date();
+			var stamp = (dt.getMonth() + 1) + '-' + dt.getDate() + '-' + dt.getHours() + '_' + dt.getMinutes();
+			createAndDownloadFile('AdGuardHome' + stamp + '.log', ta.value);
+		});
+
+		function readLog() {
 			var target = logfile;
 			var pre = Promise.resolve();
 
-			if (logfile == 'syslog') {
+			if (logfile === 'syslog') {
 				target = '/tmp/AdGuardHometmp.log';
-				pre = fileExists('/var/run/AdGuardHomesyslog').then(function(exists) {
+				pre = common.fileExists('/var/run/AdGuardHomesyslog').then(function(exists) {
 					var start = exists
 						? Promise.resolve()
-						: sh('(/usr/share/AdGuardHome/getsyslog.sh &); sleep 1;');
+						: common.helper([ 'syslog-start' ]);
 
 					return start.then(function() {
 						return fs.write('/var/run/AdGuardHomesyslog', '1');
@@ -137,21 +153,32 @@ return view.extend({
 			}
 
 			return pre.then(function() {
-				return sh('tail -c +' + (logPos + 1) + ' "$1"', [target]);
+				/* 首次只读末尾 200KB。日志可能有几百 KB，一次性 tail 整个文件
+				 * 会超过 rpcd file.exec 的输出上限，页面反而一片空白。 */
+				if (logPos === 0) {
+					return common.helper([ 'log-size', target ]).then(function(r) {
+						var size = parseInt((r.stdout || '0').trim(), 10) || 0;
+						var n = Math.min(size, 200000);
+						logPos = size;
+						return common.helper([ 'log-tail', target, String(n) ]);
+					});
+				}
+
+				return common.helper([ 'log-since', target, String(logPos) ]).then(function(res) {
+					logPos += new TextEncoder().encode(res.stdout || '').length;
+					return res;
+				});
 			}).then(function(res) {
 				var data = res.stdout || '';
-				if (data == '')
+				if (data === '')
 					return;
 
-				logPos += data.length;
-
-				if (isUtc2Local) {
-					var lines = line_toUTC(data);
+				if (isLocalTime) {
+					var lines = lineToLocal(data);
 					if (isLogReverse)
 						ta.value = lines.reverse().join('\n') + ta.value;
 					else
 						ta.value += lines.join('\n');
-					ta.value = line_tolocal(ta.value).join('\n');
 				}
 				else {
 					if (isLogReverse)
@@ -162,47 +189,27 @@ return view.extend({
 			}).catch(function() {});
 		}
 
-		reverseCb.addEventListener('click', reverselog);
+		/* 防止两路轮询（例如页面重复渲染）同时读同一段日志，导致内容翻倍 */
+		function pollOnce() {
+			if (reading)
+				return Promise.resolve();
 
-		var localCb = null;
-		var headerNodes = [ reverseCb, _('reverse') ];
-
-		if (timereplace) {
-			localCb = E('input', {
-				'type': 'checkbox',
-				'name': 'NAME',
-				'value': 'localtime',
-				'style': 'vertical-align:middle;height:auto',
-				'checked': 'checked'
-			});
-			localCb.addEventListener('click', chlogtime);
-			headerNodes.push(localCb, _('localtime'), E('br'));
+			reading = true;
+			return readLog().finally(function() { reading = false; });
 		}
 
-		var delBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-apply',
-			'id': 'apply_update_button'
-		}, [ _('dellog') ]);
-		delBtn.addEventListener('click', delLog);
+		var nodes = [ E('div', {}, headerNodes.concat([ ta ])) ];
 
-		var dlBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-apply',
-			'style': 'display:inline'
-		}, [ _('download log') ]);
-		dlBtn.addEventListener('click', downloadLog);
-
-		if (pollcheck) {
-			pollOnce();
+		if (hasLog) {
+			nodes.push(delBtn, ' ', dlBtn);
+			/* poll.add 会立刻触发一次，不要再单独调用 pollOnce()：
+			 * 两次并发读会让 logPos 还没来得及更新，日志被重复显示一遍。 */
 			poll.add(L.bind(pollOnce, this), 3);
 		}
 		else {
 			ta.value = _('Please add log path in config to enable log');
 		}
 
-		return E('fieldset', { 'class': 'cbi-section' }, [
-			E('div', {}, headerNodes.concat([ ta ])),
-			delBtn,
-			dlBtn
-		]);
+		return E('fieldset', { 'class': 'cbi-section' }, nodes);
 	}
 });

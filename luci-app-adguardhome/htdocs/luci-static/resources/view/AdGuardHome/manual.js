@@ -4,16 +4,9 @@
 'require ui';
 'require form';
 'require view';
+'require view.AdGuardHome.common as common';
 
-function sh(cmd, args) {
-	return fs.exec('/bin/sh', ['-c', cmd, '_'].concat(args || []));
-}
-
-function fileExists(path) {
-	return sh('[ -e "$1" ]', [path]).then(function(res) {
-		return res.code === 0;
-	}).catch(function() { return false; });
-}
+var FILES = common.FILES;
 
 function loadScript(url) {
 	return new Promise(function(resolve, reject) {
@@ -40,36 +33,33 @@ function insertAfter(newNode, refNode) {
 }
 
 /*
- * Reproduces `gen_template_config()` from manual.lua / the controller's
- * `get_template_config()` action: reads the system nameservers and substitutes
- * the `#bootstrap_dns` / `#upstream_dns` markers in the shipped template.
+ * 用系统当前 nameserver 填充模板里的 #bootstrap_dns / #upstream_dns 占位。
+ * 生成的列表会去重，并保持 YAML 的 4 空格缩进（与 AdGuardHome 自身写法一致）。
  */
 async function genTemplateConfig() {
-	var d = '';
-	var file = '/tmp/resolv.conf.d/resolv.conf.auto';
+	var ns = [];
+	var resolvFile = '/tmp/resolv.conf.d/resolv.conf.auto';
 
-	if (!(await fileExists(file)))
-		file = '/tmp/resolv.conf.auto';
+	if (!(await common.fileExists(resolvFile)))
+		resolvFile = '/tmp/resolv.conf.auto';
 
-	try {
-		var resolv = await fs.read(file);
-		resolv.split('\n').forEach(function(line) {
-			var m = line.match(/^[^#]*nameserver\s+(\S+)$/);
-			if (m)
-				d += '  - ' + m[1] + '\n';
-		});
-	} catch (err) {}
+	var resolv = await common.readFile(resolvFile);
+	resolv.split('\n').forEach(function(line) {
+		var m = line.match(/^[^#]*nameserver\s+(\S+)$/);
+		if (m && ns.indexOf(m[1]) < 0)
+			ns.push(m[1]);
+	});
 
-	var tmpl = await fs.read('/usr/share/AdGuardHome/AdGuardHome_template.yaml');
-	var lines = tmpl.split('\n');
+	var block = ns.map(function(addr) { return '    - ' + addr; }).join('\n');
+	var tmpl = await common.readFile(common.FILES.template);
 	var out = [];
 
-	for (var i = 0; i < lines.length; i++) {
-		if (lines[i] == '#bootstrap_dns' || lines[i] == '#upstream_dns')
-			out.push(d.replace(/\n$/, ''));
+	tmpl.split('\n').forEach(function(line) {
+		if (line === '#bootstrap_dns' || line === '#upstream_dns')
+			out.push(block);
 		else
-			out.push(lines[i]);
-	}
+			out.push(line);
+	});
 
 	return out.join('\n');
 }
@@ -96,7 +86,7 @@ return view.extend({
 		var binpath = uci.get('AdGuardHome', 'AdGuardHome', 'binpath') || '/usr/bin/AdGuardHome';
 
 		function loadConfig() {
-			return fs.read('/tmp/AdGuardHometmpconfig.yaml').catch(function() {
+			return fs.read(common.FILES.tmpConfig).catch(function() {
 				return fs.read(configpath).catch(function() {
 					return genTemplateConfig();
 				});
@@ -104,7 +94,6 @@ return view.extend({
 		}
 
 		var m = new form.Map('AdGuardHome');
-
 		var s = m.section(form.NamedSection, 'AdGuardHome', 'AdGuardHome');
 
 		var o = s.option(form.TextValue, 'escconf');
@@ -116,44 +105,35 @@ return view.extend({
 		o.write = function(section_id, value) {
 			var norm = String(value).replace(/\r\n/g, '\n');
 
-			return fs.write('/tmp/AdGuardHometmpconfig.yaml', norm).then(function() {
-				function saveConfig() {
-					return sh('mv "$1" "$2"', ['/tmp/AdGuardHometmpconfig.yaml', configpath])
-						.then(function() {
-							return fs.exec('/etc/init.d/AdGuardHome', ['reload']);
-						});
+			return fs.write(common.FILES.tmpConfig, norm).then(function() {
+				function commit() {
+					return common.helper([ 'config-apply', common.FILES.tmpConfig, configpath ]);
 				}
 
-				return fileExists(binpath).then(function(exists) {
+				return common.fileExists(binpath).then(function(exists) {
 					if (!exists)
-						return saveConfig();
+						return commit();
 
-					return sh('"$1" -c /tmp/AdGuardHometmpconfig.yaml --check-config 2> /tmp/AdGuardHometest.log', [binpath])
-						.then(function(res) {
-							if (res.code !== 0) {
-								return fs.read('/tmp/AdGuardHometest.log').then(function(log) {
-									throw new Error(log || 'config check failed');
-								});
-							}
-							return saveConfig();
-						});
+					return common.helper([ 'check-config', binpath, common.FILES.tmpConfig ]).then(function(res) {
+						if (res.code !== 0) {
+							var msg = ((res.stderr || '') + (res.stdout || '')).trim() ||
+								_('Configuration check failed');
+							ui.addNotification(null, E('p', [ msg ]), 'error');
+							throw new Error(msg);
+						}
+						return commit();
+					});
 				});
 			});
 		};
 
+		/* 不再 fs.write(configpath, '')：那会在点“重置”时清空正式配置 */
 		o.remove = function() {
-			return fs.write(configpath, '');
+			return fs.remove(common.FILES.tmpConfig).catch(function() { return 0; });
 		};
 
 		return m.render().then(function(node) {
-			/*
-			 * CodeMirror must be initialized only after the form node has
-			 * been attached to the document. Doing it here (inside the
-			 * m.render() promise) is too early: the container is not yet
-			 * measurable, which renders as a black/empty panel until the
-			 * user clicks into it. Defer via requestAnimationFrame and force
-			 * a refresh once initialized.
-			 */
+			/* CodeMirror 必须在节点挂到文档之后再初始化，否则尺寸为 0 */
 			window.requestAnimationFrame(function() {
 				var uiel = o.getUIElement('AdGuardHome');
 				var ta = uiel ? uiel.node.firstElementChild : null;
@@ -177,6 +157,8 @@ return view.extend({
 				window.addEventListener('resize', function() { editor.refresh(); });
 				editor.refresh();
 
+				var container = ta.parentNode;
+
 				function useTemplate() {
 					genTemplateConfig().then(function(content) {
 						editor.setValue(content);
@@ -185,38 +167,38 @@ return view.extend({
 				}
 
 				function reloadConfig() {
-					fs.remove('/tmp/AdGuardHometmpconfig.yaml').then(function() {
+					fs.remove(common.FILES.tmpConfig).then(function() {
+						location.reload();
+					}).catch(function() {
 						location.reload();
 					});
 				}
 
-				var container = ta.parentNode;
-
-				fileExists('/tmp/AdGuardHometmpconfig.yaml').then(function(hasTmp) {
+				common.fileExists(common.FILES.tmpConfig).then(function(hasTmp) {
 					var nodes = [];
+
 					if (hasTmp) {
 						nodes.push(E('button', {
-							'id': 'apply_update_button',
 							'class': 'btn cbi-button cbi-button-apply',
 							'click': reloadConfig
 						}, [ _('Reload Config') ]));
 					}
+
 					nodes.push(E('button', {
-						'id': 'template_button',
-						'class': 'btn cbi-button cbi-button-apply',
+						'class': 'btn cbi-button',
 						'click': useTemplate
 					}, [ _('Use template') ]));
 
 					if (container)
-						insertAfter(E('div', {}, nodes), container);
+						insertAfter(E('div', { 'class': 'button-row' }, nodes), container);
 				});
 
-				// Display a previous config-check error, if any.
-				fileExists('/tmp/AdGuardHometmpconfig.yaml').then(function(hasTmp) {
+				common.fileExists(common.FILES.tmpConfig).then(function(hasTmp) {
 					if (!hasTmp)
 						return;
-					return fs.read('/tmp/AdGuardHometest.log').then(function(log) {
-						if (log && log.trim() != '' && container) {
+
+					return common.readFile('/tmp/AdGuardHometest.log').then(function(log) {
+						if (log.trim() !== '' && container) {
 							insertAfter(E('div', { 'class': 'cbi-section' }, [
 								E('textarea', {
 									'class': 'cbi-input-textarea',
@@ -225,10 +207,10 @@ return view.extend({
 								}, log)
 							]), container);
 						}
-					}).catch(function() {});
+					});
 				});
 
-				fileExists(binpath).then(function(exists) {
+				common.fileExists(binpath).then(function(exists) {
 					if (!exists && container) {
 						insertAfter(E('div', { 'class': 'cbi-value-description' },
 							_('WARNING!!! no bin found apply config will not be test')), container);
