@@ -55,6 +55,22 @@ async function getCoreInfo() {
 	var gfwSaved = uci.get('AdGuardHome', 'AdGuardHome', 'gfwmode') || '';
 	var gfwMode = gfwSaved || gfw.mode;
 
+	/* 下载加速：老配置没有 mirror 选项，按 update_mirror 反推 */
+	var mirror = uci.get('AdGuardHome', 'AdGuardHome', 'mirror') || '';
+	var um = uci.get('AdGuardHome', 'AdGuardHome', 'update_mirror') || '';
+	if (!mirror) {
+		if (!um)
+			mirror = 'auto';
+		else if (um === 'https://gh-proxy.com/')
+			mirror = 'gh-proxy';
+		else if (um === 'https://ghfast.top/')
+			mirror = 'ghfast';
+		else if (um === 'https://gh-proxy.net/')
+			mirror = 'gh-proxy.net';
+		else
+			mirror = 'custom';
+	}
+
 	return {
 		binpath: binpath,
 		configpath: configpath,
@@ -66,7 +82,8 @@ async function getCoreInfo() {
 		configExists: configExists,
 		dnsPort: dnsPort,
 		gfw: gfw,
-		gfwMode: gfwMode
+		gfwMode: gfwMode,
+		mirror: mirror
 	};
 }
 
@@ -462,6 +479,25 @@ return view.extend({
 		o = s.taboption('core', form.Flag, 'verbose', _('Verbose log'));
 		o.default = '0';
 		o.rmempty = true;
+
+		/* 下载加速：选择一个固定加速站，或自定义前缀列表。
+		 * 实际生效的仍是 update_mirror（脚本读它；为空表示直连 + 内置加速站）。 */
+		o = s.taboption('core', form.ListValue, 'mirror', _('Download acceleration'),
+			_('Preferred mirror first, then fall back to the built-in ones'));
+		o.value('auto', _('Auto (built-in mirrors)'));
+		o.value('gh-proxy', 'gh-proxy.com');
+		o.value('ghfast', 'ghfast.top');
+		o.value('gh-proxy.net', 'gh-proxy.net');
+		o.value('custom', _('Custom'));
+		o.default = info.mirror;
+		o.rmempty = false;
+
+		o = s.taboption('core', form.Value, 'update_mirror', _('Custom mirror prefixes'),
+			_('Space separated URL prefixes, e.g. https://gh-proxy.com/'));
+		o.placeholder = 'https://gh-proxy.com/ https://ghfast.top/';
+		o.datatype = 'string';
+		o.rmempty = true;
+		o.depends('mirror', 'custom');
 
 		/* 其它设置 */
 		o = s.taboption('other', form.DynamicList, 'upprotect', _('Keep files when system upgrade'));

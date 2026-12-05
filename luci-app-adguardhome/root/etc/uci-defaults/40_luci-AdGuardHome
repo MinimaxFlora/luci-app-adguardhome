@@ -34,6 +34,19 @@ if ! uci -q get AdGuardHome.AdGuardHome.gfwmode >/dev/null 2>&1; then
 	uci set AdGuardHome.AdGuardHome.gfwmode="$gfwmode"
 fi
 
+# 下载加速站：老配置没有 mirror，按 update_mirror 反推一个等价选项
+if ! uci -q get AdGuardHome.AdGuardHome.mirror >/dev/null 2>&1; then
+	um=$(uci -q get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+	case "$um" in
+	"")			mirror=auto ;;
+	"https://gh-proxy.com/")	mirror=gh-proxy ;;
+	"https://ghfast.top/")		mirror=ghfast ;;
+	"https://gh-proxy.net/")	mirror=gh-proxy.net ;;
+	*)			mirror=custom ;;
+	esac
+	uci set AdGuardHome.AdGuardHome.mirror="$mirror"
+fi
+
 uci -q commit AdGuardHome
 
 rm -f /tmp/luci-indexcache

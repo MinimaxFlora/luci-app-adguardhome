@@ -34,7 +34,7 @@
 | 🖥️ **状态总览** | 运行状态 / 重定向状态 / 一键打开 AdGuard Home Web 界面 |
 | ⚙️ **三页签设置** | 主要设置 / 内核设置 / 其它设置，全量 UCI 化 |
 | 🔄 **内核管理** | 一键更新 / 强制更新，实时输出日志；**GitHub 不可达时自动切换加速站** |
-| 🌐 **下载加速** | 直连失败后按内置加速站（gh-proxy / ghfast / gh-proxy.net）依次重试 |
+| 🌐 **下载加速** | 可选加速站（自动 / gh-proxy / ghfast / gh-proxy.net / 自定义），失败自动回退 |
 | 🔑 **密码管理** | 网页内 bcrypt 计算管理员密码，无需登录 AGH 后台 |
 | 📜 **日志查看** | 正序/逆序、UTC/本地时间、下载与清空；大日志只读末尾，不会卡死 |
 | 📝 **YAML 编辑器** | 内置 CodeMirror，保存前自动 `--check-config` 校验，校验失败不落盘 |
@@ -89,7 +89,9 @@ make package/luci-app-adguardhome/compile V=s
 
 - 版本号探测同样会回退：`api.github.com`（可能被匿名限流 403）→ `releases/latest` 跳转地址 → 各加速站；
 - 内置加速站：`https://gh-proxy.com/`、`https://ghfast.top/`、`https://gh-proxy.net/`；
-- 自定义（进阶，无界面）：`uci set AdGuardHome.AdGuardHome.update_mirror='https://你的镜像/'`，空格分隔多个前缀，留空用内置列表；
+- 界面「内核设置 → 下载加速」可选：自动（内置列表）/ gh-proxy.com / ghfast.top / gh-proxy.net / 自定义；
+  选中站点优先使用，失败会自动回退到其它内置站点；
+- 自定义前缀也可直接 `uci set AdGuardHome.AdGuardHome.update_mirror='https://你的镜像/'`（空格分隔多个）；
 
 - 下载后会校验文件体积与 tar 结构，错误页不会当成内核写入；
 - 自检（跳过直连，只验证加速链路）：`AGH_DL_SKIP_DIRECT=1 sh /usr/share/AdGuardHome/update_core.sh force`。
@@ -176,7 +178,7 @@ msgfmt --check -o /dev/null po/zh_Hans/adguardhome.po
 
 - **界面显示英文？** 未安装 `luci-i18n-adguardhome-zh-cn`。
 - **更新内核提示“无法获取版本号”？** GitHub API 被限流或 DNS 被污染；脚本会自动尝试加速站。
-  仍失败时可以设置 `update_mirror` 换镜像，或直接设置 `update_url`。
+  仍失败时可在「内核设置 → 下载加速」换一个站点，或设置 `update_mirror` / `update_url`。
 - **从旧版（Lua 版）升级后“更新内核”失败？** 旧 `/etc/config/AdGuardHome` 是 conffile，
   新版选项（`update_url` 等）不会自动出现。现在的 `uci-defaults` 和 postinst 会自动补齐缺失项。
 - **GFW 列表添加失败？** 需要能访问 `cdn.jsdelivr.net`；IPSET 模式还需要 `ipset` 包。

@@ -53,6 +53,10 @@ msgstr ""
 msgid "Apply GFW list now"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Auto (built-in mirrors)"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:526
 msgid "Auto update gfwlist and restart AdGuardHome"
 msgstr ""
@@ -163,6 +167,14 @@ msgstr ""
 msgid "Currently active:"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Custom"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Custom mirror prefixes"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:531
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:556
 msgid "Del"
@@ -175,6 +187,10 @@ msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:186
 msgid "dellog"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Download acceleration"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:192
@@ -319,6 +335,10 @@ msgstr ""
 msgid "Please save/apply"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:433
 msgid "Press load culculate model and culculate finally save/apply"
 msgstr ""
@@ -374,6 +394,10 @@ msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:489
 msgid "sessions.db"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:438

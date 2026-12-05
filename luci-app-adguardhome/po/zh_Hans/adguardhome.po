@@ -67,6 +67,10 @@ msgstr "AdGuardHome 工作目录包含规则，审计日志和数据库"
 msgid "Apply GFW list now"
 msgstr "立即应用 GFW 列表"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Auto (built-in mirrors)"
+msgstr "自动（内置加速站）"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:526
 msgid "Auto update gfwlist and restart AdGuardHome"
 msgstr "自动更新 GFW 列表并重启 AdGuardHome"
@@ -177,6 +181,14 @@ msgstr "当前核心版本:"
 msgid "Currently active:"
 msgstr "当前生效："
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Custom"
+msgstr "自定义"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Custom mirror prefixes"
+msgstr "自定义加速站前缀"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:531
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:556
 msgid "Del"
@@ -190,6 +202,10 @@ msgstr "删除 GFW 列表"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:186
 msgid "dellog"
 msgstr "删除日志"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Download acceleration"
+msgstr "下载加速"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:192
 msgid "download log"
@@ -333,6 +349,10 @@ msgstr "请在计划任务中修改时间和参数"
 msgid "Please save/apply"
 msgstr "请点击[保存/应用]"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "优先使用所选加速站，失败后自动回退其它内置站点"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:433
 msgid "Press load culculate model and culculate finally save/apply"
 msgstr "先输入你想要的密码，点击[载入计算模块]，然后点击[计算]，最后点击下方[保存&应用]"
@@ -389,6 +409,10 @@ msgstr "运行日志路径"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:489
 msgid "sessions.db"
 msgstr "sessions.db"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "多个 URL 前缀用空格分隔，例如 https://gh-proxy.com/"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:438
 msgid "Start up only when the network is normal"

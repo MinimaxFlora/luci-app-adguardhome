@@ -40,10 +40,24 @@ MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://ghfast.top/ https://gh-proxy.
 skip_direct=${AGH_DL_SKIP_DIRECT:-0}
 
 Get_Mirrors(){
-	local m
-	m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
-	[ -n "$m" ] || m="$MIRROR_LIST_DEFAULT"
-	echo "$m"
+	local mode m list
+	mode=$(uci get AdGuardHome.AdGuardHome.mirror 2>/dev/null)
+	case "$mode" in
+	gh-proxy)	list="https://gh-proxy.com/ $MIRROR_LIST_DEFAULT" ;;
+	ghfast)		list="https://ghfast.top/ $MIRROR_LIST_DEFAULT" ;;
+	gh-proxy.net)	list="https://gh-proxy.net/ $MIRROR_LIST_DEFAULT" ;;
+	custom)
+		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+		[ -n "$m" ] || m="$MIRROR_LIST_DEFAULT"
+		list="$m $MIRROR_LIST_DEFAULT"
+	;;
+	*)
+		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+		list="${m:-$MIRROR_LIST_DEFAULT}"
+	;;
+	esac
+	# 去重且保持顺序：所选站点优先，其余内置站点作为回退
+	echo "$list" | tr ' ' '\n' | awk 'NF && !seen[$0]++' | tr '\n' ' '
 }
 
 PIDFILE=/var/run/update_core.pid
@@ -90,7 +104,7 @@ Get_Cloud_Version(){
 				| sed -n 's#.*/tag/\(v[0-9][0-9.]*\).*#\1#p')"
 			[ -n "${ver}" ] && { echo "${ver}"; return; }
 		fi
-		for m in $(Get_Mirrors); do
+		for m in $(All_Mirrors); do
 			case "$m" in */) ;; *) m="$m/" ;; esac
 			ver="$(curl -sS --connect-timeout 8 --max-time 20 "${m}${core_api_url}" 2>/dev/null \
 				| grep -o '"tag_name"[^,]*' | head -n 1 | cut -d'"' -f4)"
@@ -108,7 +122,7 @@ Get_Cloud_Version(){
 		ver="$(wget -q -T 15 -O - "${core_release_url}" 2>/dev/null \
 			| grep -o '/releases/tag/v[0-9][0-9.]*' | head -n 1 | sed 's#.*/##')"
 		[ -n "${ver}" ] && { echo "${ver}"; return; }
-		for m in $(Get_Mirrors); do
+		for m in $(All_Mirrors); do
 			case "$m" in */) ;; *) m="$m/" ;; esac
 			ver="$(wget -q -T 10 -O - "${m}${core_api_url}" 2>/dev/null \
 				| grep -o '"tag_name"[^,]*' | head -n 1 | cut -d'"' -f4)"
@@ -117,6 +131,15 @@ Get_Cloud_Version(){
 	;;
 	esac
 	echo ""
+}
+
+# 版本探测用：内置加速站 + 自定义前缀。与“下载所选站点”无关，
+# 只要有一个能通就能拿到版本号；下载阶段才按用户选择走 Get_Mirrors。
+All_Mirrors(){
+	local m
+	echo "$MIRROR_LIST_DEFAULT"
+	m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+	[ -n "$m" ] && echo "$m"
 }
 
 # 依次尝试 直连 → 各加速站。成功返回 0 并把实际使用的 URL 写到 $2。
@@ -193,7 +216,7 @@ UPX_Compress(){
 		| sed -n 's#.*/tag/v\([0-9][0-9.]*\).*#\1#p')"
 	if [[ -z "${upx_latest_ver}" ]]; then
 		local m
-		for m in $(Get_Mirrors); do
+		for m in $(All_Mirrors); do
 			[ -n "$m" ] || continue
 			case "$m" in */) ;; *) m="$m/" ;; esac
 			upx_latest_ver="$(curl -sS -o /dev/null -w '%{url_effective}' -L \
