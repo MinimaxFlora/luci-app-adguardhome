@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a problem with luci-app-adguardhome
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail
+        as possible — it makes fixing the issue much faster.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Preliminary checks
+      options:
+        - label: I searched the existing issues and this problem has not been reported yet.
+          required: true
+        - label: I am using the latest release of the package.
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open LuCI -> Services -> AdGuard Home
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      description: "`apk info -v luci-app-adguardhome` or `opkg list-installed | grep adguardhome`"
+      placeholder: luci-app-adguardhome-1.1.3-r1
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware and LuCI version
+      description: "`cat /etc/openwrt_release` and the LuCI version shown in the footer"
+      placeholder: ImmortalWrt 24.10 / LuCI 24.10
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: Relevant output of `logread`, browser console errors, screenshots.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+    validations:
+      required: false

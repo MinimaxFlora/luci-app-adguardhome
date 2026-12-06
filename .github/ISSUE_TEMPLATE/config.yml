@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: AdGuard Home documentation
+    url: https://github.com/AdguardTeam/AdGuardHome/wiki
+    about: Configuration and usage of AdGuard Home itself.
+  - name: AdGuard Home issues
+    url: https://github.com/AdguardTeam/AdGuardHome/issues
+    about: Problems with the AdGuard Home core (not the LuCI interface).
+  - name: OpenWrt / LuCI documentation
+    url: https://openwrt.org/docs/start
+    about: Firmware, LuCI and package management questions.
