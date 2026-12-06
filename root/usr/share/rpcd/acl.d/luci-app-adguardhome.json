@@ -12,7 +12,8 @@
 				"/var/*": [ "read" ]
 			},
 			"ubus": {
-				"file": [ "read", "list", "stat" ]
+				"file": [ "read", "list", "stat" ],
+				"service": [ "list" ]
 			},
 			"uci": [ "AdGuardHome" ]
 		},

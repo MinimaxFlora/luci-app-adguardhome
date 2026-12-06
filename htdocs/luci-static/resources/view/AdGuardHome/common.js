@@ -1,6 +1,7 @@
 'use strict';
 'require baseclass';
 'require fs';
+'require rpc';
 
 /*
  * AdGuardHome 视图共享工具。
@@ -11,6 +12,13 @@
  *    的固定子命令里，ACL 只授权这一个脚本和少数固定路径；
  *  - 读文件/列目录用 ubus 的 file.read / file.list（受 ACL 路径约束）。
  */
+
+var callServiceList = rpc.declare({
+	object: 'service',
+	method: 'list',
+	params: [ 'name' ],
+	expect: { '': {} }
+});
 
 return baseclass.extend({
 	FILES: {
@@ -58,12 +66,16 @@ return baseclass.extend({
 	},
 
 	/**
-	 * 服务是否在运行（走 init 脚本的 `running`，由 procd 判断）。
+	 * 服务是否在运行（ubus service list，和 mosdns 等应用一致）。
 	 * @returns {Promise<boolean>}
 	 */
 	isRunning: function() {
-		return fs.exec('/etc/init.d/AdGuardHome', [ 'running' ]).then(function(res) {
-			return res.code === 0;
+		return callServiceList('AdGuardHome').then(function(res) {
+			var instances = (res && res.AdGuardHome && res.AdGuardHome.instances) || {};
+
+			return Object.keys(instances).some(function(name) {
+				return instances[name].running;
+			});
 		}).catch(function() { return false; });
 	},
 
