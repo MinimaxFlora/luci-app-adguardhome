@@ -4,7 +4,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-adguardhome
-PKG_VERSION:=1.1.2
+PKG_VERSION:=1.1.3
 PKG_RELEASE:=1
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
@@ -38,10 +38,11 @@ define Package/$(PKG_NAME)/postinst
 #!/bin/sh
 	chmod +x /usr/share/AdGuardHome/*
 	chmod +x /etc/init.d/AdGuardHome
+	# 升级时补齐旧 conffile 缺失的新选项（update_url/core_version/waitonboot 等）
 	[ -x /etc/uci-defaults/40_luci-AdGuardHome ] && /etc/uci-defaults/40_luci-AdGuardHome
 	/etc/init.d/AdGuardHome enable >/dev/null 2>&1
-	enable=$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)
-	if [ "$enable" == "1" ]; then
+	enable=$$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)
+	if [ "$$enable" == "1" ]; then
 		/etc/init.d/AdGuardHome reload >/dev/null 2>&1
 	fi
 	rm -f /tmp/luci-indexcache
