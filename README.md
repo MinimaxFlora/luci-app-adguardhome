@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/adguard_home_darkmode.svg">
-  <img alt="AdGuard Home" src="docs/assets/adguard_home_lightmode.svg" width="150">
+  <img alt="AdGuard Home" src="docs/assets/adguard_home_lightmode.svg" width="300">
 </picture>
 
 # luci-app-adguardhome
