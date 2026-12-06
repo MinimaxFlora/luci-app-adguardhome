@@ -28,9 +28,6 @@ msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "Thư mục công việc của AdGuardHome bao gồm các quy tắc, nhật ký kiểm tra và cơ sở dữ liệu"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:476
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:511
-msgid "All selected"
-msgstr "Tất cả đã chọn"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:766
 msgid "Apply GFW list now"
@@ -141,14 +138,6 @@ msgstr "Phiên bản cốt lõi hiện tại:"
 msgid "Currently active:"
 msgstr "Hiện đang hoạt động:"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:688
-msgid "Custom"
-msgstr "tùy chỉnh"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:692
-msgid "Custom mirror prefixes"
-msgstr "Tiền tố nhân bản tùy chỉnh"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/log.js:120
 msgid "dellog"
 msgstr ""
@@ -193,10 +182,6 @@ msgstr "Máy chủ dns ngược dòng của Gfwlist"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:755
 msgid "IPSET split"
 msgstr "chia IPSET"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:282
-msgid "is empty"
-msgstr "trống rỗng"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:700
 msgid "Keep files when system upgrade"
@@ -280,14 +265,6 @@ msgstr "Vui lòng thêm đường dẫn nhật ký trong cấu hình để bật
 msgid "Please change time and args in crontab"
 msgstr "Vui lòng thay đổi thời gian và lập luận trong crontab"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:277
-msgid "Please save/apply"
-msgstr "Vui lòng lưu/áp dụng"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:683
-msgid "Preferred mirror first, then fall back to the built-in ones"
-msgstr "Gương ưa thích trước, sau đó quay trở lại với gương tích hợp"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:706
 msgid "querylog.json"
 msgstr ""
@@ -335,17 +312,10 @@ msgid "Runtime log file"
 msgstr "Tệp nhật ký thời gian chạy"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:490
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:517
-msgid "Selected"
-msgstr "Đã chọn"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:704
 msgid "sessions.db"
 msgstr "phiên.db"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:693
-msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
-msgstr "Tiền tố URL được phân tách bằng dấu cách, ví dụ: https://gh-proxy.com/"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:634
 msgid "Start up only when the network is normal"
@@ -404,10 +374,6 @@ msgstr "Sử dụng mẫu"
 msgid "use upx to compress bin after download"
 msgstr "sử dụng upx để nén bin sau khi tải xuống"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:676
-msgid "Verbose log"
-msgstr "Nhật ký chi tiết"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/manual.js:219
 msgid "WARNING!!! no bin found apply config will not be test"
 msgstr "CẢNH BÁO!!! không tìm thấy thùng, cấu hình áp dụng sẽ không được kiểm tra"
@@ -426,10 +392,6 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:149
-msgid "Updating, see the Log page for details"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:440

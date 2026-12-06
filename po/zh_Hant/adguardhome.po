@@ -28,9 +28,6 @@ msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "AdGuardHome工作目錄包括規則、審核日誌和資料庫"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:476
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:511
-msgid "All selected"
-msgstr "全部選中"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:766
 msgid "Apply GFW list now"
@@ -141,14 +138,6 @@ msgstr "目前核心版本："
 msgid "Currently active:"
 msgstr "目前活躍："
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:688
-msgid "Custom"
-msgstr "客製化"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:692
-msgid "Custom mirror prefixes"
-msgstr "自訂鏡像前綴"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/log.js:120
 msgid "dellog"
 msgstr "德洛格"
@@ -193,10 +182,6 @@ msgstr "Gfwlist 上游 dns 伺服器"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:755
 msgid "IPSET split"
 msgstr "IPSET分裂"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:282
-msgid "is empty"
-msgstr "是空的"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:700
 msgid "Keep files when system upgrade"
@@ -280,14 +265,6 @@ msgstr "請在配置中新增日誌路徑以啟用日誌"
 msgid "Please change time and args in crontab"
 msgstr "請更改 crontab 中的時間和參數"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:277
-msgid "Please save/apply"
-msgstr "請保存/申請"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:683
-msgid "Preferred mirror first, then fall back to the built-in ones"
-msgstr "首先選擇首選鏡子，然後再使用內建鏡子"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:706
 msgid "querylog.json"
 msgstr "查詢日誌.json"
@@ -335,17 +312,10 @@ msgid "Runtime log file"
 msgstr "運行時日誌文件"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:490
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:517
-msgid "Selected"
-msgstr "已選擇"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:704
 msgid "sessions.db"
 msgstr "會話.db"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:693
-msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
-msgstr "空格分隔的 URL 前綴，例如https://gh-proxy.com/"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:634
 msgid "Start up only when the network is normal"
@@ -404,10 +374,6 @@ msgstr "使用模板"
 msgid "use upx to compress bin after download"
 msgstr "下載後使用upx壓縮bin"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:676
-msgid "Verbose log"
-msgstr "詳細日誌"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/manual.js:219
 msgid "WARNING!!! no bin found apply config will not be test"
 msgstr "警告！ ！ ！找不到 bin 應用程式配置將不會被測試"
@@ -427,10 +393,6 @@ msgstr "手動設定"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"
 msgstr "計算"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:149
-msgid "Updating, see the Log page for details"
-msgstr "正在更新，詳細日誌見「日誌」頁"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:440
 msgid "Auto detects and uses the fastest mirror; a manual choice always uses that mirror"
