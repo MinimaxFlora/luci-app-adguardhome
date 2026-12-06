@@ -419,3 +419,7 @@ msgstr "Sẽ được khôi phục khi workdir/data trống"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "Thư mục làm việc"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""

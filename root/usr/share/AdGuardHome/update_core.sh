@@ -34,7 +34,7 @@ core_release_url=https://github.com/AdguardTeam/AdGuardHome/releases/latest
 core_download_url='https://github.com/AdguardTeam/AdGuardHome/releases/download/${Cloud_Version}/AdGuardHome_linux_${Arch}.tar.gz'
 
 # 内置加速站（前缀形式，后接原始 GitHub URL）。只保留实测可用的。
-MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://ghfast.top/ https://gh-proxy.net/"
+MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://gh-proxy.tatalvpai.vip/ https://ghfast.top/ https://gh-proxy.net/"
 
 # 调试/自检：AGH_DL_SKIP_DIRECT=1 时跳过直连，用来验证加速站回退链路。
 skip_direct=${AGH_DL_SKIP_DIRECT:-0}
@@ -43,21 +43,63 @@ Get_Mirrors(){
 	local mode m list
 	mode=$(uci get AdGuardHome.AdGuardHome.mirror 2>/dev/null)
 	case "$mode" in
-	gh-proxy)	list="https://gh-proxy.com/ $MIRROR_LIST_DEFAULT" ;;
-	ghfast)		list="https://ghfast.top/ $MIRROR_LIST_DEFAULT" ;;
-	gh-proxy.net)	list="https://gh-proxy.net/ $MIRROR_LIST_DEFAULT" ;;
+	gh-proxy)	list="https://gh-proxy.com/" ;;
+	ghfast)		list="https://ghfast.top/" ;;
+	gh-proxy.net)	list="https://gh-proxy.net/" ;;
+	tatalvpai)	list="https://gh-proxy.tatalvpai.vip/" ;;
 	custom)
 		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
 		[ -n "$m" ] || m="$MIRROR_LIST_DEFAULT"
-		list="$m $MIRROR_LIST_DEFAULT"
+		list="$m"
 	;;
 	*)
-		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
-		list="${m:-$MIRROR_LIST_DEFAULT}"
+		list="$MIRROR_LIST_DEFAULT"
 	;;
 	esac
-	# 去重且保持顺序：所选站点优先，其余内置站点作为回退
 	echo "$list" | tr ' ' '\n' | awk 'NF && !seen[$0]++' | tr '\n' ' '
+}
+
+# 下载通道只选一次：核心、UPX 等所有文件统一走同一个通道。
+# auto：先测 GitHub 直连，不通再对加速站测速并选最快的一个；
+# 手动选择：直接使用所选站点。
+ACTIVE_MIRROR=""
+MIRROR_MODE=""
+
+Prepare_Mirror(){
+	local mode rtts best
+	mode=$(uci get AdGuardHome.AdGuardHome.mirror 2>/dev/null)
+	[ -n "$mode" ] || mode=auto
+
+	echo -e "\n[2/5] 选择下载通道"
+	if [ "$mode" != "auto" ]; then
+		ACTIVE_MIRROR=$(Get_Mirrors | awk '{print $1}')
+		MIRROR_MODE="手动选择"
+		echo -e "  模式: 手动选择"
+		echo -e "  加速站: ${ACTIVE_MIRROR}"
+		return 0
+	fi
+
+	if [ "${skip_direct}" != "1" ] && GitHub_Reachable; then
+		ACTIVE_MIRROR=""
+		MIRROR_MODE="GitHub 直连"
+		echo -e "  GitHub 直连: 可用"
+		echo -e "  下载通道: GitHub 直连"
+		return 0
+	fi
+
+	echo -e "  GitHub 直连: 不可用"
+	echo -e "  正在测速选择最快的加速站 ..."
+	rtts=$(Mirror_RTT_List "https://github.com/AdguardTeam/AdGuardHome/releases/latest")
+	if [ -n "$rtts" ]; then
+		printf '%s\n' "$rtts" | sort -n | while read -r t m; do
+			printf '    %-36s %ss\n' "$m" "$t"
+		done
+		best=$(printf '%s\n' "$rtts" | sort -n | awk 'NR==1{print $2}')
+	fi
+	[ -n "$best" ] || best=$(Get_Mirrors | awk '{print $1}')
+	ACTIVE_MIRROR="$best"
+	MIRROR_MODE="自动测速"
+	echo -e "  已选择加速站: ${ACTIVE_MIRROR}"
 }
 
 PIDFILE=/var/run/update_core.pid
@@ -142,33 +184,72 @@ All_Mirrors(){
 	[ -n "$m" ] && echo "$m"
 }
 
+# 直连 GitHub 是否可用（5 秒内能建立连接即认为可用）。
+GitHub_Reachable(){
+	curl -sS -o /dev/null --connect-timeout 5 --max-time 8 -L https://github.com 2>/dev/null
+}
+
+# 测单个加速站到目标的耗时（只取前 32KB，避免真的下完整个内核）。
+Mirror_RTT(){
+	local m="$1" u="$2" t
+	case "$m" in */) ;; *) m="$m/" ;; esac
+	t=$(curl -sS -o /dev/null -L -r 0-32767 -w '%{time_total}' \
+		--connect-timeout 4 --max-time 8 "${m}${u}" 2>/dev/null)
+	[ -n "$t" ] && echo "$t $m"
+}
+
+Mirror_RTT_List(){
+	local u="$1" m r
+	for m in $(Get_Mirrors); do
+		r=$(Mirror_RTT "$m" "$u")
+		[ -n "$r" ] && echo "$r"
+	done
+}
+
+# 按实测耗时给加速站排序（最快在前）；全部失败时退回原顺序。
+Order_Mirrors(){
+	local u="$1" list
+	list=$(Mirror_RTT_List "$u" | sort -n | awk '{print $2}')
+	[ -n "$list" ] && echo "$list" || Get_Mirrors
+}
+
 # 依次尝试 直连 → 各加速站。成功返回 0 并把实际使用的 URL 写到 $2。
 Try_Download(){
-	local out="$1" url="$2" srcfile="$3" minsize="${4:-1000000}" m u size
+	local out="$1" url="$2" srcfile="$3" minsize="${4:-1000000}" m u size rest
 	rm -f "$out"
-	echo -e "\n开始下载: ${url}"
-	if [ "${skip_direct}" != "1" ] && ${Downloader} "$out" "$url" >/dev/null 2>&1; then
-		size=$(wc -c < "$out" 2>/dev/null || echo 0)
-		if [ "${size:-0}" -ge "${minsize}" ]; then
-			echo "$url" > "$srcfile"
-			return 0
-		fi
-	fi
-	rm -f "$out"
-	[ "${skip_direct}" = "1" ] && echo -e "已跳过直连(自检模式), 使用加速站"
-	for m in $(Get_Mirrors); do
-		[ -n "$m" ] || continue
-		case "$m" in */) ;; *) m="$m/" ;; esac
-		u="${m}${url}"
-		echo -e "直连失败, 尝试加速站: ${m}"
-		if ${Downloader} "$out" "$u" >/dev/null 2>&1; then
+	echo -e "\n[3/5] 下载文件"
+	echo -e "  文件: ${url##*/}"
+
+	if [ -z "${ACTIVE_MIRROR}" ] && [ "${skip_direct}" != "1" ]; then
+		echo -e "  通道: GitHub 直连"
+		if ${Downloader} "$out" "$url" >/dev/null 2>&1; then
 			size=$(wc -c < "$out" 2>/dev/null || echo 0)
 			if [ "${size:-0}" -ge "${minsize}" ]; then
-				echo "$u" > "$srcfile"
+				echo "$url" > "$srcfile"
+				echo -e "  结果: 成功 (${size} 字节)"
 				return 0
 			fi
 		fi
 		rm -f "$out"
+		echo -e "  直连失败，切换加速站"
+	fi
+
+	rest=$(Get_Mirrors | tr ' ' '\n' | awk -v a="${ACTIVE_MIRROR}" 'NF && $0!=a')
+	for m in ${ACTIVE_MIRROR} ${rest}; do
+		[ -n "$m" ] || continue
+		case "$m" in */) ;; *) m="$m/" ;; esac
+		u="${m}${url}"
+		echo -e "  加速站: ${m}"
+		if ${Downloader} "$out" "$u" >/dev/null 2>&1; then
+			size=$(wc -c < "$out" 2>/dev/null || echo 0)
+			if [ "${size:-0}" -ge "${minsize}" ]; then
+				echo "$u" > "$srcfile"
+				echo -e "  结果: 成功 (${size} 字节)"
+				return 0
+			fi
+		fi
+		rm -f "$out"
+		echo -e "  该站点不可用，尝试下一个"
 	done
 	return 1
 }
@@ -177,18 +258,26 @@ Check_Updates(){
 	Check_Downloader
 	case "${PKG}" in
 	curl)
-		Downloader="curl -L -k -f -sS --retry 1 --retry-delay 2 --connect-timeout 15 --max-time 300 -o"
+		Downloader="curl -L -k -f -sS --retry 2 --retry-delay 2 --connect-timeout 15 --max-time 900 -o"
 	;;
 	*)
-		Downloader="wget --no-check-certificate -T 30 -O"
+		Downloader="wget --no-check-certificate -T 60 -O"
 	;;
 	esac
-	echo "[${PKG}] 开始检查更新, 请耐心等待 ..."
+
+	echo -e "======================================================="
+	echo -e " AdGuard Home 核心更新"
+	echo -e "======================================================="
+	echo -e "下载工具: ${PKG}"
+	echo -e "执行文件: ${binpath}"
+
+	echo -e "\n[1/5] 检查版本"
 	Cloud_Version="$(Get_Cloud_Version)"
 	if [[ -z ${Cloud_Version} ]]; then
-		echo -e "\n检查更新失败: 无法从 GitHub 或其加速站获取最新版本号。"
-		echo -e "常见原因: GitHub API 被限流(匿名 60 次/小时)、DNS 污染、或加速站也不可用。"
-		echo -e "可在「内核设置」里填写自己的加速站，或手动设置 update_url 后重试。"
+		echo -e "  结果: 失败"
+		echo -e "  无法从 GitHub 或加速站获取最新版本号。"
+		echo -e "  可能原因: GitHub API 限流、DNS 污染、加速站不可用。"
+		echo -e "  处理建议: 在「内核设置」更换加速站，或手动设置 update_url 后重试。"
 		EXIT 1
 	fi
 	if [[ -f ${binpath} ]]; then
@@ -197,14 +286,16 @@ Check_Updates(){
 		Current_Version="未知"
 	fi
 	[[ -z ${Current_Version} ]] && Current_Version="未知"
-	echo -e "\n执行文件: ${binpath}\n正在检查更新, 请耐心等待 ..."
-	echo -e "\n当前 AdGuardHome 版本: ${Current_Version}\n云端 AdGuardHome 版本: ${Cloud_Version}"
-	if [[ ! "${Cloud_Version}" == "${Current_Version}" || "$1" == force ]]; then
-		Update_Core
-	else
-		echo -e "\n已是最新版本, 无需更新!" 
+	echo -e "  当前版本: ${Current_Version}"
+	echo -e "  最新版本: ${Cloud_Version}"
+
+	if [[ "${Cloud_Version}" == "${Current_Version}" && "$1" != force ]]; then
+		echo -e "\n已是最新版本，无需更新。"
 		EXIT 0
 	fi
+
+	Prepare_Mirror
+	Update_Core
 	EXIT 0
 }
 
@@ -227,12 +318,12 @@ UPX_Compress(){
 	fi
 	[[ -z "${upx_latest_ver}" ]] && echo -e "\n无法获取 UPX 版本, 跳过压缩" && return 0
 	upx_name="upx-${upx_latest_ver}-${Arch_upx}_linux.tar.xz"
-	echo -e "开始下载 ${upx_name} ...\n"
+	echo -e "\n  下载 UPX 工具: ${upx_name}"
 	if ! Try_Download "/tmp/${upx_name}" "https://github.com/upx/upx/releases/download/v${upx_latest_ver}/${upx_name}" /tmp/upx_src 100000; then
-		echo -e "\n${upx_name} 下载失败!\n" 
+		echo -e "  UPX 下载失败，更新终止。"
 		EXIT 1
 	else
-		echo -e "\n${upx_name} 下载成功!\n" 
+		echo -e "  UPX 下载完成"
 	fi
 	if ! which xz > /dev/null 2>&1; then
 		if command -v opkg >/dev/null 2>&1; then
@@ -245,7 +336,7 @@ UPX_Compress(){
 		which xz >/dev/null 2>&1 || { echo "软件包 xz 安装失败!" && EXIT 1; }
 	fi
 	mkdir -p /tmp/upx-${upx_latest_ver}-${Arch_upx}_linux
-	echo -e "正在解压 ${upx_name} ...\n" 
+	echo -e "  正在解压 UPX ..."
 	xz -d -c "/tmp/${upx_name}" | tar -x -C "/tmp"
 	[[ ! -f /tmp/upx-${upx_latest_ver}-${Arch_upx}_linux/upx ]] && echo -e "\n${upx_name} 解压失败!" && EXIT 1
 }
@@ -255,25 +346,24 @@ Update_Core(){
 	mkdir -p "/tmp/AdGuardHome_Update"
 	
 	Arch=$(GET_Arch )
-	[ -z "${Arch}" ] && echo -e "\n无法识别设备架构, 核心更新失败!" && EXIT 1
+	[ -z "${Arch}" ] && echo -e "\n无法识别设备架构，更新终止。" && EXIT 1
 	# 不使用 eval: 只替换两个已知占位符, 避免 update_url 里的 shell 元字符被执行
 	link=$(uci get AdGuardHome.AdGuardHome.update_url 2>/dev/null)
 	[ -z "${link}" ] && link="${core_download_url}"
 	link=$(echo "${link}" | sed "s#\${Cloud_Version}#${Cloud_Version}#g; s#\${Arch}#${Arch}#g")
-	echo -e "下载链接:${link}"
-	echo -e "文件名称:${link##*/}"
+
 	rm -f /tmp/AdGuardHome_dl_src
 	if ! Try_Download "/tmp/AdGuardHome_Update/${link##*/}" "${link}" /tmp/AdGuardHome_dl_src; then
-		echo -e "\nAdGuardHome 核心下载失败(直连与加速站均不可用) ..."
+		echo -e "\n[错误] 核心下载失败：直连与加速站均不可用。"
 		rm -rf /tmp/AdGuardHome_Update
 		EXIT 1
 	fi
-	echo -e "实际下载源: $(cat /tmp/AdGuardHome_dl_src 2>/dev/null)"
+	echo -e "  实际来源: $(cat /tmp/AdGuardHome_dl_src 2>/dev/null)"
 	if [[ ${link##*.} == gz ]]; then
-		echo -e "\n正在解压 AdGuardHome ..."
+	echo -e "\n[4/5] 校验与解压"
 		if ! tar -zxf "/tmp/AdGuardHome_Update/${link##*/}" -C "/tmp/AdGuardHome_Update/" 2>/dev/null \
 			|| [[ ! -e /tmp/AdGuardHome_Update/AdGuardHome ]]; then
-			echo "AdGuardHome 核心解压失败(下载内容可能不是合法的 tar.gz)!"
+			echo -e "  结果: 失败\n  下载内容不是合法的 tar.gz 包。"
 			rm -rf "/tmp/AdGuardHome_Update" > /dev/null 2>&1
 			EXIT 1
 		fi
@@ -282,21 +372,21 @@ Update_Core(){
 		downloadbin="/tmp/AdGuardHome_Update/${link##*/}"
 	fi
 	chmod +x ${downloadbin}
-	echo -e "\nAdGuardHome 核心体积: $(awk 'BEGIN{printf "%.2fMB\n",'$((`ls -l $downloadbin | awk '{print $5}'`))'/1000000}')"
+	echo -e "  解压完成，核心大小: $(awk 'BEGIN{printf "%.2fMB\n",'$((`ls -l $downloadbin | awk '{print $5}'`))'/1000000}')"
 	if [[ ${upxflag} != off ]]; then
 		UPX_Compress
-		echo -e "使用 UPX 压缩可能会花很长时间, 期间请耐心等待!\n正在压缩 $downloadbin ..."
+		echo -e "\n  使用 UPX 压缩，可能需要较长时间 ..."
 		/tmp/upx-${upx_latest_ver}-${Arch_upx}_linux/upx $upxflag $downloadbin > /dev/null 2>&1
-		echo -e "\n压缩后的核心体积: $(awk 'BEGIN{printf "%.2fMB\n",'$((`ls -l $downloadbin | awk '{print $5}'`))'/1000000}')"
+		echo -e "  压缩完成，核心大小: $(awk 'BEGIN{printf "%.2fMB\n",'$((`ls -l $downloadbin | awk '{print $5}'`))'/1000000}')"
 	else
-		echo "未启用 UPX 压缩, 跳过操作..."
+		echo -e "  未启用 UPX 压缩，跳过。"
 	fi
 	/etc/init.d/AdGuardHome stop > /dev/null 2>&1
-	echo -e "\n移动 AdGuardHome 核心文件到 ${binpath%/*} ..."
+	echo -e "\n[5/5] 安装"
 	rm -rf ${binpath}
 	mv -f ${downloadbin} ${binpath} > /dev/null 2>&1
 	if [[ ! -s ${binpath} ]]; then
-		echo -e "AdGuardHome 核心移动失败!\n可能是设备空间不足导致, 请尝试开启 UPX 压缩, 或更改 [执行文件路径] 为 /tmp/AdGuardHome" 
+		echo -e "  结果: 失败\n  可能是设备空间不足。可开启 UPX 压缩，或把「执行文件路径」改为 /tmp/AdGuardHome。"
 		EXIT 1
 	fi
 	# 只删本次用到的 upx 文件；旧写法 `rm -rf /tmp/upx*` 会误删 /tmp 下
@@ -305,11 +395,12 @@ Update_Core(){
 	rm -rf "/tmp/upx-${upx_latest_ver}-${Arch_upx}_linux" 2>/dev/null
 	rm -rf /tmp/AdGuardHome_Update
 	chmod +x ${binpath}
+	echo -e "  已安装: ${binpath}"
 	if [[ ${enabled} == 1 ]]; then
-		echo -e "\n正在重启 AdGuardHome 服务..."
+		echo -e "  服务: 已重启"
 		/etc/init.d/AdGuardHome restart
 	fi
-	echo -e "\nAdGuardHome 核心更新成功!" 
+	echo -e "\n更新完成。"
 }
 
 GET_Arch() {

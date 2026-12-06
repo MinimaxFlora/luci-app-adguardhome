@@ -419,3 +419,7 @@ msgstr "Zostanie przywrócony, gdy katalog roboczy/dane będą puste"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "Praca reż"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""

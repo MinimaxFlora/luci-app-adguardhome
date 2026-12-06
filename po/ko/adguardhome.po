@@ -419,3 +419,7 @@ msgstr "workdir/data가 비어 있으면 복원됩니다."
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "직장 디렉토리"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""
