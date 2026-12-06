@@ -1,13 +1,9 @@
 #!/bin/sh
 # AdGuardHome 内核更新脚本
 #
-# 设计要点：
-#  1. 版本号与内核文件都可能走 GitHub，国内直连经常失败；本脚本按
-#     “直连 → 内置加速站 → 用户自定义加速站” 的顺序自动回退，
-#     加速站列表可用 uci 选项 update_mirror 覆盖（空格分隔的前缀）。
-#  2. 不依赖 api.github.com：API 被限流（403）时退回解析
-#     https://github.com/.../releases/latest 的跳转地址。
-#  3. 下载后校验体积与 tar 内容，避免把错误页当成内核。
+# 通道：core_version=beta 取最新 -b.N 预发布，否则取 latest 正式版。
+# 下载：auto 先测 GitHub 直连，不通则测速选最快加速站；手动选择只用所选站点。
+# 校验：下载后检查体积与 tar 结构，错误页不会被当成内核写入。
 
 PATH="/usr/sbin:/usr/bin:/sbin:/bin"
 update_mode=$1
@@ -105,8 +101,6 @@ Prepare_Mirror(){
 PIDFILE=/var/run/update_core.pid
 
 # 用 PID 文件判断/终止上一次更新。
-# 旧实现用 pgrep 匹配命令行，会把“调用本脚本的父进程”（例如 timeout、
-# 外层 shell）一起杀掉，实测会把自己 kill 掉（rc=137）。
 Check_Task(){
 	local pid
 	pid=$(cat "$PIDFILE" 2>/dev/null)
@@ -131,8 +125,8 @@ Check_Downloader(){
 	echo "未安装 curl 和 wget, 无法检测更新!" && EXIT 1
 }
 
-# 从 api.github.com 拿 tag；被限流/超时(HTTP 403)时退回解析 /releases/latest 的跳转地址。
-# 两者都失败则逐个尝试加速站。返回形如 v1.0.1 的版本号, 失败时输出空串。
+# 返回形如 v1.0.1 / v1.1.0-b.1 的版本号，失败输出空串。
+# 正式版走 /releases/latest，测试版走 releases.atom；都可能回退到加速站。
 Get_Cloud_Version(){
 	local ver="" m atom
 	if [ "${core_version}" = "beta" ]; then
@@ -238,7 +232,7 @@ Order_Mirrors(){
 	[ -n "$list" ] && echo "$list" || Get_Mirrors
 }
 
-# 依次尝试 直连 → 各加速站。成功返回 0 并把实际使用的 URL 写到 $2。
+# 按已选通道下载；成功返回 0，实际使用的 URL 写入 $3。
 Try_Download(){
 	local out="$1" url="$2" srcfile="$3" minsize="${4:-1000000}" m u size rest
 	rm -f "$out"
@@ -326,7 +320,7 @@ Check_Updates(){
 
 UPX_Compress(){
 	Arch_upx=$(GET_Arch )
-	# 同样绕开 api.github.com 限流: 用 /releases/latest 的跳转地址取 tag
+	# 取 UPX 最新 tag：直连解析跳转地址，失败再走加速站
 	upx_latest_ver="$(curl -sS -o /dev/null -w '%{url_effective}' -L \
 		--connect-timeout 10 --max-time 30 https://github.com/upx/upx/releases/latest 2>/dev/null \
 		| sed -n 's#.*/tag/v\([0-9][0-9.]*\).*#\1#p')"
@@ -414,8 +408,7 @@ Update_Core(){
 		echo -e "  结果: 失败\n  可能是设备空间不足。可开启 UPX 压缩，或把「执行文件路径」改为 /tmp/AdGuardHome。"
 		EXIT 1
 	fi
-	# 只删本次用到的 upx 文件；旧写法 `rm -rf /tmp/upx*` 会误删 /tmp 下
-	# 任何以 upx 开头的文件（包括用户/日志文件）。
+	# 只删本次用到的 upx 文件，避免误删 /tmp 下其它 upx* 文件
 	rm -f "/tmp/${upx_name}" 2>/dev/null
 	rm -rf "/tmp/upx-${upx_latest_ver}-${Arch_upx}_linux" 2>/dev/null
 	rm -rf /tmp/AdGuardHome_Update

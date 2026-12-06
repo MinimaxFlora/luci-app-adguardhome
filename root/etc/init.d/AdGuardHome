@@ -465,8 +465,7 @@ start_service() {
 	procd_set_param file "$configpath" "/etc/hosts" "/etc/config/AdGuardHome"
 	procd_close_instance
 	if [ -f "$configpath" ]; then
-		# 同步执行：旧实现在 5 秒后再 _do_redirect 1，连续 reload 时会与
-		# 下一次 _do_redirect 0 抢跑，导致防火墙/dnsmasq 状态与配置不一致。
+		# 同步执行重定向，避免 reload 时与下一次调用抢跑。
 		_do_redirect 1
 	else
 		_do_redirect 0
