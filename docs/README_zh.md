@@ -16,8 +16,6 @@ AdGuard Home 的完整 LuCI 界面：装内核、改 DNS、更新规则、编辑
 
 <sub>[English](../README.md) · **简体中文** · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Italiano](README_it.md) · [Português (Brasil)](README_pt-BR.md) · [Nederlands](README_nl.md) · [Polski](README_pl.md) · [Română](README_ro.md) · [Русский](README_ru.md) · [Українська](README_uk.md) · [Български](README_bg.md) · [Ελληνικά](README_el.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md) · [മലയാളം](README_ml.md) · [ไทย](README_th.md) · [Tiếng Việt](README_vi.md) · [Bahasa Indonesia](README_id.md) · [Roman Urdu](README_ur-Latn.md)</sub>
 
-<a href="#快速开始"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://github.com/MinimaxFlora/luci-app-adguardhome/releases"><img alt="Download" src="https://img.shields.io/badge/Download-2ea44f?style=for-the-badge" height="40"></a> <a href="../README.md"><img alt="English docs" src="https://img.shields.io/badge/English%20docs-8957e5?style=for-the-badge" height="40"></a>
-
 <br />
 
 <img src="assets/screenshot.png" alt="LuCI 中的 AdGuard Home 页面：状态栏、设置页签和更新核心" width="900" />
@@ -129,3 +127,4 @@ make package/luci-app-adguardhome/compile V=s
 
 本项目基于 [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome)，
 感谢 AdGuard Home 团队与 OpenWrt/LuCI 社区。
+

@@ -17,8 +17,6 @@ all from the router's web UI.
 
 <sub>**English** · [简体中文](docs/README_zh.md) · [繁體中文](docs/README_zh-TW.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md) · [Deutsch](docs/README_de.md) · [Español](docs/README_es.md) · [Français](docs/README_fr.md) · [Italiano](docs/README_it.md) · [Português (Brasil)](docs/README_pt-BR.md) · [Nederlands](docs/README_nl.md) · [Polski](docs/README_pl.md) · [Română](docs/README_ro.md) · [Русский](docs/README_ru.md) · [Українська](docs/README_uk.md) · [Български](docs/README_bg.md) · [Ελληνικά](docs/README_el.md) · [Türkçe](docs/README_tr.md) · [العربية](docs/README_ar.md) · [فارسی](docs/README_fa.md) · [हिन्दी](docs/README_hi.md) · [বাংলা](docs/README_bn.md) · [മലയാളം](docs/README_ml.md) · [ไทย](docs/README_th.md) · [Tiếng Việt](docs/README_vi.md) · [Bahasa Indonesia](docs/README_id.md) · [Roman Urdu](docs/README_ur-Latn.md)</sub>
 
-<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://github.com/MinimaxFlora/luci-app-adguardhome/releases"><img alt="Download" src="https://img.shields.io/badge/Download-2ea44f?style=for-the-badge" height="40"></a> <a href="docs/README_zh.md"><img alt="中文文档" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87%E6%96%87%E6%A1%A3-8957e5?style=for-the-badge" height="40"></a>
-
 <br />
 
 <img src="docs/assets/screenshot.png" alt="AdGuard Home page in LuCI: status banner, settings tabs and the update core row" width="900" />
@@ -161,3 +159,4 @@ Translation updates live in `po/<language>/adguardhome.po`.
 
 This project is based on [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome).
 Thanks to the AdGuard Home team and the OpenWrt/LuCI community.
+
