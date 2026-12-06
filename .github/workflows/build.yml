@@ -288,9 +288,10 @@ jobs:
 
           rsync -a --delete \
             --exclude='.git' \
+            --exclude='.github' \
             --exclude='sdk' \
             --exclude='artifacts' \
-            "${GITHUB_WORKSPACE}/luci-app-adguardhome/" \
+            "${GITHUB_WORKSPACE}/" \
             sdk/package/luci-app-adguardhome/
 
           PACKAGE_MAKEFILE="sdk/package/luci-app-adguardhome/Makefile"
