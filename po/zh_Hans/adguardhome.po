@@ -423,3 +423,7 @@ msgstr "在工作目录/data 为空的时候恢复"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "工作目录"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr "手动设置"

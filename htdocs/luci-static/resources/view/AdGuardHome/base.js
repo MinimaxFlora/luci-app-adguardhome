@@ -67,6 +67,8 @@ async function getCoreInfo() {
 			mirror = 'ghfast';
 		else if (um === 'https://gh-proxy.net/')
 			mirror = 'gh-proxy.net';
+		else if (um === 'https://gh-proxy.tatalvpai.vip/')
+			mirror = 'tatalvpai';
 		else
 			mirror = 'custom';
 	}
@@ -685,6 +687,7 @@ return view.extend({
 		o.value('gh-proxy', 'gh-proxy.com');
 		o.value('ghfast', 'ghfast.top');
 		o.value('gh-proxy.net', 'gh-proxy.net');
+		o.value('tatalvpai', 'gh-proxy.tatalvpai.vip');
 		o.value('custom', _('Custom'));
 		o.default = info.mirror;
 		o.rmempty = false;

@@ -419,3 +419,7 @@ msgstr "Zal worden hersteld als de werkmap/gegevens leeg is"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "Werk richt"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""

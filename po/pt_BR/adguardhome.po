@@ -419,3 +419,7 @@ msgstr "Será restaurado quando workdir/data estiver vazio"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "Diretório de trabalho"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""

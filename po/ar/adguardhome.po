@@ -419,3 +419,7 @@ msgstr "سيتم استعادته عندما يكون دليل العمل/الب
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "العمل دير"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""
