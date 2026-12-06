@@ -28,9 +28,6 @@ msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "Робочий каталог AdGuardHome містить правила, журнал аудиту та базу даних"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:476
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:511
-msgid "All selected"
-msgstr "Усі вибрані"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:766
 msgid "Apply GFW list now"
@@ -141,14 +138,6 @@ msgstr "Поточна версія ядра:"
 msgid "Currently active:"
 msgstr "Зараз активні:"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:688
-msgid "Custom"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:692
-msgid "Custom mirror prefixes"
-msgstr "Користувацькі префікси дзеркал"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/log.js:120
 msgid "dellog"
 msgstr ""
@@ -193,10 +182,6 @@ msgstr "Вихідний DNS-сервер Gfwlist"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:755
 msgid "IPSET split"
 msgstr ""
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:282
-msgid "is empty"
-msgstr "порожній"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:700
 msgid "Keep files when system upgrade"
@@ -280,14 +265,6 @@ msgstr "Будь ласка, додайте шлях до журналу в ко
 msgid "Please change time and args in crontab"
 msgstr "Будь ласка, змініть час і аргументи в crontab"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:277
-msgid "Please save/apply"
-msgstr "Будь ласка, збережіть/застосуйте"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:683
-msgid "Preferred mirror first, then fall back to the built-in ones"
-msgstr "Спершу віддайте перевагу дзеркалам, а потім поверніться до вбудованих"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:706
 msgid "querylog.json"
 msgstr ""
@@ -335,17 +312,10 @@ msgid "Runtime log file"
 msgstr "Файл журналу виконання"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:490
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:517
-msgid "Selected"
-msgstr "Вибране"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:704
 msgid "sessions.db"
 msgstr ""
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:693
-msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
-msgstr "Префікси URL-адрес, розділені пробілами, напр. https://gh-proxy.com/"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:634
 msgid "Start up only when the network is normal"
@@ -404,10 +374,6 @@ msgstr "Використовуйте шаблон"
 msgid "use upx to compress bin after download"
 msgstr "використовуйте upx для стиснення кошика після завантаження"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:676
-msgid "Verbose log"
-msgstr "Багатослівний журнал"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/manual.js:219
 msgid "WARNING!!! no bin found apply config will not be test"
 msgstr "ПОПЕРЕДЖЕННЯ!!! контейнер не знайдено, застосувати конфігурацію не буде перевірено"
@@ -426,10 +392,6 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:149
-msgid "Updating, see the Log page for details"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:440

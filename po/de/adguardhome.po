@@ -28,9 +28,6 @@ msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "Das AdGuardHome-Arbeitsverzeichnis umfasst Regeln, Prüfprotokoll und Datenbank"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:476
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:511
-msgid "All selected"
-msgstr "Alle ausgewählt"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:766
 msgid "Apply GFW list now"
@@ -141,14 +138,6 @@ msgstr "Aktuelle Kernversion:"
 msgid "Currently active:"
 msgstr "Derzeit aktiv:"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:688
-msgid "Custom"
-msgstr "Benutzerdefiniert"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:692
-msgid "Custom mirror prefixes"
-msgstr "Benutzerdefinierte Spiegelpräfixe"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/log.js:120
 msgid "dellog"
 msgstr ""
@@ -193,10 +182,6 @@ msgstr "Gfwlist-Upstream-DNS-Server"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:755
 msgid "IPSET split"
 msgstr "IPSET-Split"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:282
-msgid "is empty"
-msgstr "ist leer"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:700
 msgid "Keep files when system upgrade"
@@ -280,14 +265,6 @@ msgstr "Bitte fügen Sie den Protokollpfad in der Konfiguration hinzu, um das Pr
 msgid "Please change time and args in crontab"
 msgstr "Bitte ändern Sie Zeit und Argumente in Crontab"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:277
-msgid "Please save/apply"
-msgstr "Bitte speichern/bewerben"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:683
-msgid "Preferred mirror first, then fall back to the built-in ones"
-msgstr "Bevorzugen Sie zuerst den Spiegel und greifen Sie dann auf die eingebauten zurück"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:706
 msgid "querylog.json"
 msgstr ""
@@ -335,17 +312,10 @@ msgid "Runtime log file"
 msgstr "Laufzeitprotokolldatei"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:490
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:517
-msgid "Selected"
-msgstr "Ausgewählt"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:704
 msgid "sessions.db"
 msgstr "session.db"
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:693
-msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
-msgstr "Durch Leerzeichen getrennte URL-Präfixe, z. B. https://gh-proxy.com/"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:634
 msgid "Start up only when the network is normal"
@@ -404,10 +374,6 @@ msgstr "Vorlage verwenden"
 msgid "use upx to compress bin after download"
 msgstr "Verwenden Sie UpX, um den Bin nach dem Download zu komprimieren"
 
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:676
-msgid "Verbose log"
-msgstr "Ausführliches Protokoll"
-
 #: htdocs/luci-static/resources/view/AdGuardHome/manual.js:219
 msgid "WARNING!!! no bin found apply config will not be test"
 msgstr "ACHTUNG!!! Kein Bin gefunden. Apply Config wird nicht getestet"
@@ -426,10 +392,6 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/AdGuardHome/base.js:149
-msgid "Updating, see the Log page for details"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:440

@@ -23,16 +23,11 @@ var callServiceList = rpc.declare({
 return baseclass.extend({
 	FILES: {
 		helper: '/usr/share/AdGuardHome/luci-helper.sh',
-		updateScript: '/usr/share/AdGuardHome/update_core.sh',
-		gfwModeScript: '/usr/share/AdGuardHome/gfwmode.sh',
-		gfwScript: '/usr/share/AdGuardHome/gfw2adg.sh',
-		gfwIpsetScript: '/usr/share/AdGuardHome/gfwipset2adg.sh',
 		template: '/usr/share/AdGuardHome/AdGuardHome_template.yaml',
 		updateLog: '/tmp/AdGuardHome_update.log',
 		updateRunning: '/var/run/update_core',
 		updateFailed: '/var/run/update_core_error',
 		redirectFlag: '/var/run/AdGredir',
-		gfwLog: '/tmp/AdGuardHome_gfw.log',
 		tmpConfig: '/tmp/AdGuardHometmpconfig.yaml'
 	},
 

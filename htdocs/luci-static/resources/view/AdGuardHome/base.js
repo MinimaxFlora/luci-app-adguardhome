@@ -341,7 +341,6 @@ function pathNotFileValidator() {
 
 return view.extend({
 	load: function() {
-		console.info('luci-app-adguardhome UI rev 2026-12-06');
 		return uci.load('AdGuardHome').then(function() {
 			return getCoreInfo();
 		});
