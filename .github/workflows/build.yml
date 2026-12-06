@@ -22,11 +22,11 @@ jobs:
         include:
           # immortalwrt 24.10.x uses opkg (ipk)
           - package_format: ipk
-            sdk_base_url: https://downloads.immortalwrt.org/releases/24.10.5/targets/x86/64
-            sdk_pattern: immortalwrt-sdk-24.10.5-x86-64_.*Linux-x86_64.tar.zst
+            sdk_base_url: https://downloads.immortalwrt.org/releases/24.10.7/targets/x86/64
+            sdk_pattern: immortalwrt-sdk-24.10.7-x86-64_.*Linux-x86_64.tar.zst
           # immortalwrt 25.12.x uses apk
           - package_format: apk
-            sdk_base_url: https://downloads.immortalwrt.org/releases/25.12.0/targets/x86/64
+            sdk_base_url: https://downloads.immortalwrt.org/releases/25.12.2/targets/x86/64
             sdk_pattern: immortalwrt-sdk-25.12.0-x86-64_.*Linux-x86_64.tar.zst
 
     steps:
@@ -62,7 +62,16 @@ jobs:
             xz-utils \
             zlib1g-dev \
             zstd
+            
+          # Verify GNU Coreutils install
+          command -v install
+          install --version | head -n 1
 
+          if ! install --version | grep -q "GNU coreutils"; then
+            echo "::error::GNU install is missing or incompatible."
+            exit 1
+          fi
+          
       - name: Resolve release version
         id: version
         run: |
@@ -138,6 +147,21 @@ jobs:
               exit 1
               ;;
           esac
+
+
+      - name: Verify OpenWrt SDK environment
+        working-directory: sdk
+        run: |
+          echo "Checking build environment..."
+
+          test -x /usr/bin/install || {
+            echo "::error::GNU install not found."
+            exit 1
+          }
+
+          /usr/bin/install --version
+
+          make -s prereq
 
       - name: Prepare OpenWrt feeds
         working-directory: sdk
