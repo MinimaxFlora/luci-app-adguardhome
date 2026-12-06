@@ -336,84 +336,8 @@ function pathNotFileValidator() {
  * 视图
  * ------------------------------------------------------------------------- */
 
-var STYLE_ID = 'adguardhome-fix-style';
-var FIX_CSS = [
-	/* 多选下拉（MultiValue）不该把选项直接铺在框里；统一成和原生 select 一样的外观 */
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown {',
-	'  position: relative; display: flex; align-items: center;',
-	'  width: 320px; height: 42px; box-sizing: border-box; padding: 0 36px 0 12px;',
-	'  border: 2px solid #000; background: #fff; font-size: 16px;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul { display: none; }',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown[open] > ul,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[open] > ul,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[open] > ul {',
-	'  display: block; position: absolute; top: 100%; left: -2px; right: -2px; z-index: 100;',
-	'  margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid #000;',
-	'  max-height: 260px; overflow: auto;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul > li,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul > li,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul > li {',
-	'  display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-size: 15px;',
-	'  border-bottom: 1px solid #ddd;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul > li > form,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul > li > form,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul > li > form { display: inline-flex; margin: 0; }',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul > li > label,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul > li > label,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul > li > label { display: inline; }',
-	/* 选中项预览：正常显示已选项，而不是 “···” */
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul.preview,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview {',
-	'  position: absolute; left: 12px; right: 36px; top: 0; bottom: 0; display: flex; align-items: center;',
-	'  gap: 0; margin: 0; padding: 0 !important; list-style: none; overflow: hidden; justify-content: flex-start !important;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul.preview > li,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li { display: none !important; }',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul.preview > li[display],',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li[display],',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li[display] {',
-	'  display: inline !important; flex: 0 0 auto !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important;',
-	'  font-size: 16px; white-space: nowrap;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul.preview > li[display] + li[display]::before,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li[display] + li[display]::before,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li[display] + li[display]::before { content: ", "; }',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > ul.preview > li form,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li form,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li form { display: none; }',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .more {',
-	'  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; display: none;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown[empty] > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[empty] > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[empty] > .more { display: block; }',
-	'#cbi-AdGuardHome-AdGuardHome-keepfiles .cbi-dropdown > .open,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .open,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .open {',
-	'  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);',
-	'}'
-].join('\n');
-
-function injectFixStyle() {
-	if (document.getElementById(STYLE_ID))
-		return;
-	document.head.appendChild(E('style', { 'id': STYLE_ID }, [ FIX_CSS ]));
-}
-
 return view.extend({
 	load: function() {
-		injectFixStyle();
 		return uci.load('AdGuardHome').then(function() {
 			return getCoreInfo();
 		});
@@ -576,7 +500,8 @@ return view.extend({
 		o.depends('mirror', 'custom');
 
 		/* 其它设置 */
-		o = s.taboption('other', form.DynamicList, 'upprotect', _('Keep files when system upgrade'));
+		o = s.taboption('other', form.ListValue, 'upprotect', _('Keep files when system upgrade'));
+		o.value('', _('none'));
 		o.value('$binpath', _('core bin'));
 		o.value('$configpath', _('config file'));
 		o.value('$logfile', _('log file'));
@@ -584,14 +509,18 @@ return view.extend({
 		o.value('$workdir/data/stats.db', _('stats.db'));
 		o.value('$workdir/data/querylog.json', _('querylog.json'));
 		o.value('$workdir/data/filters', _('filters'));
+		o.default = '';
 		o.rmempty = true;
 
-		var backupfile = s.taboption('other', form.MultiValue, 'backupfile',
+		var backupfile = s.taboption('other', form.ListValue, 'backupfile',
 			_('Backup workdir files when shutdown'), _('Will be restore when workdir/data is empty'));
+		backupfile.value('', _('none'));
 		backupfile.value('filters', 'filters');
 		backupfile.value('stats.db', 'stats.db');
 		backupfile.value('querylog.json', 'querylog.json');
 		backupfile.value('sessions.db', 'sessions.db');
+		backupfile.default = '';
+		backupfile.rmempty = true;
 
 		var backupwdpath = s.taboption('other', form.Value, 'backupwdpath', _('Backup workdir path'));
 		backupwdpath.default = '/etc/AdGuardHome';
@@ -613,11 +542,14 @@ return view.extend({
 			}
 		}).catch(function() {});
 
-		o = s.taboption('other', form.MultiValue, 'crontab', _('Crontab task'),
+		o = s.taboption('other', form.ListValue, 'crontab', _('Crontab task'),
 			_('Please change time and args in crontab'));
+		o.value('', _('none'));
 		o.value('autohost', _('Auto update ipv6 hosts and restart AdGuardHome'));
 		o.value('autogfw', _('Auto update gfwlist and restart AdGuardHome'));
 		o.value('autogfwipset', _('Auto update ipset list and restart AdGuardHome'));
+		o.default = '';
+		o.rmempty = true;
 
 		/* ---- GFW 列表：一个模式选择 + 状态 + 一个同步按钮 ---- */
 		var gfwDesc = _('Currently active:') + ' ';
@@ -659,10 +591,17 @@ return view.extend({
 		};
 
 		return m.render().then(function(node) {
-			return E([
-				E('fieldset', { 'class': 'cbi-section' }, statusP),
-				node
-			]);
+			/* 状态横幅放在标题/说明之后、表单之前 */
+			var wrap = E('div', {}, [].concat(node));
+			var status = E('fieldset', { 'class': 'cbi-section' }, statusP);
+			var first = wrap.querySelector('.cbi-section');
+
+			if (first)
+				first.parentNode.insertBefore(status, first);
+			else
+				wrap.appendChild(status);
+
+			return wrap;
 		});
 	},
 
