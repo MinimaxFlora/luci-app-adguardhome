@@ -43,8 +43,8 @@ define Package/$(PKG_NAME)/postinst
 	# 升级时补齐旧 conffile 缺失的新选项（update_url/core_version/waitonboot 等）
 	[ -x /etc/uci-defaults/40_luci-AdGuardHome ] && /etc/uci-defaults/40_luci-AdGuardHome
 	/etc/init.d/AdGuardHome enable >/dev/null 2>&1
-	enable=$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)
-	if [ "$enable" == "1" ]; then
+	enable=$$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)
+	if [ "$$enable" == "1" ]; then
 		/etc/init.d/AdGuardHome reload >/dev/null 2>&1
 	fi
 	rm -f /tmp/luci-indexcache

@@ -601,7 +601,15 @@ do_crontab(){
 	default="0 * * * * /usr/share/AdGuardHome/addhost.sh"
 	[ "$enabled" == "0" ] || [ "${crontab//autohost/}" == "$crontab" ] && cronenable=0 || cronenable=1
 	crontab_editor
-	[ "$cronenable" == "0" ] && /usr/share/AdGuardHome/addhost.sh "del" "noreload" || /usr/share/AdGuardHome/addhost.sh "" "noreload"
+	# 包刚解压时脚本可能还没有执行位（默认 postinst 会先跑 uci-defaults 再 chmod），
+	# 这里判一下，避免安装阶段刷 “Permission denied”
+	if [ -x /usr/share/AdGuardHome/addhost.sh ]; then
+		if [ "$cronenable" == "0" ]; then
+			/usr/share/AdGuardHome/addhost.sh "del" "noreload"
+		else
+			/usr/share/AdGuardHome/addhost.sh "" "noreload"
+		fi
+	fi
 
 	findstr="/usr/share/AdGuardHome/gfw2adg.sh"
 	default="30 3 * * * /usr/share/AdGuardHome/gfw2adg.sh"
