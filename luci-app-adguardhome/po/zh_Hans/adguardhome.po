@@ -406,6 +406,10 @@ msgstr "按已保存的模式在后台执行；刷新列表需要设备能访问
 msgid "Runtime log file"
 msgstr "运行日志路径"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Selected"
+msgstr "已选"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:489
 msgid "sessions.db"
 msgstr "sessions.db"

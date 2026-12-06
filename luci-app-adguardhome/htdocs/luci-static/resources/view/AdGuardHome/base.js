@@ -336,12 +336,134 @@ function pathNotFileValidator() {
  * 视图
  * ------------------------------------------------------------------------- */
 
+var STYLE_ID = 'adguardhome-fix-style';
+var FIX_CSS = [
+	/* 多选下拉（MultiValue / DynamicList）与原生 select 外观保持一致 */
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown {',
+	'  position: relative; display: flex; align-items: center; box-sizing: border-box;',
+	'  width: 320px !important; height: 42px !important; min-height: 42px !important;',
+	'  padding: 0 36px 0 12px !important; margin: 0;',
+	'  border: 2px solid #000 !important; background: #fff !important; color: #000;',
+	'  font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 14px;',
+	'  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M0 0h12L6 8z\' fill=\'%23000000\'/%3E%3C/svg%3E") !important;',
+	'  background-repeat: no-repeat !important; background-position: right 12px center !important;',
+	'}',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > .open,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .open,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .open { display: none !important; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul { display: none; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown[open] > ul.dropdown,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[open] > ul.dropdown,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[open] > ul.dropdown {',
+	'  display: block; position: absolute; top: 100%; left: -2px; right: -2px; z-index: 100;',
+	'  margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid #000;',
+	'  max-height: 260px; overflow: auto;',
+	'}',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.dropdown > li,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.dropdown > li,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.dropdown > li {',
+	'  display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 14px;',
+	'  border-bottom: 1px solid #ddd; background: #fff; color: #000;',
+	'}',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.dropdown > li > form,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.dropdown > li > form,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.dropdown > li > form { display: inline-flex; margin: 0; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview {',
+	'  position: absolute; left: 12px; right: 36px; top: 0; bottom: 0; display: flex; align-items: center;',
+	'  gap: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; justify-content: flex-start;',
+	'}',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li { display: none; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li[display],',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li[display],',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li[display] { display: none; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li[display="0"],',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li[display="0"],',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li[display="0"] {',
+	'  display: inline-block; border: 0; background: none; padding: 0; margin: 0;',
+	'  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;',
+	'  font-size: 14px; vertical-align: middle;',
+	'}',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown[more] > ul.preview::after,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[more] > ul.preview::after,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[more] > ul.preview::after { content: "…"; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li form,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li form,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li form { display: none; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > .more,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .more,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .more {',
+	'  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; display: none;',
+	'}',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown[empty] > .more,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[empty] > .more,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[empty] > .more { display: none !important; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview { display: none !important; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > .agh-sum,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .agh-sum,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .agh-sum {',
+	'  position: absolute; left: 12px; right: 36px; top: 50%; transform: translateY(-50%);',
+	'  font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
+	'  pointer-events: none;',
+	'}'
+].join('\n');
+
+function injectFixStyle() {
+	if (document.getElementById(STYLE_ID))
+		return;
+	document.head.appendChild(E('style', { 'id': STYLE_ID }, [ FIX_CSS ]));
+}
+
+
+/* 多选下拉的收起状态只显示一行摘要，避免长标签把框撑乱 */
+function setupSummary(dd) {
+	if (!dd || dd.querySelector('.agh-sum'))
+		return;
+
+	var sum = E('span', { 'class': 'agh-sum' });
+	dd.appendChild(sum);
+
+	function refresh() {
+		var sel = dd.querySelectorAll('ul.dropdown > li[selected]');
+
+		if (sel.length === 0) {
+			var ph = dd.querySelector('li[placeholder]');
+			var more = dd.querySelector('.more');
+			sum.textContent = (ph && ph.textContent.trim())
+				|| (more && more.textContent) || '--';
+		}
+		else if (sel.length === 1) {
+			sum.textContent = sel[0].textContent.trim();
+		}
+		else {
+			sum.textContent = _('Selected') + ' ' + sel.length;
+		}
+	}
+
+	dd.addEventListener('click', function() {
+		window.setTimeout(refresh, 0);
+	});
+
+	refresh();
+}
+
 return view.extend({
 	load: function() {
+		injectFixStyle();
 		return uci.load('AdGuardHome').then(function() {
 			return getCoreInfo();
 		});
 	},
+
 
 	render: function(info) {
 		var m, s, o;
@@ -500,8 +622,7 @@ return view.extend({
 		o.depends('mirror', 'custom');
 
 		/* 其它设置 */
-		o = s.taboption('other', form.ListValue, 'upprotect', _('Keep files when system upgrade'));
-		o.value('', _('none'));
+		o = s.taboption('other', form.DynamicList, 'upprotect', _('Keep files when system upgrade'));
 		o.value('$binpath', _('core bin'));
 		o.value('$configpath', _('config file'));
 		o.value('$logfile', _('log file'));
@@ -509,18 +630,14 @@ return view.extend({
 		o.value('$workdir/data/stats.db', _('stats.db'));
 		o.value('$workdir/data/querylog.json', _('querylog.json'));
 		o.value('$workdir/data/filters', _('filters'));
-		o.default = '';
 		o.rmempty = true;
 
-		var backupfile = s.taboption('other', form.ListValue, 'backupfile',
+		var backupfile = s.taboption('other', form.MultiValue, 'backupfile',
 			_('Backup workdir files when shutdown'), _('Will be restore when workdir/data is empty'));
-		backupfile.value('', _('none'));
 		backupfile.value('filters', 'filters');
 		backupfile.value('stats.db', 'stats.db');
 		backupfile.value('querylog.json', 'querylog.json');
 		backupfile.value('sessions.db', 'sessions.db');
-		backupfile.default = '';
-		backupfile.rmempty = true;
 
 		var backupwdpath = s.taboption('other', form.Value, 'backupwdpath', _('Backup workdir path'));
 		backupwdpath.default = '/etc/AdGuardHome';
@@ -542,14 +659,11 @@ return view.extend({
 			}
 		}).catch(function() {});
 
-		o = s.taboption('other', form.ListValue, 'crontab', _('Crontab task'),
+		o = s.taboption('other', form.MultiValue, 'crontab', _('Crontab task'),
 			_('Please change time and args in crontab'));
-		o.value('', _('none'));
 		o.value('autohost', _('Auto update ipv6 hosts and restart AdGuardHome'));
 		o.value('autogfw', _('Auto update gfwlist and restart AdGuardHome'));
 		o.value('autogfwipset', _('Auto update ipset list and restart AdGuardHome'));
-		o.default = '';
-		o.rmempty = true;
 
 		/* ---- GFW 列表：一个模式选择 + 状态 + 一个同步按钮 ---- */
 		var gfwDesc = _('Currently active:') + ' ';
@@ -593,6 +707,10 @@ return view.extend({
 		return m.render().then(function(node) {
 			/* 状态横幅放在标题/说明之后、表单之前 */
 			var wrap = E('div', {}, [].concat(node));
+
+			Array.prototype.forEach.call(wrap.querySelectorAll('.cbi-dropdown'), function(dd) {
+				setupSummary(dd);
+			});
 			var status = E('fieldset', { 'class': 'cbi-section' }, statusP);
 			var first = wrap.querySelector('.cbi-section');
 

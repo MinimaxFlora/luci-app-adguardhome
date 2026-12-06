@@ -392,6 +392,10 @@ msgstr ""
 msgid "Runtime log file"
 msgstr ""
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Selected"
+msgstr ""
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:489
 msgid "sessions.db"
 msgstr ""
