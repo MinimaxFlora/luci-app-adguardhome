@@ -462,15 +462,16 @@ function setupSummary(dd) {
 
 			var total = totalChoices;
 
+			var addItem = dyn.querySelector(':scope > .add-item');
+
 			if (total > 0 && items.length >= total) {
-				sum.textContent = _('All selected');
-				dd.setAttribute('data-agh-all', '1');
-				/* 全部选完就禁用下拉，删掉一条后自动恢复 */
-				dd.style.pointerEvents = 'none';
+				/* 全部选完就把“选择框”整个收起来，删掉一条后自动恢复 */
+				if (addItem)
+					addItem.style.display = 'none';
 			}
 			else {
-				dd.removeAttribute('data-agh-all');
-				dd.style.pointerEvents = '';
+				if (addItem)
+					addItem.style.display = '';
 
 				if (items.length === 0) {
 					sum.textContent = phText || '--';
