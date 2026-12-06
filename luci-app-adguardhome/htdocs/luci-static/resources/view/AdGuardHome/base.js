@@ -433,11 +433,15 @@ function setupSummary(dd) {
 	if (cust)
 		cust.parentNode.removeChild(cust);
 
+	var ph0 = dd.querySelector('li[placeholder]');
+	var placeholderText = ph0 ? ph0.textContent.trim() : '';
 	var sum = E('span', { 'class': 'agh-sum' });
 	dd.insertBefore(sum, dd.firstChild);
 
 	function refresh() {
-		/* 不要“自定义输入”那一行 */
+		/* 先把占位文案记下来，再移除“自定义输入”和占位行 */
+		var ph = dd.querySelector('li[placeholder]');
+		var phText = ph ? ph.textContent.trim() : placeholderText;
 		var cust = dd.querySelectorAll('li[unselectable], li[placeholder]');
 
 		for (var i = 0; i < cust.length; i++)
@@ -446,10 +450,9 @@ function setupSummary(dd) {
 		var sel = dd.querySelectorAll('ul.dropdown > li[selected]');
 
 		if (sel.length === 0) {
-			var ph = dd.querySelector('li[placeholder]');
 			var more = dd.querySelector('.more');
-			sum.textContent = (ph && ph.textContent.trim())
-				|| (more && more.textContent) || '--';
+			var moreText = (more && more.textContent !== '···') ? more.textContent : '';
+			sum.textContent = phText || moreText || '--';
 		}
 		else if (sel.length === 1) {
 			sum.textContent = sel[0].textContent.trim();
