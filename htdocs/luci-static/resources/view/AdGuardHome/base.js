@@ -680,8 +680,7 @@ return view.extend({
 		o.default = '0';
 		o.rmempty = true;
 
-		/* 下载加速：选择一个固定加速站，或自定义前缀列表。
-		 * 实际生效的仍是 update_mirror（脚本读它；为空表示直连 + 内置加速站）。 */
+		/* 下载加速：mirror 决定通道；custom 时读取 update_mirror 前缀。 */
 		o = s.taboption('core', form.ListValue, 'mirror', _('Download acceleration'),
 			_('Preferred mirror first, then fall back to the built-in ones'));
 		o.value('auto', _('Auto (built-in mirrors)'));
