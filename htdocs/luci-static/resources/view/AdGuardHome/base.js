@@ -108,7 +108,8 @@ var UpdateCore = form.DummyValue.extend({
 
 		var updateBtn = E('button', {
 			'class': 'btn cbi-button cbi-button-apply',
-			'id': 'apply_update_button'
+			'id': 'apply_update_button',
+			'style': 'margin-right:10px'
 		}, [ _('Update core version') ]);
 
 		var forceBtn = E('button', {
