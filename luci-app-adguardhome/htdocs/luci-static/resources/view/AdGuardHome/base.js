@@ -429,10 +429,20 @@ function setupSummary(dd) {
 	if (!dd || dd.querySelector('.agh-sum'))
 		return;
 
+	var cust = dd.querySelector('ul.dropdown > li[unselectable]');
+	if (cust)
+		cust.parentNode.removeChild(cust);
+
 	var sum = E('span', { 'class': 'agh-sum' });
 	dd.insertBefore(sum, dd.firstChild);
 
 	function refresh() {
+		/* 不要“自定义输入”那一行 */
+		var cust = dd.querySelectorAll('li[unselectable], li[placeholder]');
+
+		for (var i = 0; i < cust.length; i++)
+			cust[i].parentNode.removeChild(cust[i]);
+
 		var sel = dd.querySelectorAll('ul.dropdown > li[selected]');
 
 		if (sel.length === 0) {
@@ -632,7 +642,7 @@ return view.extend({
 		o.value('$workdir/data/filters', _('filters'));
 		o.rmempty = true;
 
-		var backupfile = s.taboption('other', form.MultiValue, 'backupfile',
+		var backupfile = s.taboption('other', form.DynamicList, 'backupfile',
 			_('Backup workdir files when shutdown'), _('Will be restore when workdir/data is empty'));
 		backupfile.value('filters', 'filters');
 		backupfile.value('stats.db', 'stats.db');
@@ -659,7 +669,7 @@ return view.extend({
 			}
 		}).catch(function() {});
 
-		o = s.taboption('other', form.MultiValue, 'crontab', _('Crontab task'),
+		o = s.taboption('other', form.DynamicList, 'crontab', _('Crontab task'),
 			_('Please change time and args in crontab'));
 		o.value('autohost', _('Auto update ipv6 hosts and restart AdGuardHome'));
 		o.value('autogfw', _('Auto update gfwlist and restart AdGuardHome'));

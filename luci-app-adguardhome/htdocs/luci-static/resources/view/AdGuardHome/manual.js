@@ -192,7 +192,7 @@ return view.extend({
 					if (container)
 						insertAfter(E('div', {
 							'class': 'button-row',
-							'style': 'display:flex;justify-content:flex-end;gap:10px;margin-top:12px;padding-right:8px;grid-column:1/-1;width:100%;box-sizing:border-box'
+							'style': 'display:flex;justify-content:flex-end;gap:10px;margin-top:26px;padding-right:8px;grid-column:1/-1;width:100%;box-sizing:border-box'
 						}, nodes), container);
 				});
 
