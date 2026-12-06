@@ -402,6 +402,14 @@ var FIX_CSS = [
 	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .more {',
 	'  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; display: none;',
 	'}',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.dropdown > li[unselectable],',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.dropdown > li[unselectable],',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.dropdown > li[unselectable] { display: none; }',
+	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown.agh-full,',
+	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown.agh-full,',
+	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown.agh-full {',
+	'  opacity: .55; pointer-events: none;',
+	'}',
 	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown[empty] > .more,',
 	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[empty] > .more,',
 	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[empty] > .more { display: none !important; }',
@@ -442,10 +450,11 @@ function setupSummary(dd) {
 	dd.insertBefore(sum, dd.firstChild);
 
 	function refresh() {
-		/* 先把占位文案记下来，再移除“自定义输入”和占位行 */
+		/* 先把占位文案记下来，再移除“自定义输入”和占位行；
+		 * 已选项的 li 必须留在 DOM 里（只是 unselectable），删条目时控件靠它恢复可选。 */
 		var ph = dd.querySelector('li[placeholder]');
 		var phText = ph ? ph.textContent.trim() : placeholderText;
-		var cust = dd.querySelectorAll('li[unselectable], li[placeholder]');
+		var cust = dd.querySelectorAll('li[unselectable] > input[type="text"], li[placeholder]');
 
 		for (var i = 0; i < cust.length; i++)
 			cust[i].parentNode.removeChild(cust[i]);
@@ -462,16 +471,13 @@ function setupSummary(dd) {
 
 			var total = totalChoices;
 
-			var addItem = dyn.querySelector(':scope > .add-item');
-
 			if (total > 0 && items.length >= total) {
-				/* 全部选完就把“选择框”整个收起来，删掉一条后自动恢复 */
-				if (addItem)
-					addItem.style.display = 'none';
+				/* 全部选完：框保留但禁用，避免布局跳动；删一条自动恢复 */
+				sum.textContent = _('All selected');
+				dd.classList.add('agh-full');
 			}
 			else {
-				if (addItem)
-					addItem.style.display = '';
+				dd.classList.remove('agh-full');
 
 				if (items.length === 0) {
 					sum.textContent = phText || '--';

@@ -11,96 +11,76 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "(ipset only)"
-msgstr "(仅 ipset)"
-
-msgid "Add"
-msgstr "添加"
-
-msgid "Add gfwlist"
-msgstr "添加 GFW 列表"
-
-msgid "Added"
-msgstr "已添加"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:540
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:546
 msgid "AdGuard Home"
 msgstr "AdGuard Home"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:634
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:640
 msgid "AdGuardHome Bin path if no bin will auto download"
 msgstr "AdGuardHome 执行文件路径 如果没有执行文件将自动下载"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:651
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:657
 msgid "AdGuardHome config path"
 msgstr "AdGuardHome 配置文件路径"
 
-msgid "AdGuardHome redirect mode"
-msgstr "AdGuardHome 重定向模式"
-
-msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
-msgstr "AdGuardHome 运行日志, 如果填 syslog 将写入系统日志; 如果该项为空则不记录运行日志"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:665
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:671
 msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
 msgstr "AdGuardHome 运行日志文件；填 syslog 写入系统日志；留空则不记录日志"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:658
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:664
 msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "AdGuardHome 工作目录包含规则，审计日志和数据库"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:505
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:476
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:511
 msgid "All selected"
 msgstr "已全部选择"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:760
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:766
 msgid "Apply GFW list now"
 msgstr "立即应用 GFW 列表"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:678
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:684
 msgid "Auto (built-in mirrors)"
 msgstr "自动（内置加速站）"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:734
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:740
 msgid "Auto update gfwlist and restart AdGuardHome"
 msgstr "自动更新 GFW 列表并重启 AdGuardHome"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:735
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:741
 msgid "Auto update ipset list and restart AdGuardHome"
 msgstr "自动更新 ipset 列表并重启 AdGuardHome"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:733
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:739
 msgid "Auto update ipv6 hosts and restart AdGuardHome"
 msgstr "自动更新 ipv6 主机并重启 AdGuardHome"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:705
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:711
 msgid "Backup workdir files when shutdown"
 msgstr "在关机时备份工作目录文件"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:711
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:717
 msgid "Backup workdir path"
 msgstr "工作目录备份路径"
 
-msgid "Base Setting"
-msgstr "基础设置"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:604
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "测试版"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:633
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:639
 msgid "Bin Path"
 msgstr "执行文件路径"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:641
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:647
 msgid "bin use less space,but may have compatibility issues"
 msgstr "减小执行文件空间占用，但是可能压缩后有兼容性问题"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:596
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:602
 msgid "Browser management port"
 msgstr "网页管理端口"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:622
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:628
 msgid "Change management password"
 msgstr "更改登录密码"
 
@@ -109,27 +89,27 @@ msgstr "更改登录密码"
 msgid "Check..."
 msgstr "检查中..."
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:544
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:550
 msgid "Collecting data..."
 msgstr "获取数据中..."
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:645
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:651
 msgid "compress best(can be slow for big files)"
 msgstr "最好的压缩(大文件可能慢)"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:644
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:650
 msgid "compress better"
 msgstr "更好的压缩"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:643
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:649
 msgid "compress faster"
 msgstr "快速压缩"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:696
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:702
 msgid "config file"
 msgstr "配置文件"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:651
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:657
 msgid "Config Path"
 msgstr "配置文件路径"
 
@@ -137,11 +117,11 @@ msgstr "配置文件路径"
 msgid "Configuration check failed"
 msgstr "配置校验失败"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:695
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:701
 msgid "core bin"
 msgstr "核心执行文件"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:588
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:594
 msgid "Core Config"
 msgstr "内核设置"
 
@@ -149,44 +129,35 @@ msgstr "内核设置"
 msgid "core error"
 msgstr "内核异常"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:602
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:608
 msgid "Core Version"
 msgstr "核心版本"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:731
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:737
 msgid "Crontab task"
 msgstr "计划任务"
 
-msgid "Culculate"
-msgstr "计算"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:611
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:617
 msgid "Current core version:"
 msgstr "当前核心版本:"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:738
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:744
 msgid "Currently active:"
 msgstr "当前生效："
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:682
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:688
 msgid "Custom"
 msgstr "自定义"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:686
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:692
 msgid "Custom mirror prefixes"
 msgstr "自定义加速站前缀"
-
-msgid "Del"
-msgstr "删除"
-
-msgid "Del gfwlist"
-msgstr "删除 GFW 列表"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:120
 msgid "dellog"
 msgstr "删除日志"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:676
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:682
 msgid "Download acceleration"
 msgstr "下载加速"
 
@@ -194,15 +165,15 @@ msgstr "下载加速"
 msgid "download log"
 msgstr "下载日志"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:592
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:598
 msgid "Enable"
 msgstr "启用"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:623
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:629
 msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
 msgstr "输入新密码，点『载入计算模块』，再点『计算』，最后保存并应用"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:701
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:707
 msgid "filters"
 msgstr "过滤器"
 
@@ -210,23 +181,20 @@ msgstr "过滤器"
 msgid "Force update"
 msgstr "强制更新核心"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:541
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:547
 msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
 msgstr "全网络广告和跟踪程序拦截 DNS 服务器，默认账号和密码均为：admin"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:752
 msgid "GFW list mode"
 msgstr "GFW 列表模式"
 
-msgid "Gfwlist domain upstream dns service"
-msgstr "GFW 列表域名上游服务器"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:753
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:759
 msgid "Gfwlist upstream dns server"
 msgstr "GFW 列表上游服务器"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:742
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:749
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:755
 msgid "IPSET split"
 msgstr "IPSET 分流"
 
@@ -234,11 +202,11 @@ msgstr "IPSET 分流"
 msgid "is empty"
 msgstr "为空"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:694
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:700
 msgid "Keep files when system upgrade"
 msgstr "系统升级时保留文件"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:603
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:609
 msgid "Latest Version"
 msgstr "最新版"
 
@@ -256,19 +224,13 @@ msgstr "载入中"
 msgid "localtime"
 msgstr "本地时间"
 
-msgid "Log"
-msgstr "日志"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:697
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:703
 msgid "log file"
 msgstr "日志文件"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:587
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:593
 msgid "Main Config"
 msgstr "主要设置"
-
-msgid "Manual Config"
-msgstr "手动设置"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:27
 msgid "no config"
@@ -278,34 +240,31 @@ msgstr "没有配置文件"
 msgid "no core"
 msgstr "没有核心"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:615
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:642
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:744
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:747
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:621
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:648
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:750
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:753
 msgid "none"
 msgstr "无"
 
-msgid "Not added"
-msgstr "未添加"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:554
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:566
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:560
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:572
 msgid "Not redirect"
 msgstr "未重定向"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:565
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:571
 msgid "NOT RUNNING"
 msgstr "未运行"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:754
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:760
 msgid "Only used in Upstream DNS split mode"
 msgstr "仅在上游 DNS 分流模式下使用"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:558
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:564
 msgid "Open Web Interface"
 msgstr "打开网页界面"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:589
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:595
 msgid "Other Config"
 msgstr "其它设置"
 
@@ -321,7 +280,7 @@ msgstr "路径是一个文件："
 msgid "Please add log path in config to enable log"
 msgstr "请在设置里填写日志路径以启用日志"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:732
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:738
 msgid "Please change time and args in crontab"
 msgstr "请在计划任务中修改时间和参数"
 
@@ -329,29 +288,23 @@ msgstr "请在计划任务中修改时间和参数"
 msgid "Please save/apply"
 msgstr "请点击[保存/应用]"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:677
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:683
 msgid "Preferred mirror first, then fall back to the built-in ones"
 msgstr "优先使用所选加速站，失败后自动回退其它内置站点"
 
-msgid "Press load culculate model and culculate finally save/apply"
-msgstr "先输入你想要的密码，点击[载入计算模块]，然后点击[计算]，最后点击下方[保存&应用]"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:700
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:706
 msgid "querylog.json"
 msgstr "审计日志.json"
 
-msgid "Redirect"
-msgstr "重定向"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:617
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:623
 msgid "Redirect 53 port to AdGuardHome"
 msgstr "重定向 53 端口到 AdGuardHome"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:614
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:620
 msgid "Redirect mode"
 msgstr "重定向模式"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:554
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:560
 msgid "Redirected"
 msgstr "已重定向"
 
@@ -364,61 +317,61 @@ msgstr "重新载入配置"
 msgid "reverse"
 msgstr "逆序"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:740
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:742
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:748
 msgid "rules"
 msgstr "条规则"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:616
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:622
 msgid "Run as dnsmasq upstream server"
 msgstr "作为 dnsmasq 的上游服务器"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:552
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:558
 msgid "RUNNING"
 msgstr "运行中"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:761
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:767
 msgid "Runs in background using the saved mode; list refresh needs network access"
 msgstr "按已保存的模式在后台执行；刷新列表需要设备能访问外网"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:664
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:670
 msgid "Runtime log file"
 msgstr "运行日志路径"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:484
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:511
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:490
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:517
 msgid "Selected"
 msgstr "已选"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:698
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:704
 msgid "sessions.db"
 msgstr "sessions.db"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:687
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:693
 msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
 msgstr "多个 URL 前缀用空格分隔，例如 https://gh-proxy.com/"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:628
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:634
 msgid "Start up only when the network is normal"
 msgstr "开机网络正常才启动"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:699
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:705
 msgid "stats.db"
 msgstr "stats.db"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:762
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:768
 msgid "Sync"
 msgstr "同步"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:769
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:775
 msgid "Syncing..."
 msgstr "同步中…"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:646
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:652
 msgid "try all available compression methods & filters [slow]"
 msgstr "尝试所有可能的压缩方法和过滤器[慢]"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:647
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:653
 msgid "try even more compression variants [very slow]"
 msgstr "尝试更多变体压缩手段[很慢]"
 
@@ -434,16 +387,16 @@ msgstr "更新失败"
 msgid "Updated"
 msgstr "已更新"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:607
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:613
 msgid "Upgrade Core"
 msgstr "更新核心"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:740
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:754
 msgid "Upstream DNS split"
 msgstr "上游 DNS 分流"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:618
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:624
 msgid "Use port 53 replace dnsmasq"
 msgstr "使用 53 端口替换 dnsmasq"
 
@@ -451,11 +404,11 @@ msgstr "使用 53 端口替换 dnsmasq"
 msgid "Use template"
 msgstr "使用模板"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:640
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:646
 msgid "use upx to compress bin after download"
 msgstr "下载后使用 upx 压缩执行文件"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:670
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:676
 msgid "Verbose log"
 msgstr "输出详细日志"
 
@@ -463,13 +416,10 @@ msgstr "输出详细日志"
 msgid "WARNING!!! no bin found apply config will not be test"
 msgstr "警告！！！未找到执行文件，提交配置将不会进行校验"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:705
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:711
 msgid "Will be restore when workdir/data is empty"
 msgstr "在工作目录/data 为空的时候恢复"
 
-msgid "will set to name gfwlist"
-msgstr "将设置为 gfwlist 名称"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:657
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "工作目录"

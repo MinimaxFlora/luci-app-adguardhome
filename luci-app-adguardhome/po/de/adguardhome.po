@@ -7,96 +7,76 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "(ipset only)"
-msgstr "(nur IPset)"
-
-msgid "Add"
-msgstr "Hinzufügen"
-
-msgid "Add gfwlist"
-msgstr "Gfwlist hinzufügen"
-
-msgid "Added"
-msgstr "Hinzugefügt"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:540
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:546
 msgid "AdGuard Home"
 msgstr "AdGuard-Startseite"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:634
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:640
 msgid "AdGuardHome Bin path if no bin will auto download"
 msgstr "AdGuardHome-Bin-Pfad, wenn kein Bin automatisch heruntergeladen wird"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:651
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:657
 msgid "AdGuardHome config path"
 msgstr "AdGuardHome-Konfigurationspfad"
 
-msgid "AdGuardHome redirect mode"
-msgstr "AdGuardHome-Umleitungsmodus"
-
-msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
-msgstr "AdGuardHome-Laufzeitprotokolldatei, wenn „Syslog“: in das Systemprotokoll schreiben; wenn leer, kein Protokoll"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:665
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:671
 msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
 msgstr "AdGuardHome-Laufzeitprotokolldatei; 'syslog' schreibt in das Systemprotokoll; leer deaktiviert die Protokollierung"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:658
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:664
 msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "Das AdGuardHome-Arbeitsverzeichnis umfasst Regeln, Prüfprotokoll und Datenbank"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:505
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:476
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:511
 msgid "All selected"
 msgstr "Alle ausgewählt"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:760
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:766
 msgid "Apply GFW list now"
 msgstr "Jetzt GFW-Liste anwenden"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:678
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:684
 msgid "Auto (built-in mirrors)"
 msgstr "Auto (eingebaute Spiegel)"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:734
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:740
 msgid "Auto update gfwlist and restart AdGuardHome"
 msgstr "Gfwlist automatisch aktualisieren und AdGuardHome neu starten"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:735
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:741
 msgid "Auto update ipset list and restart AdGuardHome"
 msgstr "IPset-Liste automatisch aktualisieren und AdGuardHome neu starten"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:733
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:739
 msgid "Auto update ipv6 hosts and restart AdGuardHome"
 msgstr "IPv6-Hosts automatisch aktualisieren und AdGuardHome neu starten"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:705
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:711
 msgid "Backup workdir files when shutdown"
 msgstr "Sichern Sie die Arbeitsverzeichnisdateien beim Herunterfahren"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:711
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:717
 msgid "Backup workdir path"
 msgstr "Pfad zum Backup-Arbeitsverzeichnis"
 
-msgid "Base Setting"
-msgstr "Grundeinstellung"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:604
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "Beta-Version"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:633
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:639
 msgid "Bin Path"
 msgstr "Bin-Pfad"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:641
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:647
 msgid "bin use less space,but may have compatibility issues"
 msgstr "bin benötigen weniger Speicherplatz, können jedoch Kompatibilitätsprobleme haben"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:596
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:602
 msgid "Browser management port"
 msgstr "Browser-Verwaltungsport"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:622
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:628
 msgid "Change management password"
 msgstr "Verwaltungspasswort ändern"
 
@@ -105,27 +85,27 @@ msgstr "Verwaltungspasswort ändern"
 msgid "Check..."
 msgstr "Überprüfen Sie..."
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:544
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:550
 msgid "Collecting data..."
 msgstr "Daten sammeln..."
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:645
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:651
 msgid "compress best(can be slow for big files)"
 msgstr "Am besten komprimieren (kann bei großen Dateien langsam sein)"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:644
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:650
 msgid "compress better"
 msgstr "besser komprimieren"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:643
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:649
 msgid "compress faster"
 msgstr "schneller komprimieren"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:696
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:702
 msgid "config file"
 msgstr "config-Datei"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:651
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:657
 msgid "Config Path"
 msgstr "Konfigurationspfad"
 
@@ -133,11 +113,11 @@ msgstr "Konfigurationspfad"
 msgid "Configuration check failed"
 msgstr "Die Konfigurationsprüfung ist fehlgeschlagen"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:695
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:701
 msgid "core bin"
 msgstr "Kernbehälter"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:588
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:594
 msgid "Core Config"
 msgstr "Kernkonfiguration"
 
@@ -145,44 +125,35 @@ msgstr "Kernkonfiguration"
 msgid "core error"
 msgstr "Kernfehler"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:602
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:608
 msgid "Core Version"
 msgstr "Kernversion"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:731
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:737
 msgid "Crontab task"
 msgstr "Crontab-Aufgabe"
 
-msgid "Culculate"
-msgstr "Kultivieren"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:611
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:617
 msgid "Current core version:"
 msgstr "Aktuelle Kernversion:"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:738
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:744
 msgid "Currently active:"
 msgstr "Derzeit aktiv:"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:682
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:688
 msgid "Custom"
 msgstr "Benutzerdefiniert"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:686
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:692
 msgid "Custom mirror prefixes"
 msgstr "Benutzerdefinierte Spiegelpräfixe"
-
-msgid "Del"
-msgstr ""
-
-msgid "Del gfwlist"
-msgstr "Gfwlist löschen"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:120
 msgid "dellog"
 msgstr ""
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:676
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:682
 msgid "Download acceleration"
 msgstr "Beschleunigung herunterladen"
 
@@ -190,15 +161,15 @@ msgstr "Beschleunigung herunterladen"
 msgid "download log"
 msgstr "Protokoll herunterladen"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:592
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:598
 msgid "Enable"
 msgstr "Aktivieren"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:623
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:629
 msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
 msgstr "Geben Sie das neue Passwort ein, klicken Sie auf „Culculate-Modell laden“ und dann auf „Culculate“ und schließlich speichern/anwenden"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:701
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:707
 msgid "filters"
 msgstr "Filter"
 
@@ -206,23 +177,20 @@ msgstr "Filter"
 msgid "Force update"
 msgstr "Aktualisierung erzwingen"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:541
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:547
 msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
 msgstr "Kostenlose und quelloffene, leistungsstarke netzwerkweite Anzeigen und Tracker, die den DNS-Server blockieren."
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:752
 msgid "GFW list mode"
 msgstr "GFW-Listenmodus"
 
-msgid "Gfwlist domain upstream dns service"
-msgstr "Upstream-DNS-Dienst der Gfwlist-Domäne"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:753
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:759
 msgid "Gfwlist upstream dns server"
 msgstr "Gfwlist-Upstream-DNS-Server"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:742
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:749
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:755
 msgid "IPSET split"
 msgstr "IPSET-Split"
 
@@ -230,11 +198,11 @@ msgstr "IPSET-Split"
 msgid "is empty"
 msgstr "ist leer"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:694
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:700
 msgid "Keep files when system upgrade"
 msgstr "Behalten Sie die Dateien beim System-Upgrade"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:603
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:609
 msgid "Latest Version"
 msgstr "Neueste Version"
 
@@ -252,19 +220,13 @@ msgstr "Laden..."
 msgid "localtime"
 msgstr "Ortszeit"
 
-msgid "Log"
-msgstr "Protokoll"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:697
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:703
 msgid "log file"
 msgstr "Protokolldatei"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:587
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:593
 msgid "Main Config"
 msgstr "Hauptkonfiguration"
-
-msgid "Manual Config"
-msgstr "Manuelle Konfiguration"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:27
 msgid "no config"
@@ -274,34 +236,31 @@ msgstr "keine Konfiguration"
 msgid "no core"
 msgstr "kein Kern"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:615
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:642
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:744
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:747
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:621
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:648
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:750
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:753
 msgid "none"
 msgstr "keine"
 
-msgid "Not added"
-msgstr "Nicht hinzugefügt"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:554
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:566
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:560
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:572
 msgid "Not redirect"
 msgstr "Nicht umleiten"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:565
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:571
 msgid "NOT RUNNING"
 msgstr "NICHT LÄUFT"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:754
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:760
 msgid "Only used in Upstream DNS split mode"
 msgstr "Wird nur im Upstream-DNS-Split-Modus verwendet"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:558
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:564
 msgid "Open Web Interface"
 msgstr "Öffnen Sie die Weboberfläche"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:589
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:595
 msgid "Other Config"
 msgstr "Andere Konfig"
 
@@ -317,7 +276,7 @@ msgstr "Pfad ist eine Datei:"
 msgid "Please add log path in config to enable log"
 msgstr "Bitte fügen Sie den Protokollpfad in der Konfiguration hinzu, um das Protokoll zu aktivieren"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:732
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:738
 msgid "Please change time and args in crontab"
 msgstr "Bitte ändern Sie Zeit und Argumente in Crontab"
 
@@ -325,29 +284,23 @@ msgstr "Bitte ändern Sie Zeit und Argumente in Crontab"
 msgid "Please save/apply"
 msgstr "Bitte speichern/bewerben"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:677
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:683
 msgid "Preferred mirror first, then fall back to the built-in ones"
 msgstr "Bevorzugen Sie zuerst den Spiegel und greifen Sie dann auf die eingebauten zurück"
 
-msgid "Press load culculate model and culculate finally save/apply"
-msgstr "Klicken Sie auf „Modell laden“, „Berechnung“ und schließlich „Speichern/Anwenden“."
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:700
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:706
 msgid "querylog.json"
 msgstr ""
 
-msgid "Redirect"
-msgstr "Weiterleiten"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:617
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:623
 msgid "Redirect 53 port to AdGuardHome"
 msgstr "Leiten Sie Port 53 zu AdGuardHome um"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:614
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:620
 msgid "Redirect mode"
 msgstr "Umleitungsmodus"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:554
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:560
 msgid "Redirected"
 msgstr "Umgeleitet"
 
@@ -360,61 +313,61 @@ msgstr "Konfiguration neu laden"
 msgid "reverse"
 msgstr "umgekehrt"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:740
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:742
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:748
 msgid "rules"
 msgstr "Regeln"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:616
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:622
 msgid "Run as dnsmasq upstream server"
 msgstr "Als dnsmasq-Upstream-Server ausführen"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:552
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:558
 msgid "RUNNING"
 msgstr "LAUFEN"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:761
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:767
 msgid "Runs in background using the saved mode; list refresh needs network access"
 msgstr "Läuft im Hintergrund im gespeicherten Modus; Für die Listenaktualisierung ist Netzwerkzugriff erforderlich"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:664
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:670
 msgid "Runtime log file"
 msgstr "Laufzeitprotokolldatei"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:484
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:511
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:490
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:517
 msgid "Selected"
 msgstr "Ausgewählt"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:698
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:704
 msgid "sessions.db"
 msgstr "session.db"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:687
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:693
 msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
 msgstr "Durch Leerzeichen getrennte URL-Präfixe, z. B. https://gh-proxy.com/"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:628
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:634
 msgid "Start up only when the network is normal"
 msgstr "Starten Sie nur, wenn das Netzwerk normal ist"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:699
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:705
 msgid "stats.db"
 msgstr ""
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:762
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:768
 msgid "Sync"
 msgstr "Synchronisieren"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:769
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:775
 msgid "Syncing..."
 msgstr "Synchronisierung..."
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:646
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:652
 msgid "try all available compression methods & filters [slow]"
 msgstr "Probieren Sie alle verfügbaren Komprimierungsmethoden und Filter aus [langsam]"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:647
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:653
 msgid "try even more compression variants [very slow]"
 msgstr "Probieren Sie noch mehr Komprimierungsvarianten aus [sehr langsam]"
 
@@ -430,16 +383,16 @@ msgstr "Update fehlgeschlagen"
 msgid "Updated"
 msgstr "Aktualisiert"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:607
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:613
 msgid "Upgrade Core"
 msgstr "Kern upgraden"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:740
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:754
 msgid "Upstream DNS split"
 msgstr "Upstream-DNS-Aufteilung"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:618
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:624
 msgid "Use port 53 replace dnsmasq"
 msgstr "Verwenden Sie Port 53 und ersetzen Sie dnsmasq"
 
@@ -447,11 +400,11 @@ msgstr "Verwenden Sie Port 53 und ersetzen Sie dnsmasq"
 msgid "Use template"
 msgstr "Vorlage verwenden"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:640
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:646
 msgid "use upx to compress bin after download"
 msgstr "Verwenden Sie UpX, um den Bin nach dem Download zu komprimieren"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:670
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:676
 msgid "Verbose log"
 msgstr "Ausführliches Protokoll"
 
@@ -459,13 +412,10 @@ msgstr "Ausführliches Protokoll"
 msgid "WARNING!!! no bin found apply config will not be test"
 msgstr "ACHTUNG!!! Kein Bin gefunden. Apply Config wird nicht getestet"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:705
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:711
 msgid "Will be restore when workdir/data is empty"
 msgstr "Wird wiederhergestellt, wenn Arbeitsverzeichnis/Daten leer sind"
 
-msgid "will set to name gfwlist"
-msgstr "wird auf den Namen gfwlist gesetzt"
-
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:657
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:663
 msgid "Work dir"
 msgstr "Arbeitsrichtung"
