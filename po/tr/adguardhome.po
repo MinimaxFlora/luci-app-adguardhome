@@ -423,3 +423,15 @@ msgstr "Çalışma yöneticisi"
 #: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
 msgid "Manual Config"
 msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
+msgid "Culculate"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:149
+msgid "Updating, see the Log page for details"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:440
+msgid "Auto detects and uses the fastest mirror; a manual choice always uses that mirror"
+msgstr ""

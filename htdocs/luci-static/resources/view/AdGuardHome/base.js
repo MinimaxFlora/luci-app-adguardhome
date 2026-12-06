@@ -10,6 +10,8 @@
 
 var FILES = common.FILES;
 
+var SELECT_ARROW_SVG = 'url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M0 0h12L6 8z\' fill=\'%23000000\'/%3E%3C/svg%3E")';
+
 /* ---------------------------------------------------------------------------
  * 页面数据采集
  * ------------------------------------------------------------------------- */
@@ -95,8 +97,6 @@ async function getCoreInfo() {
 
 var UpdateCore = form.DummyValue.extend({
 	renderWidget: function(section_id, option_index, cfgvalue) {
-		var logPos = 0;
-		var reverse = false;
 		var pollFn = null;
 
 		function stopPolling() {
@@ -118,86 +118,38 @@ var UpdateCore = form.DummyValue.extend({
 			'style': 'display:none'
 		}, [ _('Force update') ]);
 
-		var ta = E('textarea', {
-			'id': 'cbid.logview.1.conf',
-			'class': 'cbi-input-textarea',
-			'style': 'width:100%;display:block',
-			'rows': '5',
-			'cols': '60',
-			'readonly': 'readonly'
-		});
-
-		var reverseCb = E('input', {
-			'type': 'checkbox',
-			'id': 'reversetag',
-			'style': 'vertical-align:middle;height:auto'
-		});
-
-		var logView = E('div', { 'id': 'logview', 'style': 'display:none' }, [
-			reverseCb, _('reverse'), ta
-		]);
-
-		reverseCb.addEventListener('click', function() {
-			ta.value = ta.value.split('\n').reverse().join('\n');
-			reverse = !reverse;
-		});
+		var status = E('span', {
+			'id': 'update_status',
+			'style': 'margin-left:12px;color:#666;font-size:13px'
+		}, [ '' ]);
 
 		function finish() {
 			stopPolling();
-
-			/* 更新可能在第一次轮询之前就结束，补读一次剩余日志，
-			 * 否则进度框会是空的。 */
-			return common.helper([ 'log-since', FILES.updateLog, String(logPos) ]).then(function(res) {
-				var data = res.stdout || '';
-				if (data) {
-					logPos += new TextEncoder().encode(data).length;
-					if (reverse)
-						ta.value = data.split('\n').reverse().join('\n') + ta.value;
-					else
-						ta.value += data;
-				}
-			}).catch(function() {}).then(function() {
-				updateBtn.disabled = false;
-				return common.fileExists(FILES.updateFailed).then(function(failed) {
-					updateBtn.textContent = failed ? _('Update failed') : _('Updated');
-				});
+			updateBtn.disabled = false;
+			forceBtn.style.display = 'none';
+			return common.fileExists(FILES.updateFailed).then(function(failed) {
+				updateBtn.textContent = failed ? _('Update failed') : _('Updated');
+				status.textContent = failed ? _('Update failed') : '';
 			});
 		}
 
 		function pollCheck() {
-			logView.style.display = 'block';
 			stopPolling();
-
 			pollFn = L.bind(function() {
-				return common.helper([ 'log-since', FILES.updateLog, String(logPos) ]).then(function(res) {
-					var data = res.stdout || '';
-					if (data === '')
-						return common.fileExists(FILES.updateRunning).then(function(running) {
-							if (!running)
-								return finish();
-						});
-
-					logPos += new TextEncoder().encode(data).length;
-
-					if (reverse)
-						ta.value = data.split('\n').reverse().join('\n') + ta.value;
-					else
-						ta.value += data;
+				return common.fileExists(FILES.updateRunning).then(function(running) {
+					if (!running)
+						return finish();
 				}).catch(function() {});
 			}, this);
-
 			poll.add(pollFn, 3);
 		}
 
 		function startUpdate(force) {
-			logPos = 0;
-			ta.value = '';
 			updateBtn.disabled = true;
 			updateBtn.textContent = _('Check...');
 			forceBtn.style.display = 'inline';
+			status.textContent = _('Updating, see the Log page for details');
 
-			/* 后台启动，立即开始轮询：helper 里的 update-start 会 fork 出
-			 * update_core.sh 并重定向到日志文件，这里不等它返回。 */
 			common.helper([ 'update-start', force ? 'force' : '' ]).catch(function() {});
 			pollCheck();
 		}
@@ -205,24 +157,23 @@ var UpdateCore = form.DummyValue.extend({
 		updateBtn.addEventListener('click', function() { startUpdate(false); });
 		forceBtn.addEventListener('click', function() { startUpdate(true); });
 
-		var nodes = [ updateBtn, forceBtn ];
-
-		nodes.push(logView);
-
-		/* 页面刷新时若仍有更新在跑（或上次失败留有标记），恢复进度显示 */
 		Promise.all([
 			common.fileExists(FILES.updateRunning),
 			common.fileExists(FILES.updateFailed)
 		]).then(function(res) {
-			if (res[0] || res[1]) {
+			if (res[0]) {
 				updateBtn.disabled = true;
 				updateBtn.textContent = _('Check...');
 				forceBtn.style.display = 'inline';
+				status.textContent = _('Updating, see the Log page for details');
 				pollCheck();
+			}
+			else if (res[1]) {
+				updateBtn.textContent = _('Update failed');
 			}
 		});
 
-		return E('div', {}, nodes);
+		return E('div', {}, [ updateBtn, forceBtn, status ]);
 	}
 });
 
@@ -256,12 +207,13 @@ var ChpassValue = form.Value.extend({
 
 		btn.addEventListener('click', function(ev) {
 			var b = ev.currentTarget;
-			b.disabled = true;
-			b.textContent = _('loading...');
 
+			/* 第一次点击：加载 bcrypt 库，按钮变成“计算” */
 			if (typeof window.TwinBcrypt === 'undefined') {
+				b.disabled = true;
+				b.textContent = _('loading...');
 				return loadScript(L.resource('twin-bcrypt.min.js')).then(function() {
-					b.textContent = _('Load culculate model');
+					b.textContent = _('Culculate');
 					b.disabled = false;
 				}).catch(function() {
 					b.textContent = _('Load culculate model');
@@ -269,25 +221,28 @@ var ChpassValue = form.Value.extend({
 				});
 			}
 
-			var lv = self.getUIElement(section_id);
-			var value = lv ? lv.getValue() : '';
+			/* 输入框可能带 widget. 前缀，按 hashpass 后缀取当前控件 */
+			var lv = document.querySelector('input[id*="AdGuardHome.AdGuardHome.hashpass"]')
+				|| btn.closest('[data-agh-chpass]').querySelector('input');
 
-			if (value !== '') {
-				window.TwinBcrypt.hash(value, function(hash) {
-					var el = self.getUIElement(section_id);
-					if (el)
-						el.setValue(hash);
-					b.textContent = _('Please save/apply');
-					b.disabled = false;
-				});
+			if (!lv || !lv.value)
+				return;
+
+			/* 已经是 bcrypt 哈希就不再重复计算 */
+			if (/^\$2[aby]\$/.test(lv.value)) {
+				b.style.display = 'none';
+				return;
 			}
-			else {
-				b.textContent = _('is empty');
-				b.disabled = false;
-			}
+
+			b.disabled = true;
+			lv.value = window.TwinBcrypt.hashSync(lv.value);
+			lv.dispatchEvent(new Event('change', { bubbles: true }));
+			b.style.display = 'none';
 		});
 
-		return E('div', {}, [ input, E('div', { 'style': 'margin-top:8px' }, [ btn ]) ]);
+		var wrap = E('div', {}, [ input, E('div', { 'style': 'margin-top:8px' }, [ btn ]) ]);
+		wrap.setAttribute('data-agh-chpass', '1');
+		return wrap;
 	}
 });
 
@@ -339,204 +294,10 @@ function pathNotFileValidator() {
  * 视图
  * ------------------------------------------------------------------------- */
 
-var STYLE_ID = 'adguardhome-fix-style';
-var FIX_CSS = [
-	/* 多选下拉（MultiValue / DynamicList）与原生 select 外观保持一致 */
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown {',
-	'  position: relative; display: flex; align-items: center; box-sizing: border-box;',
-	'  width: 320px !important; height: 42px !important; min-height: 42px !important;',
-	'  padding: 0 36px 0 12px !important; margin: 0;',
-	'  border: 2px solid #000 !important; background: #fff !important; color: #000;',
-	'  font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 14px;',
-	'  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M0 0h12L6 8z\' fill=\'%23000000\'/%3E%3C/svg%3E") !important;',
-	'  background-repeat: no-repeat !important; background-position: right 12px center !important;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > .open,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .open,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .open { display: none !important; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul { display: none; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown[open] > ul.dropdown,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[open] > ul.dropdown,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[open] > ul.dropdown {',
-	'  display: block; position: absolute; top: 100%; left: -2px; right: -2px; z-index: 100;',
-	'  margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid #000;',
-	'  max-height: 260px; overflow: auto;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.dropdown > li,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.dropdown > li,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.dropdown > li {',
-	'  display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 14px;',
-	'  border-bottom: 1px solid #ddd; background: #fff; color: #000;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.dropdown > li > form,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.dropdown > li > form,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.dropdown > li > form { display: inline-flex; margin: 0; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview {',
-	'  position: absolute; left: 12px; right: 36px; top: 0; bottom: 0; display: flex; align-items: center;',
-	'  gap: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; justify-content: flex-start;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li { display: none; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li[display],',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li[display],',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li[display] { display: none; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li[display="0"],',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li[display="0"],',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li[display="0"] {',
-	'  display: inline-block; border: 0; background: none; padding: 0; margin: 0;',
-	'  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;',
-	'  font-size: 14px; vertical-align: middle;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown[more] > ul.preview::after,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[more] > ul.preview::after,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[more] > ul.preview::after { content: "…"; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview > li form,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview > li form,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview > li form { display: none; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .more {',
-	'  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; display: none;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.dropdown > li[unselectable],',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.dropdown > li[unselectable],',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.dropdown > li[unselectable] { display: none; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown.agh-full,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown.agh-full,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown.agh-full {',
-	'  opacity: .55; pointer-events: none;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown[empty] > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown[empty] > .more,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown[empty] > .more { display: none !important; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > ul.preview,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > ul.preview,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > ul.preview { display: none !important; }',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > .agh-sum,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .agh-sum,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .agh-sum {',
-	'  position: absolute; left: 12px; right: 36px; top: 50%; transform: translateY(-50%);',
-	'  font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
-	'  pointer-events: none;',
-	'}'
-].join('\n');
-
-function injectFixStyle() {
-	if (document.getElementById(STYLE_ID))
-		return;
-	document.head.appendChild(E('style', { 'id': STYLE_ID }, [ FIX_CSS ]));
-}
-
-
-/* 多选下拉的收起状态只显示一行摘要，避免长标签把框撑乱 */
-function setupSummary(dd) {
-	if (!dd || dd.querySelector('.agh-sum'))
-		return;
-
-	var cust = dd.querySelector('ul.dropdown > li[unselectable]');
-	if (cust)
-		cust.parentNode.removeChild(cust);
-
-	var ph0 = dd.querySelector('li[placeholder]');
-	var placeholderText = ph0 ? ph0.textContent.trim() : '';
-	var dyn0 = dd.closest('.cbi-dynlist');
-	var totalChoices = (dyn0 ? dyn0.querySelectorAll(':scope > .item').length : 0)
-		+ dd.querySelectorAll('ul.dropdown > li[data-value]:not([unselectable])').length;
-	var sum = E('span', { 'class': 'agh-sum' });
-	dd.insertBefore(sum, dd.firstChild);
-
-	function refresh() {
-		/* 先把占位文案记下来，再移除“自定义输入”和占位行；
-		 * 已选项的 li 必须留在 DOM 里（只是 unselectable），删条目时控件靠它恢复可选。 */
-		var ph = dd.querySelector('li[placeholder]');
-		var phText = ph ? ph.textContent.trim() : placeholderText;
-		var cust = dd.querySelectorAll('li[unselectable] > input[type="text"], li[placeholder]');
-
-		for (var i = 0; i < cust.length; i++)
-			cust[i].parentNode.removeChild(cust[i]);
-
-		var dyn = dd.closest('.cbi-dynlist');
-
-		if (dyn) {
-			/* DynamicList：已选项在 .cbi-dynlist > .item 里，未选项还在下拉里 */
-			var items = dyn.querySelectorAll(':scope > .item');
-			var lis = dd.querySelectorAll('ul.dropdown > li[data-value]:not([unselectable])').length;
-
-			if (lis > 0)
-				totalChoices = items.length + lis;
-
-			var total = totalChoices;
-
-			if (total > 0 && items.length >= total) {
-				/* 全部选完：框保留但禁用，避免布局跳动；删一条自动恢复 */
-				sum.textContent = _('All selected');
-				dd.classList.add('agh-full');
-			}
-			else {
-				dd.classList.remove('agh-full');
-
-				if (items.length === 0) {
-					sum.textContent = (phText || '--').replace(/^--\s*/, '').replace(/\s*--$/, '');
-				}
-				else if (items.length === 1) {
-					var sp = items[0].querySelector('span');
-					sum.textContent = sp ? sp.textContent.trim() : phText;
-				}
-				else {
-					sum.textContent = _('Selected') + ' ' + items.length;
-				}
-			}
-
-			return;
-		}
-
-		var sel = dd.querySelectorAll('ul.dropdown > li[selected]');
-		var lis2 = dd.querySelectorAll('ul.dropdown > li[data-value]').length;
-
-		if (lis2 > 0)
-			totalChoices = sel.length + lis2;
-
-		var total2 = totalChoices;
-
-		if (sel.length === 0) {
-			var more = dd.querySelector('.more');
-			var moreText = (more && more.textContent !== '···') ? more.textContent : '';
-			sum.textContent = (phText || moreText || '--').replace(/^--\s*/, '').replace(/\s*--$/, '');
-		}
-		else if (total2 > 0 && sel.length >= total2) {
-			sum.textContent = _('All selected');
-		}
-		else if (sel.length === 1) {
-			sum.textContent = sel[0].textContent.trim();
-		}
-		else {
-			sum.textContent = _('Selected') + ' ' + sel.length;
-		}
-	}
-
-	dd.addEventListener('click', function() {
-		window.setTimeout(refresh, 0);
-	});
-
-	if (dyn0) {
-		dyn0.addEventListener('cbi-dynlist-change', function() {
-			window.setTimeout(refresh, 0);
-		});
-	}
-
-	refresh();
-}
 
 return view.extend({
 	load: function() {
-		injectFixStyle();
+		console.info('luci-app-adguardhome UI rev 2026-12-06');
 		return uci.load('AdGuardHome').then(function() {
 			return getCoreInfo();
 		});
@@ -602,6 +363,10 @@ return view.extend({
 		o.default = '0';
 		o.rmempty = false;
 
+		o = s.taboption('basic', form.Flag, 'waitonboot', _('Start up only when the network is normal'));
+		o.default = '1';
+		o.rmempty = false;
+
 		o = s.taboption('basic', form.Value, 'httpport', _('Browser management port'));
 		o.placeholder = '3000';
 		o.default = '3000';
@@ -633,10 +398,6 @@ return view.extend({
 		o.default = '';
 		o.datatype = 'string';
 		o.rmempty = true;
-
-		o = s.taboption('basic', form.Flag, 'waitonboot', _('Start up only when the network is normal'));
-		o.default = '1';
-		o.rmempty = false;
 
 		/* 内核设置 */
 		o = s.taboption('core', form.Value, 'binpath', _('Bin Path'),
@@ -676,28 +437,16 @@ return view.extend({
 		o.rmempty = true;
 		o.write = pathNotDirValidator();
 
-		o = s.taboption('core', form.Flag, 'verbose', _('Verbose log'));
-		o.default = '0';
-		o.rmempty = true;
-
-		/* 下载加速：mirror 决定通道；custom 时读取 update_mirror 前缀。 */
+		/* 下载加速：auto 测速选最快，手动选择只用所选站点。 */
 		o = s.taboption('core', form.ListValue, 'mirror', _('Download acceleration'),
-			_('Preferred mirror first, then fall back to the built-in ones'));
+			_('Auto detects and uses the fastest mirror; a manual choice always uses that mirror'));
 		o.value('auto', _('Auto (built-in mirrors)'));
 		o.value('gh-proxy', 'gh-proxy.com');
 		o.value('ghfast', 'ghfast.top');
 		o.value('gh-proxy.net', 'gh-proxy.net');
 		o.value('tatalvpai', 'gh-proxy.tatalvpai.vip');
-		o.value('custom', _('Custom'));
 		o.default = info.mirror;
 		o.rmempty = false;
-
-		o = s.taboption('core', form.Value, 'update_mirror', _('Custom mirror prefixes'),
-			_('Space separated URL prefixes, e.g. https://gh-proxy.com/'));
-		o.placeholder = 'https://gh-proxy.com/ https://ghfast.top/';
-		o.datatype = 'string';
-		o.rmempty = true;
-		o.depends('mirror', 'custom');
 
 		/* 其它设置 */
 		o = s.taboption('other', form.DynamicList, 'upprotect', _('Keep files when system upgrade'));
@@ -786,9 +535,36 @@ return view.extend({
 			/* 状态横幅放在标题/说明之后、表单之前 */
 			var wrap = E('div', {}, [].concat(node));
 
+			/* 去掉多选下拉里的“自定义输入”行，只保留预设选项 */
 			Array.prototype.forEach.call(wrap.querySelectorAll('.cbi-dropdown'), function(dd) {
-				setupSummary(dd);
+				if (dd.__aghStripped)
+					return;
+				dd.__aghStripped = true;
+				dd.style.position = 'relative';
+				var arrow = dd.querySelector('.open');
+				if (arrow) {
+					/* 和主题 select 用同一个 12x8 的 SVG 箭头 */
+					arrow.style.cssText += 'position:absolute;right:12px;top:50%;transform:translateY(-50%);' +
+						'width:12px;height:8px;margin:0;padding:0;border:0;font-size:0;' +
+						'background-repeat:no-repeat;background-position:center;background-size:12px 8px;';
+					arrow.style.backgroundImage = SELECT_ARROW_SVG;
+				}
+				var clean = function() {
+					Array.prototype.forEach.call(dd.querySelectorAll('ul.dropdown > li'), function(li) {
+						if (li.hasAttribute('unselectable') && li.querySelector('input[type="text"]'))
+							li.parentNode.removeChild(li);
+					});
+					/* 占位符不要 -- 前缀 */
+					Array.prototype.forEach.call(dd.querySelectorAll('li[placeholder]'), function(li) {
+						li.textContent = li.textContent.replace(/^--\s*/, '').replace(/\s*--$/, '');
+					});
+				};
+				dd.addEventListener('click', function() { window.setTimeout(clean, 0); });
+				new MutationObserver(function() { window.setTimeout(clean, 0); })
+					.observe(dd, { childList: true, subtree: true });
+				clean();
 			});
+
 			var status = E('fieldset', { 'class': 'cbi-section' }, statusP);
 			var first = wrap.querySelector('.cbi-section');
 

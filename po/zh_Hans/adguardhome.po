@@ -427,3 +427,15 @@ msgstr "工作目录"
 #: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
 msgid "Manual Config"
 msgstr "手动设置"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
+msgid "Culculate"
+msgstr "计算"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:149
+msgid "Updating, see the Log page for details"
+msgstr "正在更新，详细日志见「日志」页"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:440
+msgid "Auto detects and uses the fastest mirror; a manual choice always uses that mirror"
+msgstr "自动模式测速并选择最快的加速站；手动选择时始终使用所选站点"

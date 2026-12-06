@@ -393,10 +393,17 @@ Update_Core(){
 	chmod +x ${downloadbin}
 	echo -e "  解压完成，核心大小: $(awk 'BEGIN{printf "%.2fMB\n",'$((`ls -l $downloadbin | awk '{print $5}'`))'/1000000}')"
 	if [[ ${upxflag} != off ]]; then
+		cp -f "$downloadbin" "${downloadbin}.orig" 2>/dev/null
 		UPX_Compress
 		echo -e "\n  使用 UPX 压缩，可能需要较长时间 ..."
 		/tmp/upx-${upx_latest_ver}-${Arch_upx}_linux/upx $upxflag $downloadbin > /dev/null 2>&1
-		echo -e "  压缩完成，核心大小: $(awk 'BEGIN{printf "%.2fMB\n",'$((`ls -l $downloadbin | awk '{print $5}'`))'/1000000}')"
+		if "$downloadbin" --version >/dev/null 2>&1; then
+			rm -f "${downloadbin}.orig"
+			echo -e "  压缩完成，核心大小: $(awk 'BEGIN{printf "%.2fMB\n",'$((`ls -l $downloadbin | awk '{print $5}'`))'/1000000}')"
+		else
+			mv -f "${downloadbin}.orig" "$downloadbin"
+			echo -e "  UPX 压缩后无法运行，已回退为未压缩版本"
+		fi
 	else
 		echo -e "  未启用 UPX 压缩，跳过。"
 	fi
