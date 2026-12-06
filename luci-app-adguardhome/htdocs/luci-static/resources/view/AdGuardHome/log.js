@@ -201,7 +201,9 @@ return view.extend({
 		var nodes = [ E('div', {}, headerNodes.concat([ ta ])) ];
 
 		if (hasLog) {
-			nodes.push(delBtn, ' ', dlBtn);
+			nodes.push(E('div', {
+				'style': 'display:flex;justify-content:flex-end;gap:10px;margin-top:12px;padding-right:8px'
+			}, [ delBtn, dlBtn ]));
 			/* poll.add 会立刻触发一次，不要再单独调用 pollOnce()：
 			 * 两次并发读会让 logPos 还没来得及更新，日志被重复显示一遍。 */
 			poll.add(L.bind(pollOnce, this), 3);
