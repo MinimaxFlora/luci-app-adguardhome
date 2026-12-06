@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="luci-app-adguardhome logo" width="160">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/adguard_home_darkmode.svg">
+  <img alt="AdGuard Home" src="assets/adguard_home_lightmode.svg" width="160">
+</picture>
 
 # luci-app-adguardhome
 
