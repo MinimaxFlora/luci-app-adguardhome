@@ -97,6 +97,8 @@ async function getCoreInfo() {
 
 var UpdateCore = form.DummyValue.extend({
 	renderWidget: function(section_id, option_index, cfgvalue) {
+		var logPos = 0;
+		var reverse = false;
 		var pollFn = null;
 
 		function stopPolling() {
@@ -118,37 +120,81 @@ var UpdateCore = form.DummyValue.extend({
 			'style': 'display:none'
 		}, [ _('Force update') ]);
 
-		var status = E('span', {
-			'id': 'update_status',
-			'style': 'margin-left:12px;color:#666;font-size:13px'
-		}, [ '' ]);
+		var ta = E('textarea', {
+			'id': 'cbid.logview.1.conf',
+			'class': 'cbi-input-textarea',
+			'style': 'width:100%;display:block',
+			'rows': '5',
+			'cols': '60',
+			'readonly': 'readonly'
+		});
+
+		var reverseCb = E('input', {
+			'type': 'checkbox',
+			'id': 'reversetag',
+			'style': 'vertical-align:middle;height:auto'
+		});
+
+		var logView = E('div', { 'id': 'logview', 'style': 'display:none' }, [
+			reverseCb, _('reverse'), ta
+		]);
+
+		reverseCb.addEventListener('click', function() {
+			ta.value = ta.value.split('\n').reverse().join('\n');
+			reverse = !reverse;
+		});
 
 		function finish() {
 			stopPolling();
-			updateBtn.disabled = false;
-			forceBtn.style.display = 'none';
-			return common.fileExists(FILES.updateFailed).then(function(failed) {
-				updateBtn.textContent = failed ? _('Update failed') : _('Updated');
-				status.textContent = failed ? _('Update failed') : '';
+
+			return common.helper([ 'log-since', FILES.updateLog, String(logPos) ]).then(function(res) {
+				var data = res.stdout || '';
+				if (data) {
+					logPos += new TextEncoder().encode(data).length;
+					if (reverse)
+						ta.value = data.split('\n').reverse().join('\n') + ta.value;
+					else
+						ta.value += data;
+				}
+			}).catch(function() {}).then(function() {
+				updateBtn.disabled = false;
+				return common.fileExists(FILES.updateFailed).then(function(failed) {
+					updateBtn.textContent = failed ? _('Update failed') : _('Updated');
+				});
 			});
 		}
 
 		function pollCheck() {
+			logView.style.display = 'block';
 			stopPolling();
+
 			pollFn = L.bind(function() {
-				return common.fileExists(FILES.updateRunning).then(function(running) {
-					if (!running)
-						return finish();
+				return common.helper([ 'log-since', FILES.updateLog, String(logPos) ]).then(function(res) {
+					var data = res.stdout || '';
+					if (data === '')
+						return common.fileExists(FILES.updateRunning).then(function(running) {
+							if (!running)
+								return finish();
+						});
+
+					logPos += new TextEncoder().encode(data).length;
+
+					if (reverse)
+						ta.value = data.split('\n').reverse().join('\n') + ta.value;
+					else
+						ta.value += data;
 				}).catch(function() {});
 			}, this);
+
 			poll.add(pollFn, 3);
 		}
 
 		function startUpdate(force) {
+			logPos = 0;
+			ta.value = '';
 			updateBtn.disabled = true;
 			updateBtn.textContent = _('Check...');
 			forceBtn.style.display = 'inline';
-			status.textContent = _('Updating, see the Log page for details');
 
 			common.helper([ 'update-start', force ? 'force' : '' ]).catch(function() {});
 			pollCheck();
@@ -157,23 +203,21 @@ var UpdateCore = form.DummyValue.extend({
 		updateBtn.addEventListener('click', function() { startUpdate(false); });
 		forceBtn.addEventListener('click', function() { startUpdate(true); });
 
+		var nodes = [ updateBtn, forceBtn, logView ];
+
 		Promise.all([
 			common.fileExists(FILES.updateRunning),
 			common.fileExists(FILES.updateFailed)
 		]).then(function(res) {
-			if (res[0]) {
+			if (res[0] || res[1]) {
 				updateBtn.disabled = true;
 				updateBtn.textContent = _('Check...');
 				forceBtn.style.display = 'inline';
-				status.textContent = _('Updating, see the Log page for details');
 				pollCheck();
-			}
-			else if (res[1]) {
-				updateBtn.textContent = _('Update failed');
 			}
 		});
 
-		return E('div', {}, [ updateBtn, forceBtn, status ]);
+		return E('div', {}, nodes);
 	}
 });
 
