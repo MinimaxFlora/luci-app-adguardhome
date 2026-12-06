@@ -29,7 +29,7 @@ jobs:
           # ImmortalWrt 25.12.x: apk
           - package_format: apk
             sdk_base_url: https://downloads.immortalwrt.org/releases/25.12.2/targets/x86/64
-            sdk_pattern: immortalwrt-sdk-25.12.0-x86-64_.*Linux-x86_64.tar.zst
+            sdk_pattern: immortalwrt-sdk-25.12.2-x86-64_.*Linux-x86_64.tar.zst
 
     steps:
       # --------------------------------------------------
@@ -252,11 +252,13 @@ jobs:
             exit 1
           fi
 
-          echo "Checking OpenWrt SDK prerequisites..."
+          # Do not run "make prereq" here.
+          # The SDK has no .config yet; its prerequisite target can fall
+          # through to menuconfig, which requires an interactive terminal.
+          # Prerequisites are checked automatically by the later build
+          # after the non-interactive .config/defconfig step.
 
-          make -s prereq
-
-          echo "SDK environment verified successfully."
+          echo "GNU install verified. SDK prerequisites will be checked during the configured build."
 
       # --------------------------------------------------
       # Prepare feeds
