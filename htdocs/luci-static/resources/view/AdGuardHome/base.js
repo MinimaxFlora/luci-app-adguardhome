@@ -342,13 +342,6 @@ function pathNotFileValidator() {
 return view.extend({
 	load: function() {
 		return uci.load('AdGuardHome').then(function() {
-			/* 自愈：配置为启用但 procd 里没有运行实例时，补一次 start */
-			if (uci.get('AdGuardHome', 'AdGuardHome', 'enabled') === '1')
-				return common.isRunning().then(function(running) {
-					if (!running)
-						return common.helper([ 'service-start' ]).catch(function() {});
-				});
-		}).then(function() {
 			return getCoreInfo();
 		});
 	},
