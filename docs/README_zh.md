@@ -9,10 +9,7 @@
 AdGuard Home 的完整 LuCI 界面：装内核、改 DNS、更新规则、编辑 YAML，
 全部在路由器网页里完成。
 
-[![Release](https://img.shields.io/github/v/release/MinimaxFlora/luci-app-adguardhome?style=flat-square&logo=github)](https://github.com/MinimaxFlora/luci-app-adguardhome/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/MinimaxFlora/luci-app-adguardhome/build.yml?style=flat-square&label=build)](https://github.com/MinimaxFlora/luci-app-adguardhome/actions)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../LICENSE)
-[![Architecture](https://img.shields.io/badge/architecture-all-brightgreen?style=flat-square)](#)
+[![Release](https://img.shields.io/github/v/release/MinimaxFlora/luci-app-adguardhome?style=flat-square&logo=github)](https://github.com/MinimaxFlora/luci-app-adguardhome/releases) [![Build](https://img.shields.io/github/actions/workflow/status/MinimaxFlora/luci-app-adguardhome/build.yml?style=flat-square&label=build)](https://github.com/MinimaxFlora/luci-app-adguardhome/actions) [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](../LICENSE) [![Architecture](https://img.shields.io/badge/architecture-all-brightgreen?style=flat-square)](#)
 
 <sub>[English](../README.md) · **简体中文** · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Italiano](README_it.md) · [Português (Brasil)](README_pt-BR.md) · [Nederlands](README_nl.md) · [Polski](README_pl.md) · [Română](README_ro.md) · [Русский](README_ru.md) · [Українська](README_uk.md) · [Български](README_bg.md) · [Ελληνικά](README_el.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [हिन्दी](README_hi.md) · [বাংলা](README_bn.md) · [മലയാളം](README_ml.md) · [ไทย](README_th.md) · [Tiếng Việt](README_vi.md) · [Bahasa Indonesia](README_id.md) · [Roman Urdu](README_ur-Latn.md)</sub>
 
@@ -123,6 +120,5 @@ make package/luci-app-adguardhome/compile V=s
 [Apache License 2.0](../LICENSE)。
 
 本项目基于 [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome)，
-感谢 AdGuard Home 团队与 OpenWrt/LuCI 社区。
-
+感谢 AdGuard Home 团队与 OpenWrt/LuCI 社区。
 

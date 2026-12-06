@@ -10,10 +10,7 @@ A complete LuCI interface for [AdGuard Home](https://github.com/AdguardTeam/AdGu
 install the core, point DNS at it, keep the blocklists fresh and edit the YAML —
 all from the router's web UI.
 
-[![Release](https://img.shields.io/github/v/release/MinimaxFlora/luci-app-adguardhome?style=flat-square&logo=github)](https://github.com/MinimaxFlora/luci-app-adguardhome/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/MinimaxFlora/luci-app-adguardhome/build.yml?style=flat-square&label=build)](https://github.com/MinimaxFlora/luci-app-adguardhome/actions)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![Architecture](https://img.shields.io/badge/architecture-all-brightgreen?style=flat-square)](#)
+[![Release](https://img.shields.io/github/v/release/MinimaxFlora/luci-app-adguardhome?style=flat-square&logo=github)](https://github.com/MinimaxFlora/luci-app-adguardhome/releases) [![Build](https://img.shields.io/github/actions/workflow/status/MinimaxFlora/luci-app-adguardhome/build.yml?style=flat-square&label=build)](https://github.com/MinimaxFlora/luci-app-adguardhome/actions) [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE) [![Architecture](https://img.shields.io/badge/architecture-all-brightgreen?style=flat-square)](#)
 
 <sub>**English** · [简体中文](docs/README_zh.md) · [繁體中文](docs/README_zh-TW.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md) · [Deutsch](docs/README_de.md) · [Español](docs/README_es.md) · [Français](docs/README_fr.md) · [Italiano](docs/README_it.md) · [Português (Brasil)](docs/README_pt-BR.md) · [Nederlands](docs/README_nl.md) · [Polski](docs/README_pl.md) · [Română](docs/README_ro.md) · [Русский](docs/README_ru.md) · [Українська](docs/README_uk.md) · [Български](docs/README_bg.md) · [Ελληνικά](docs/README_el.md) · [Türkçe](docs/README_tr.md) · [العربية](docs/README_ar.md) · [فارسی](docs/README_fa.md) · [हिन्दी](docs/README_hi.md) · [বাংলা](docs/README_bn.md) · [മലയാളം](docs/README_ml.md) · [ไทย](docs/README_th.md) · [Tiếng Việt](docs/README_vi.md) · [Bahasa Indonesia](docs/README_id.md) · [Roman Urdu](docs/README_ur-Latn.md)</sub>
 
@@ -155,6 +152,5 @@ Translation updates live in `po/<language>/adguardhome.po`.
 [Apache License 2.0](LICENSE).
 
 This project is based on [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome).
-Thanks to the AdGuard Home team and the OpenWrt/LuCI community.
-
+Thanks to the AdGuard Home team and the OpenWrt/LuCI community.
 
