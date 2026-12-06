@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="luci-app-adguardhome">
+  <rect width="200" height="200" rx="36" fill="#0d1117"/>
+  <path d="M100 26 L158 50 V100 C158 138 132 166 100 178 C68 166 42 138 42 100 V50 Z"
+        fill="none" stroke="#58a6ff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M100 46 L142 63 V100 C142 130 122 152 100 162 C78 152 58 130 58 100 V63 Z"
+        fill="#58a6ff" opacity="0.12"/>
+  <text x="100" y="118" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="46" font-weight="700" fill="#e6edf3">AGH</text>
+</svg>
