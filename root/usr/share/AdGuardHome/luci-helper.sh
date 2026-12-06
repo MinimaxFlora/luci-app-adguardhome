@@ -102,6 +102,11 @@ syslog-start)
 	echo "started"
 	;;
 
+service-start)
+	/etc/init.d/$CONFIG start >/dev/null 2>&1
+	echo "started"
+	;;
+
 config-apply)
 	tmp="$2"
 	dst="$3"
@@ -113,7 +118,7 @@ config-apply)
 	;;
 
 *)
-	echo "usage: $0 {version|check-config|log-size|log-tail|log-since|gfw-state|update-start|gfw-sync|syslog-start|config-apply}" >&2
+	echo "usage: $0 {version|check-config|log-size|log-tail|log-since|gfw-state|update-start|gfw-sync|syslog-start|config-apply|service-start}" >&2
 	exit 1
 	;;
 esac
