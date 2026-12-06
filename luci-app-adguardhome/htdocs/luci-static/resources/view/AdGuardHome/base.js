@@ -430,7 +430,7 @@ function setupSummary(dd) {
 		return;
 
 	var sum = E('span', { 'class': 'agh-sum' });
-	dd.appendChild(sum);
+	dd.insertBefore(sum, dd.firstChild);
 
 	function refresh() {
 		var sel = dd.querySelectorAll('ul.dropdown > li[selected]');
