@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "(ipset only)"
+msgstr "(ipsetのみ)"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add gfwlist"
+msgstr "gfwリストを追加"
+
+msgid "Added"
+msgstr "追加されました"
+
+msgid "AdGuard Home"
+msgstr "AdGuard ホーム"
+
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "ビンが自動ダウンロードされない場合の AdGuardHome ビンのパス"
+
+msgid "AdGuardHome config path"
+msgstr "AdGuardHome 構成パス"
+
+msgid "AdGuardHome redirect mode"
+msgstr "AdGuardHome リダイレクト モード"
+
+msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
+msgstr "AdGuardHome ランタイム ログ ファイル「syslog」の場合: システム ログに書き込みます。空の場合はログなし"
+
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "AdGuardHome ランタイム ログ ファイル。 「syslog」はシステム ログに書き込みます。空の場合はログ記録が無効になります"
+
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "AdGuardHome の作業ディレクトリにはルール、監査ログ、データベースが含まれます"
+
+msgid "All selected"
+msgstr "すべて選択済み"
+
+msgid "Apply GFW list now"
+msgstr "今すぐ GFW リストを適用します"
+
+msgid "Auto (built-in mirrors)"
+msgstr "オート（ミラー内蔵）"
+
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "gfwlist を自動更新し、AdGuardHome を再起動します"
+
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "IPset リストを自動更新し、AdGuardHome を再起動します"
+
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "IPv6 ホストを自動更新し、AdGuardHome を再起動します"
+
+msgid "Backup workdir files when shutdown"
+msgstr "シャットダウン時に workdir ファイルをバックアップする"
+
+msgid "Backup workdir path"
+msgstr "バックアップ作業ディレクトリのパス"
+
+msgid "Base Setting"
+msgstr "基本設定"
+
+msgid "Beta Version"
+msgstr "ベータ版"
+
+msgid "Bin Path"
+msgstr "ビンのパス"
+
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin は使用するスペースが少なくなりますが、互換性の問題が発生する可能性があります"
+
+msgid "Browser management port"
+msgstr "ブラウザ管理ポート"
+
+msgid "Change management password"
+msgstr "管理パスワードの変更"
+
+msgid "Check..."
+msgstr "チェックしてください..."
+
+msgid "Collecting data..."
+msgstr "データを収集中..."
+
+msgid "compress best(can be slow for big files)"
+msgstr "最適な圧縮 (大きなファイルの場合は遅くなる可能性があります)"
+
+msgid "compress better"
+msgstr "より良く圧縮する"
+
+msgid "compress faster"
+msgstr "より速く圧縮する"
+
+msgid "config file"
+msgstr "設定ファイル"
+
+msgid "Config Path"
+msgstr "構成パス"
+
+msgid "Configuration check failed"
+msgstr "構成チェックに失敗しました"
+
+msgid "core bin"
+msgstr "コアビン"
+
+msgid "Core Config"
+msgstr "コア構成"
+
+msgid "core error"
+msgstr "コアエラー"
+
+msgid "Core Version"
+msgstr "コアバージョン"
+
+msgid "Crontab task"
+msgstr "Crontab タスク"
+
+msgid "Culculate"
+msgstr "計算する"
+
+msgid "Current core version:"
+msgstr "現在のコアバージョン:"
+
+msgid "Currently active:"
+msgstr "現在アクティブ:"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "Custom mirror prefixes"
+msgstr "カスタムミラープレフィックス"
+
+msgid "Del"
+msgstr "デル"
+
+msgid "Del gfwlist"
+msgstr "GFWリストの削除"
+
+msgid "dellog"
+msgstr "デログ"
+
+msgid "Download acceleration"
+msgstr "ダウンロードの高速化"
+
+msgid "download log"
+msgstr "ダウンロードログ"
+
+msgid "Enable"
+msgstr "有効にする"
+
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "新しいパスワードを入力し、「計算モデルのロード」をクリックしてから「計算」をクリックし、最後に保存/適用します"
+
+msgid "filters"
+msgstr "フィルター"
+
+msgid "Force update"
+msgstr "強制更新"
+
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "無料でオープンソースの強力なネットワーク全体の広告とトラッカーが DNS サーバーをブロックします。"
+
+msgid "GFW list mode"
+msgstr "GFWリストモード"
+
+msgid "Gfwlist domain upstream dns service"
+msgstr "Gfwlist ドメインのアップストリーム DNS サービス"
+
+msgid "Gfwlist upstream dns server"
+msgstr "Gfwlist アップストリーム DNS サーバー"
+
+msgid "IPSET split"
+msgstr "IPSET分割"
+
+msgid "is empty"
+msgstr "空です"
+
+msgid "Keep files when system upgrade"
+msgstr "システムアップグレード時にファイルを保持する"
+
+msgid "Latest Version"
+msgstr "最新バージョン"
+
+msgid "Load culculate model"
+msgstr "計算モデルのロード"
+
+msgid "loading..."
+msgstr "読み込み中..."
+
+msgid "localtime"
+msgstr "現地時間"
+
+msgid "Log"
+msgstr "ログ"
+
+msgid "log file"
+msgstr "ログファイル"
+
+msgid "Main Config"
+msgstr "メイン構成"
+
+msgid "Manual Config"
+msgstr "手動設定"
+
+msgid "no config"
+msgstr "設定がありません"
+
+msgid "no core"
+msgstr "コアがありません"
+
+msgid "none"
+msgstr "なし"
+
+msgid "Not added"
+msgstr "追加されていません"
+
+msgid "Not redirect"
+msgstr "リダイレクトしない"
+
+msgid "NOT RUNNING"
+msgstr "稼働していません"
+
+msgid "Only used in Upstream DNS split mode"
+msgstr "アップストリーム DNS 分割モードでのみ使用されます"
+
+msgid "Open Web Interface"
+msgstr "オープンなウェブインターフェイス"
+
+msgid "Other Config"
+msgstr "その他の設定"
+
+msgid "Path is a directory:"
+msgstr "パスはディレクトリです:"
+
+msgid "Path is a file:"
+msgstr "パスはファイルです:"
+
+msgid "Please add log path in config to enable log"
+msgstr "ログを有効にするには、設定にログ パスを追加してください"
+
+msgid "Please change time and args in crontab"
+msgstr "crontabの時刻と引数を変更してください"
+
+msgid "Please save/apply"
+msgstr "保存/申請してください"
+
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "最初に優先ミラーを使用し、その後組み込みミラーにフォールバックします。"
+
+msgid "Press load culculate model and culculate finally save/apply"
+msgstr "ロードを押してモデルを計算し、計算して最後に保存/適用します"
+
+msgid "querylog.json"
+msgstr "クエリログ.json"
+
+msgid "Redirect"
+msgstr "リダイレクト"
+
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "53 ポートを AdGuardHome にリダイレクトします"
+
+msgid "Redirect mode"
+msgstr "リダイレクトモード"
+
+msgid "Redirected"
+msgstr "リダイレクトされました"
+
+msgid "Reload Config"
+msgstr "設定をリロードする"
+
+msgid "reverse"
+msgstr "逆に"
+
+msgid "rules"
+msgstr "ルール"
+
+msgid "Run as dnsmasq upstream server"
+msgstr "dnsmasq アップストリーム サーバーとして実行"
+
+msgid "RUNNING"
+msgstr "ランニング中"
+
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "保存モードを使用してバックグラウンドで実行します。リストの更新にはネットワーク アクセスが必要です"
+
+msgid "Runtime log file"
+msgstr "実行時ログファイル"
+
+msgid "Selected"
+msgstr "選択済み"
+
+msgid "sessions.db"
+msgstr "セッション.db"
+
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "スペースで区切られた URL 接頭辞。 https://gh-proxy.com/"
+
+msgid "Start up only when the network is normal"
+msgstr "ネットワークが正常な場合のみ起動する"
+
+msgid "stats.db"
+msgstr "統計.db"
+
+msgid "Sync"
+msgstr "同期"
+
+msgid "Syncing..."
+msgstr "同期中..."
+
+msgid "try all available compression methods & filters [slow]"
+msgstr "利用可能な圧縮方法とフィルターをすべて試してください [遅い]"
+
+msgid "try even more compression variants [very slow]"
+msgstr "さらに多くの圧縮バリアントを試してください [非常に遅い]"
+
+msgid "Update core version"
+msgstr "コアバージョンを更新する"
+
+msgid "Update failed"
+msgstr "アップデートに失敗しました"
+
+msgid "Updated"
+msgstr "更新されました"
+
+msgid "Upgrade Core"
+msgstr "コアのアップグレード"
+
+msgid "Upstream DNS split"
+msgstr "アップストリームDNS分割"
+
+msgid "Use port 53 replace dnsmasq"
+msgstr "dnsmasq を置き換えるポート 53 を使用する"
+
+msgid "Use template"
+msgstr "テンプレートを使用する"
+
+msgid "use upx to compress bin after download"
+msgstr "ダウンロード後に upx を使用して bin を圧縮します"
+
+msgid "Verbose log"
+msgstr "詳細ログ"
+
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "警告!!!ビンが見つかりません。設定の適用はテストされません"
+
+msgid "Will be restore when workdir/data is empty"
+msgstr "workdir/dataが空の場合に復元されます"
+
+msgid "will set to name gfwlist"
+msgstr "gfwlist という名前に設定されます"
+
+msgid "Work dir"
+msgstr "作業ディレクトリ"

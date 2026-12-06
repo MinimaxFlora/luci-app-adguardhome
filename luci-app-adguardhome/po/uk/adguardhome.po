@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "(ipset only)"
+msgstr "(лише ipset)"
+
+msgid "Add"
+msgstr "додати"
+
+msgid "Add gfwlist"
+msgstr "Додати gfwlist"
+
+msgid "Added"
+msgstr "Додано"
+
+msgid "AdGuard Home"
+msgstr "Домашня сторінка AdGuard"
+
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "AdGuardHome Шлях кошика, якщо жоден кошик не завантажується автоматично"
+
+msgid "AdGuardHome config path"
+msgstr "Шлях конфігурації AdGuardHome"
+
+msgid "AdGuardHome redirect mode"
+msgstr "Режим перенаправлення AdGuardHome"
+
+msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
+msgstr "Файл журналу середовища виконання AdGuardHome, якщо «syslog»: запис до системного журналу; якщо пусто, журналу немає"
+
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "Файл журналу виконання AdGuardHome; 'syslog' записує в системний журнал; пустий вимикає журналювання"
+
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "Робочий каталог AdGuardHome містить правила, журнал аудиту та базу даних"
+
+msgid "All selected"
+msgstr "Усі вибрані"
+
+msgid "Apply GFW list now"
+msgstr "Застосуйте список GFW зараз"
+
+msgid "Auto (built-in mirrors)"
+msgstr "Авто (вбудовані дзеркала)"
+
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "Автоматичне оновлення gfwlist і перезапуск AdGuardHome"
+
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "Автоматичне оновлення списку ipset і перезапуск AdGuardHome"
+
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "Автоматичне оновлення хостів ipv6 і перезапуск AdGuardHome"
+
+msgid "Backup workdir files when shutdown"
+msgstr "Резервне копіювання файлів робочого каталогу під час завершення роботи"
+
+msgid "Backup workdir path"
+msgstr "Резервний шлях до робочого каталогу"
+
+msgid "Base Setting"
+msgstr "Базове налаштування"
+
+msgid "Beta Version"
+msgstr "Бета-версія"
+
+msgid "Bin Path"
+msgstr "Шлях кошика"
+
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin займає менше місця, але може мати проблеми з сумісністю"
+
+msgid "Browser management port"
+msgstr "Порт керування браузером"
+
+msgid "Change management password"
+msgstr "Змінити пароль керування"
+
+msgid "Check..."
+msgstr "перевірити..."
+
+msgid "Collecting data..."
+msgstr "Збір даних..."
+
+msgid "compress best(can be slow for big files)"
+msgstr "найкраще стискати (може бути повільним для великих файлів)"
+
+msgid "compress better"
+msgstr "краще стисніть"
+
+msgid "compress faster"
+msgstr "стиснути швидше"
+
+msgid "config file"
+msgstr "конфігураційний файл"
+
+msgid "Config Path"
+msgstr "Шлях конфігурації"
+
+msgid "Configuration check failed"
+msgstr "Не вдалося перевірити конфігурацію"
+
+msgid "core bin"
+msgstr "бункер ядра"
+
+msgid "Core Config"
+msgstr "Основна конфігурація"
+
+msgid "core error"
+msgstr "основна помилка"
+
+msgid "Core Version"
+msgstr "Основна версія"
+
+msgid "Crontab task"
+msgstr "Завдання Crontab"
+
+msgid "Culculate"
+msgstr "Обчислювати"
+
+msgid "Current core version:"
+msgstr "Поточна версія ядра:"
+
+msgid "Currently active:"
+msgstr "Зараз активні:"
+
+msgid "Custom mirror prefixes"
+msgstr "Користувацькі префікси дзеркал"
+
+msgid "Download acceleration"
+msgstr "Прискорення завантаження"
+
+msgid "download log"
+msgstr "журнал завантажень"
+
+msgid "Enable"
+msgstr "Увімкнути"
+
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "Введіть новий пароль, натисніть «Завантажити модель обчислення», потім «Обчислити», нарешті збережіть/застосуйте"
+
+msgid "filters"
+msgstr "фільтри"
+
+msgid "Force update"
+msgstr "Примусове оновлення"
+
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "Безкоштовна потужна мережева реклама з відкритим кодом і трекери, що блокують DNS-сервер."
+
+msgid "GFW list mode"
+msgstr "Режим списку GFW"
+
+msgid "Gfwlist domain upstream dns service"
+msgstr "Вихідна служба DNS домену Gfwlist"
+
+msgid "Gfwlist upstream dns server"
+msgstr "Вихідний DNS-сервер Gfwlist"
+
+msgid "is empty"
+msgstr "порожній"
+
+msgid "Keep files when system upgrade"
+msgstr "Зберігати файли під час оновлення системи"
+
+msgid "Latest Version"
+msgstr "Остання версія"
+
+msgid "Load culculate model"
+msgstr "Завантажити розрахункову модель"
+
+msgid "loading..."
+msgstr "завантаження..."
+
+msgid "localtime"
+msgstr "місцевий час"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "log file"
+msgstr "файл журналу"
+
+msgid "Main Config"
+msgstr "Основна конфігурація"
+
+msgid "Manual Config"
+msgstr "Конфігурація вручну"
+
+msgid "no config"
+msgstr "немає конфігурації"
+
+msgid "no core"
+msgstr "немає ядра"
+
+msgid "none"
+msgstr "немає"
+
+msgid "Not added"
+msgstr "Не додано"
+
+msgid "Not redirect"
+msgstr "Не перенаправляти"
+
+msgid "NOT RUNNING"
+msgstr "НЕ БІГАЄ"
+
+msgid "Only used in Upstream DNS split mode"
+msgstr "Використовується лише в розділеному режимі висхідного DNS"
+
+msgid "Open Web Interface"
+msgstr "Відкрити веб-інтерфейс"
+
+msgid "Other Config"
+msgstr "Інша конфігурація"
+
+msgid "Path is a directory:"
+msgstr "Шлях - це каталог:"
+
+msgid "Path is a file:"
+msgstr "Шлях - це файл:"
+
+msgid "Please add log path in config to enable log"
+msgstr "Будь ласка, додайте шлях до журналу в конфігурації, щоб увімкнути журнал"
+
+msgid "Please change time and args in crontab"
+msgstr "Будь ласка, змініть час і аргументи в crontab"
+
+msgid "Please save/apply"
+msgstr "Будь ласка, збережіть/застосуйте"
+
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "Спершу віддайте перевагу дзеркалам, а потім поверніться до вбудованих"
+
+msgid "Press load culculate model and culculate finally save/apply"
+msgstr "Натисніть кнопку load cuculate model і cuculate, нарешті, зберегти/застосувати"
+
+msgid "Redirect"
+msgstr "Перенаправлення"
+
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "Перенаправлення порту 53 на AdGuardHome"
+
+msgid "Redirect mode"
+msgstr "Режим перенаправлення"
+
+msgid "Redirected"
+msgstr "Перенаправлено"
+
+msgid "Reload Config"
+msgstr "Перезавантажити конфігурацію"
+
+msgid "reverse"
+msgstr "реверс"
+
+msgid "rules"
+msgstr "правил"
+
+msgid "Run as dnsmasq upstream server"
+msgstr "Запустіть як вихідний сервер dnsmasq"
+
+msgid "RUNNING"
+msgstr "БІГ"
+
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "Працює у фоновому режимі в збереженому режимі; для оновлення списку потрібен доступ до мережі"
+
+msgid "Runtime log file"
+msgstr "Файл журналу виконання"
+
+msgid "Selected"
+msgstr "Вибране"
+
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "Префікси URL-адрес, розділені пробілами, напр. https://gh-proxy.com/"
+
+msgid "Start up only when the network is normal"
+msgstr "Запускайте тільки при нормальній мережі"
+
+msgid "Sync"
+msgstr "Синхронізувати"
+
+msgid "Syncing..."
+msgstr "Синхронізація..."
+
+msgid "try all available compression methods & filters [slow]"
+msgstr "спробуйте всі доступні методи стиснення та фільтри [повільно]"
+
+msgid "try even more compression variants [very slow]"
+msgstr "спробуйте ще більше варіантів стиснення [дуже повільно]"
+
+msgid "Update core version"
+msgstr "Оновіть основну версію"
+
+msgid "Update failed"
+msgstr "Помилка оновлення"
+
+msgid "Updated"
+msgstr "Оновлено"
+
+msgid "Upgrade Core"
+msgstr "Оновити ядро"
+
+msgid "Upstream DNS split"
+msgstr "Вихідний DNS-розділ"
+
+msgid "Use port 53 replace dnsmasq"
+msgstr "Використовуйте порт 53 замість dnsmasq"
+
+msgid "Use template"
+msgstr "Використовуйте шаблон"
+
+msgid "use upx to compress bin after download"
+msgstr "використовуйте upx для стиснення кошика після завантаження"
+
+msgid "Verbose log"
+msgstr "Багатослівний журнал"
+
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "ПОПЕРЕДЖЕННЯ!!! контейнер не знайдено, застосувати конфігурацію не буде перевірено"
+
+msgid "Will be restore when workdir/data is empty"
+msgstr "Буде відновлено, коли робочий каталог/дані буде порожнім"
+
+msgid "will set to name gfwlist"
+msgstr "буде встановлено назву gfwlist"
+
+msgid "Work dir"
+msgstr "Робота реж"

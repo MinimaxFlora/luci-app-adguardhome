@@ -1,0 +1,347 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(ipset only)"
+msgstr "(alleen ipset)"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Add gfwlist"
+msgstr "Voeg gfwlist toe"
+
+msgid "Added"
+msgstr "Toegevoegd"
+
+msgid "AdGuard Home"
+msgstr "AdGuard Thuis"
+
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "AdGuardHome Bin-pad als er geen bin wordt automatisch gedownload"
+
+msgid "AdGuardHome config path"
+msgstr "AdGuardHome-configuratiepad"
+
+msgid "AdGuardHome redirect mode"
+msgstr "AdGuardHome-omleidingsmodus"
+
+msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
+msgstr "AdGuardHome runtime Logbestand als 'syslog': schrijf naar systeemlog; indien leeg geen log"
+
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "AdGuardHome runtime logbestand; 'syslog' schrijft naar systeemlogboek; leeg schakelt loggen uit"
+
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "AdGuardHome-werkmap omvat regels, auditlogboek en database"
+
+msgid "All selected"
+msgstr "Allemaal geselecteerd"
+
+msgid "Apply GFW list now"
+msgstr "Pas nu de GFW-lijst toe"
+
+msgid "Auto (built-in mirrors)"
+msgstr "Auto (ingebouwde spiegels)"
+
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "Update gfwlist automatisch en start AdGuardHome opnieuw"
+
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "Update de ipset-lijst automatisch en start AdGuardHome opnieuw"
+
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "Update IPv6-hosts automatisch en start AdGuardHome opnieuw"
+
+msgid "Backup workdir files when shutdown"
+msgstr "Maak een back-up van werkdir-bestanden tijdens het afsluiten"
+
+msgid "Backup workdir path"
+msgstr "Back-upwerkmappad"
+
+msgid "Base Setting"
+msgstr "Basisinstelling"
+
+msgid "Beta Version"
+msgstr "Bètaversie"
+
+msgid "Bin Path"
+msgstr "Bin-pad"
+
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin gebruikt minder ruimte, maar kan compatibiliteitsproblemen hebben"
+
+msgid "Browser management port"
+msgstr "Browserbeheerpoort"
+
+msgid "Change management password"
+msgstr "Beheerwachtwoord wijzigen"
+
+msgid "Check..."
+msgstr "Controleer..."
+
+msgid "Collecting data..."
+msgstr "Gegevens verzamelen..."
+
+msgid "compress best(can be slow for big files)"
+msgstr "beste comprimeren (kan traag zijn voor grote bestanden)"
+
+msgid "compress better"
+msgstr "beter comprimeren"
+
+msgid "compress faster"
+msgstr "sneller comprimeren"
+
+msgid "config file"
+msgstr "configuratiebestand"
+
+msgid "Config Path"
+msgstr "Configuratiepad"
+
+msgid "Configuration check failed"
+msgstr "Configuratiecontrole is mislukt"
+
+msgid "core bin"
+msgstr "kern bak"
+
+msgid "Core Config"
+msgstr "Kernconfiguratie"
+
+msgid "core error"
+msgstr "kernfout"
+
+msgid "Core Version"
+msgstr "Kernversie"
+
+msgid "Crontab task"
+msgstr "Crontab-taak"
+
+msgid "Culculate"
+msgstr "Culculeer"
+
+msgid "Current core version:"
+msgstr "Huidige kernversie:"
+
+msgid "Currently active:"
+msgstr "Momenteel actief:"
+
+msgid "Custom"
+msgstr "Aangepast"
+
+msgid "Custom mirror prefixes"
+msgstr "Aangepaste spiegelvoorvoegsels"
+
+msgid "dellog"
+msgstr "delog"
+
+msgid "Download acceleration"
+msgstr "Acceleratie downloaden"
+
+msgid "download log"
+msgstr "logboek downloaden"
+
+msgid "Enable"
+msgstr "Inschakelen"
+
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "Voer het nieuwe wachtwoord in, klik op \"Culculeer model laden\" en vervolgens op \"Culculeren\", en tenslotte opslaan/toepassen"
+
+msgid "Force update"
+msgstr "Update forceren"
+
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "Gratis en open source, krachtige netwerkbrede advertenties en trackers die de DNS-server blokkeren."
+
+msgid "GFW list mode"
+msgstr "GFW-lijstmodus"
+
+msgid "Gfwlist domain upstream dns service"
+msgstr "Gfwlist-domein upstream dns-service"
+
+msgid "Gfwlist upstream dns server"
+msgstr "Gfwlist upstream dns-server"
+
+msgid "IPSET split"
+msgstr "IPSET-splitsing"
+
+msgid "is empty"
+msgstr "is leeg"
+
+msgid "Keep files when system upgrade"
+msgstr "Bewaar bestanden tijdens een systeemupgrade"
+
+msgid "Latest Version"
+msgstr "Nieuwste versie"
+
+msgid "Load culculate model"
+msgstr "Culculaatmodel laden"
+
+msgid "loading..."
+msgstr "laden..."
+
+msgid "localtime"
+msgstr "lokale tijd"
+
+msgid "Log"
+msgstr "Logboek"
+
+msgid "log file"
+msgstr "logbestand"
+
+msgid "Main Config"
+msgstr "Hoofdconfiguratie"
+
+msgid "Manual Config"
+msgstr "Handmatige configuratie"
+
+msgid "no config"
+msgstr "geen configuratie"
+
+msgid "no core"
+msgstr "geen kern"
+
+msgid "none"
+msgstr "geen"
+
+msgid "Not added"
+msgstr "Niet toegevoegd"
+
+msgid "Not redirect"
+msgstr "Niet omleiden"
+
+msgid "NOT RUNNING"
+msgstr "NIET LOOPT"
+
+msgid "Only used in Upstream DNS split mode"
+msgstr "Wordt alleen gebruikt in de Upstream DNS-splitmodus"
+
+msgid "Open Web Interface"
+msgstr "Open webinterface"
+
+msgid "Other Config"
+msgstr "Andere configuratie"
+
+msgid "Path is a directory:"
+msgstr "Pad is een map:"
+
+msgid "Path is a file:"
+msgstr "Pad is een bestand:"
+
+msgid "Please add log path in config to enable log"
+msgstr "Voeg het logpad toe in de configuratie om log in te schakelen"
+
+msgid "Please change time and args in crontab"
+msgstr "Wijzig de tijd en argumenten in crontab"
+
+msgid "Please save/apply"
+msgstr "Gelieve op te slaan/toe te passen"
+
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "Geef eerst de voorkeur aan een spiegel en val dan terug naar de ingebouwde"
+
+msgid "Press load culculate model and culculate finally save/apply"
+msgstr "Druk op laden, culculeer model en culculeer uiteindelijk, bewaar/pas toe"
+
+msgid "Redirect"
+msgstr "Omleiden"
+
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "Poort 53 omleiden naar AdGuardHome"
+
+msgid "Redirect mode"
+msgstr "Omleidingsmodus"
+
+msgid "Redirected"
+msgstr "Omgeleid"
+
+msgid "Reload Config"
+msgstr "Configuratie opnieuw laden"
+
+msgid "reverse"
+msgstr "omgekeerd"
+
+msgid "rules"
+msgstr "regels"
+
+msgid "Run as dnsmasq upstream server"
+msgstr "Uitvoeren als dnsmasq upstream-server"
+
+msgid "RUNNING"
+msgstr "RENNEN"
+
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "Draait op de achtergrond met behulp van de opgeslagen modus; lijstvernieuwing heeft netwerktoegang nodig"
+
+msgid "Runtime log file"
+msgstr "Runtime-logbestand"
+
+msgid "Selected"
+msgstr "Geselecteerd"
+
+msgid "sessions.db"
+msgstr "sessies.db"
+
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "Door spaties gescheiden URL-voorvoegsels, b.v. https://gh-proxy.com/"
+
+msgid "Start up only when the network is normal"
+msgstr "Start alleen op als het netwerk normaal is"
+
+msgid "stats.db"
+msgstr "statistieken.db"
+
+msgid "Sync"
+msgstr "Synchroniseren"
+
+msgid "Syncing..."
+msgstr "Synchroniseren..."
+
+msgid "try all available compression methods & filters [slow]"
+msgstr "probeer alle beschikbare compressiemethoden en filters [langzaam]"
+
+msgid "try even more compression variants [very slow]"
+msgstr "probeer nog meer compressievarianten [zeer langzaam]"
+
+msgid "Update core version"
+msgstr "Update de kernversie"
+
+msgid "Update failed"
+msgstr "Update mislukt"
+
+msgid "Updated"
+msgstr "Bijgewerkt"
+
+msgid "Upgrade Core"
+msgstr "Kern upgraden"
+
+msgid "Upstream DNS split"
+msgstr "Upstream DNS-splitsing"
+
+msgid "Use port 53 replace dnsmasq"
+msgstr "Gebruik poort 53 en vervang dnsmasq"
+
+msgid "Use template"
+msgstr "Gebruik sjabloon"
+
+msgid "use upx to compress bin after download"
+msgstr "gebruik upx om bin na het downloaden te comprimeren"
+
+msgid "Verbose log"
+msgstr "Uitgebreid logboek"
+
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "WAARSCHUWING!!! geen bak gevonden toepassingsconfiguratie zal geen test zijn"
+
+msgid "Will be restore when workdir/data is empty"
+msgstr "Zal worden hersteld als de werkmap/gegevens leeg is"
+
+msgid "will set to name gfwlist"
+msgstr "wordt ingesteld op de naam gfwlist"
+
+msgid "Work dir"
+msgstr "Werk richt"

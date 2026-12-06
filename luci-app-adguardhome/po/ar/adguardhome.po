@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "(ipset only)"
+msgstr "(إيبست فقط)"
+
+msgid "Add"
+msgstr "أضف"
+
+msgid "Add gfwlist"
+msgstr "أضف قائمة gfwlist"
+
+msgid "Added"
+msgstr "تمت الإضافة"
+
+msgid "AdGuard Home"
+msgstr "الصفحة الرئيسية لـ AdGuard"
+
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "مسار AdGuardHome Bin في حالة عدم تنزيل سلة المهملات تلقائيًا"
+
+msgid "AdGuardHome config path"
+msgstr "مسار تكوين AdGuardHome"
+
+msgid "AdGuardHome redirect mode"
+msgstr "وضع إعادة التوجيه AdGuardHome"
+
+msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
+msgstr "ملف سجل وقت تشغيل AdGuardHome إذا كان \"سجل النظام\": اكتب إلى سجل النظام؛ إذا كان فارغًا فلا يوجد سجل"
+
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "ملف سجل وقت تشغيل AdGuardHome؛ يكتب \"سجل النظام\" إلى سجل النظام؛ فارغة تعطيل التسجيل"
+
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "يتضمن دليل عمل AdGuardHome القواعد وسجل التدقيق وقاعدة البيانات"
+
+msgid "All selected"
+msgstr "تم اختيار كل شيء"
+
+msgid "Apply GFW list now"
+msgstr "تطبيق قائمة GFW الآن"
+
+msgid "Auto (built-in mirrors)"
+msgstr "تلقائي (المرايا المدمجة)"
+
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "التحديث التلقائي لقائمة gfwlist وإعادة تشغيل AdGuardHome"
+
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "التحديث التلقائي لقائمة ipset وإعادة تشغيل AdGuardHome"
+
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "التحديث التلقائي لمضيفي IPv6 وإعادة تشغيل AdGuardHome"
+
+msgid "Backup workdir files when shutdown"
+msgstr "النسخ الاحتياطي لملفات Workdir عند إيقاف التشغيل"
+
+msgid "Backup workdir path"
+msgstr "مسار عمل النسخ الاحتياطي"
+
+msgid "Base Setting"
+msgstr "إعداد القاعدة"
+
+msgid "Beta Version"
+msgstr "النسخة التجريبية"
+
+msgid "Bin Path"
+msgstr "مسار بن"
+
+msgid "bin use less space,but may have compatibility issues"
+msgstr "يستخدم bin مساحة أقل، ولكن قد يكون هناك مشكلات في التوافق"
+
+msgid "Browser management port"
+msgstr "منفذ إدارة المتصفح"
+
+msgid "Change management password"
+msgstr "تغيير كلمة مرور الإدارة"
+
+msgid "Check..."
+msgstr "تحقق..."
+
+msgid "Collecting data..."
+msgstr "جارٍ جمع البيانات..."
+
+msgid "compress best(can be slow for big files)"
+msgstr "الضغط الأفضل (يمكن أن يكون بطيئًا للملفات الكبيرة)"
+
+msgid "compress better"
+msgstr "ضغط بشكل أفضل"
+
+msgid "compress faster"
+msgstr "ضغط بشكل أسرع"
+
+msgid "config file"
+msgstr "ملف التكوين"
+
+msgid "Config Path"
+msgstr "مسار التكوين"
+
+msgid "Configuration check failed"
+msgstr "فشل التحقق من التكوين"
+
+msgid "core bin"
+msgstr "بن الأساسية"
+
+msgid "Core Config"
+msgstr "التكوين الأساسي"
+
+msgid "core error"
+msgstr "الخطأ الأساسي"
+
+msgid "Core Version"
+msgstr "النسخة الأساسية"
+
+msgid "Crontab task"
+msgstr "مهمة كرونتاب"
+
+msgid "Culculate"
+msgstr "احسب"
+
+msgid "Current core version:"
+msgstr "النسخة الأساسية الحالية:"
+
+msgid "Currently active:"
+msgstr "النشطة حاليا:"
+
+msgid "Custom"
+msgstr "مخصص"
+
+msgid "Custom mirror prefixes"
+msgstr "بادئات مرآة مخصصة"
+
+msgid "Del"
+msgstr "ديل"
+
+msgid "Del gfwlist"
+msgstr "ديل gfwlist"
+
+msgid "dellog"
+msgstr "delog"
+
+msgid "Download acceleration"
+msgstr "تسريع التحميل"
+
+msgid "download log"
+msgstr "سجل التنزيل"
+
+msgid "Enable"
+msgstr "تمكين"
+
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "أدخل كلمة المرور الجديدة، وانقر فوق \"تحميل نموذج الحساب\" ثم \"حساب\"، وأخيرًا احفظ/طبق"
+
+msgid "filters"
+msgstr "المرشحات"
+
+msgid "Force update"
+msgstr "تحديث القوة"
+
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "إعلانات وأجهزة تتبع قوية ومفتوحة المصدر ومجانية على مستوى الشبكة تحظر خادم DNS."
+
+msgid "GFW list mode"
+msgstr "وضع قائمة GFW"
+
+msgid "Gfwlist domain upstream dns service"
+msgstr "خدمة DNS المنبع للمجال Gfwlist"
+
+msgid "Gfwlist upstream dns server"
+msgstr "Gfwlist خادم DNS المنبع"
+
+msgid "IPSET split"
+msgstr "تقسيم IPSET"
+
+msgid "is empty"
+msgstr "فارغ"
+
+msgid "Keep files when system upgrade"
+msgstr "احتفظ بالملفات عند ترقية النظام"
+
+msgid "Latest Version"
+msgstr "أحدث نسخة"
+
+msgid "Load culculate model"
+msgstr "تحميل نموذج حسابي"
+
+msgid "loading..."
+msgstr "جاري التحميل..."
+
+msgid "localtime"
+msgstr "التوقيت المحلي"
+
+msgid "Log"
+msgstr "سجل"
+
+msgid "log file"
+msgstr "ملف السجل"
+
+msgid "Main Config"
+msgstr "التكوين الرئيسي"
+
+msgid "Manual Config"
+msgstr "التكوين اليدوي"
+
+msgid "no config"
+msgstr "لا التكوين"
+
+msgid "no core"
+msgstr "لا الأساسية"
+
+msgid "none"
+msgstr "لا شيء"
+
+msgid "Not added"
+msgstr "لم تتم إضافته"
+
+msgid "Not redirect"
+msgstr "لا إعادة توجيه"
+
+msgid "NOT RUNNING"
+msgstr "لا يعمل"
+
+msgid "Only used in Upstream DNS split mode"
+msgstr "يستخدم فقط في وضع تقسيم DNS المنبع"
+
+msgid "Open Web Interface"
+msgstr "افتح واجهة الويب"
+
+msgid "Other Config"
+msgstr "التكوين الآخر"
+
+msgid "Path is a directory:"
+msgstr "المسار هو الدليل:"
+
+msgid "Path is a file:"
+msgstr "المسار عبارة عن ملف:"
+
+msgid "Please add log path in config to enable log"
+msgstr "الرجاء إضافة مسار السجل في التكوين لتمكين السجل"
+
+msgid "Please change time and args in crontab"
+msgstr "الرجاء تغيير الوقت والوسائط في crontab"
+
+msgid "Please save/apply"
+msgstr "الرجاء الحفظ/التطبيق"
+
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "المرآة المفضلة أولاً، ثم تعود إلى المرآة المدمجة"
+
+msgid "Press load culculate model and culculate finally save/apply"
+msgstr "اضغط على تحميل نموذج الحساب ثم قم بالحفظ/التطبيق في النهاية"
+
+msgid "Redirect"
+msgstr "إعادة التوجيه"
+
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "إعادة توجيه 53 منفذًا إلى AdGuardHome"
+
+msgid "Redirect mode"
+msgstr "وضع إعادة التوجيه"
+
+msgid "Redirected"
+msgstr "إعادة التوجيه"
+
+msgid "Reload Config"
+msgstr "إعادة تحميل التكوين"
+
+msgid "reverse"
+msgstr "عكس"
+
+msgid "rules"
+msgstr "القواعد"
+
+msgid "Run as dnsmasq upstream server"
+msgstr "التشغيل كخادم dnsmasq الرئيسي"
+
+msgid "RUNNING"
+msgstr "الجري"
+
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "يعمل في الخلفية باستخدام الوضع المحفوظ؛ يحتاج تحديث القائمة إلى الوصول إلى الشبكة"
+
+msgid "Runtime log file"
+msgstr "ملف سجل وقت التشغيل"
+
+msgid "Selected"
+msgstr "مختارة"
+
+msgid "sessions.db"
+msgstr "session.db"
+
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "بادئات URL مفصولة بمسافات، على سبيل المثال. https://gh-proxy.com/"
+
+msgid "Start up only when the network is normal"
+msgstr "ابدأ التشغيل فقط عندما تكون الشبكة طبيعية"
+
+msgid "stats.db"
+msgstr "احصائيات.db"
+
+msgid "Sync"
+msgstr "مزامنة"
+
+msgid "Syncing..."
+msgstr "جارٍ المزامنة..."
+
+msgid "try all available compression methods & filters [slow]"
+msgstr "جرب جميع طرق الضغط والمرشحات المتاحة [بطيء]"
+
+msgid "try even more compression variants [very slow]"
+msgstr "جرب المزيد من متغيرات الضغط [بطيئة جدًا]"
+
+msgid "Update core version"
+msgstr "تحديث النسخة الأساسية"
+
+msgid "Update failed"
+msgstr "فشل التحديث"
+
+msgid "Updated"
+msgstr "تم التحديث"
+
+msgid "Upgrade Core"
+msgstr "ترقية الأساسية"
+
+msgid "Upstream DNS split"
+msgstr "تقسيم DNS المنبع"
+
+msgid "Use port 53 replace dnsmasq"
+msgstr "استخدم المنفذ 53 واستبدل dnsmasq"
+
+msgid "Use template"
+msgstr "استخدم القالب"
+
+msgid "use upx to compress bin after download"
+msgstr "استخدم upx لضغط الحاوية بعد التنزيل"
+
+msgid "Verbose log"
+msgstr "سجل مطول"
+
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "تحذير!!! لم يتم العثور على حاوية، ولن يتم اختبار تكوين التطبيق"
+
+msgid "Will be restore when workdir/data is empty"
+msgstr "سيتم استعادته عندما يكون دليل العمل/البيانات فارغًا"
+
+msgid "will set to name gfwlist"
+msgstr "سيتم تعيينه على اسم gfwlist"
+
+msgid "Work dir"
+msgstr "العمل دير"

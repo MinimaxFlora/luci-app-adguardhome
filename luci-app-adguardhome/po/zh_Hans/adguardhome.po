@@ -64,6 +64,10 @@ msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "AdGuardHome 工作目录包含规则，审计日志和数据库"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "All selected"
+msgstr "已全部选择"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
 msgid "Apply GFW list now"
 msgstr "立即应用 GFW 列表"
 
