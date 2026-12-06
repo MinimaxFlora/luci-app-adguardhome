@@ -55,9 +55,21 @@ msgstr "AdGuardHome 重定向模式"
 msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
 msgstr "AdGuardHome 运行日志, 如果填 syslog 将写入系统日志; 如果该项为空则不记录运行日志"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "AdGuardHome 运行日志文件；填 syslog 写入系统日志；留空则不记录日志"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:468
 msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr "AdGuardHome 工作目录包含规则，审计日志和数据库"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Apply GFW list now"
+msgstr "立即应用 GFW 列表"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Auto (built-in mirrors)"
+msgstr "自动（内置加速站）"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:526
 msgid "Auto update gfwlist and restart AdGuardHome"
@@ -133,6 +145,10 @@ msgstr "配置文件"
 msgid "Config Path"
 msgstr "配置文件路径"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Configuration check failed"
+msgstr "配置校验失败"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:486
 msgid "core bin"
 msgstr "核心执行文件"
@@ -140,6 +156,10 @@ msgstr "核心执行文件"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:399
 msgid "Core Config"
 msgstr "内核设置"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "core error"
+msgstr "内核异常"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:413
 msgid "Core Version"
@@ -157,6 +177,18 @@ msgstr "计算"
 msgid "Current core version:"
 msgstr "当前核心版本:"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Currently active:"
+msgstr "当前生效："
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Custom"
+msgstr "自定义"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Custom mirror prefixes"
+msgstr "自定义加速站前缀"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:531
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:556
 msgid "Del"
@@ -171,6 +203,10 @@ msgstr "删除 GFW 列表"
 msgid "dellog"
 msgstr "删除日志"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Download acceleration"
+msgstr "下载加速"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:192
 msgid "download log"
 msgstr "下载日志"
@@ -179,9 +215,9 @@ msgstr "下载日志"
 msgid "Enable"
 msgstr "启用"
 
-#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:239
-msgid "Fast config"
-msgstr "快速配置"
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "输入新密码，点『载入计算模块』，再点『计算』，最后保存并应用"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:492
 msgid "filters"
@@ -195,6 +231,10 @@ msgstr "强制更新核心"
 msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
 msgstr "全网络广告和跟踪程序拦截 DNS 服务器，默认账号和密码均为：admin"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "GFW list mode"
+msgstr "GFW 列表模式"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:582
 msgid "Gfwlist domain upstream dns service"
 msgstr "GFW 列表域名上游服务器"
@@ -202,6 +242,10 @@ msgstr "GFW 列表域名上游服务器"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:581
 msgid "Gfwlist upstream dns server"
 msgstr "GFW 列表上游服务器"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "IPSET split"
+msgstr "IPSET 分流"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:308
 msgid "is empty"
@@ -273,6 +317,10 @@ msgstr "未重定向"
 msgid "NOT RUNNING"
 msgstr "未运行"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Only used in Upstream DNS split mode"
+msgstr "仅在上游 DNS 分流模式下使用"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:375
 msgid "Open Web Interface"
 msgstr "打开网页界面"
@@ -280,6 +328,14 @@ msgstr "打开网页界面"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:400
 msgid "Other Config"
 msgstr "其它设置"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Path is a directory:"
+msgstr "路径是一个目录："
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Path is a file:"
+msgstr "路径是一个文件："
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/log.js:200
 msgid "Please add log path in config to enable log"
@@ -292,6 +348,10 @@ msgstr "请在计划任务中修改时间和参数"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:304
 msgid "Please save/apply"
 msgstr "请点击[保存/应用]"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "优先使用所选加速站，失败后自动回退其它内置站点"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:433
 msgid "Press load culculate model and culculate finally save/apply"
@@ -309,6 +369,10 @@ msgstr "重定向"
 msgid "Redirect 53 port to AdGuardHome"
 msgstr "重定向 53 端口到 AdGuardHome"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Redirect mode"
+msgstr "重定向模式"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:371
 msgid "Redirected"
 msgstr "已重定向"
@@ -322,6 +386,10 @@ msgstr "重新载入配置"
 msgid "reverse"
 msgstr "逆序"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "rules"
+msgstr "条规则"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:426
 msgid "Run as dnsmasq upstream server"
 msgstr "作为 dnsmasq 的上游服务器"
@@ -329,6 +397,10 @@ msgstr "作为 dnsmasq 的上游服务器"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:370
 msgid "RUNNING"
 msgstr "运行中"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "按已保存的模式在后台执行；刷新列表需要设备能访问外网"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:474
 msgid "Runtime log file"
@@ -338,6 +410,10 @@ msgstr "运行日志路径"
 msgid "sessions.db"
 msgstr "sessions.db"
 
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "多个 URL 前缀用空格分隔，例如 https://gh-proxy.com/"
+
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:438
 msgid "Start up only when the network is normal"
 msgstr "开机网络正常才启动"
@@ -345,6 +421,14 @@ msgstr "开机网络正常才启动"
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:490
 msgid "stats.db"
 msgstr "stats.db"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Sync"
+msgstr "同步"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Syncing..."
+msgstr "同步中…"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:456
 msgid "try all available compression methods & filters [slow]"
@@ -359,12 +443,20 @@ msgid "Update core version"
 msgstr "更新核心版本"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:183
+msgid "Update failed"
+msgstr "更新失败"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:183
 msgid "Updated"
 msgstr "已更新"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:418
 msgid "Upgrade Core"
 msgstr "更新核心"
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "Upstream DNS split"
+msgstr "上游 DNS 分流"
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js:428
 msgid "Use port 53 replace dnsmasq"

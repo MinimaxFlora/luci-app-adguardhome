@@ -2,6 +2,31 @@
 
 PATH="/usr/sbin:/usr/bin:/sbin:/bin"
 
+GFW_URL="https://cdn.jsdelivr.net/gh/gfwlist/gfwlist/gfwlist.txt"
+
+# 下载并解码 gfwlist。
+# OpenWrt 的 wget-ssl 包提供的命令是 /usr/bin/wget，并不存在 `wget-ssl` 命令；
+# base64 也不一定被 BusyBox 编译进去，这里逐级回退并给出明确报错。
+fetch_gfwlist(){
+	if command -v wget >/dev/null 2>&1; then
+		wget -q --no-check-certificate -O /tmp/gfwlist.b64 "$GFW_URL" || return 1
+	elif command -v curl >/dev/null 2>&1; then
+		curl -sSL --connect-timeout 10 -o /tmp/gfwlist.b64 "$GFW_URL" || return 1
+	else
+		echo "未安装 wget 或 curl, 无法下载 gfwlist" >&2
+		return 1
+	fi
+	if command -v base64 >/dev/null 2>&1; then
+		base64 -d /tmp/gfwlist.b64 > /tmp/gfwlist.txt || return 1
+	elif command -v openssl >/dev/null 2>&1; then
+		openssl base64 -d -A -in /tmp/gfwlist.b64 -out /tmp/gfwlist.txt || return 1
+	else
+		echo "缺少 base64/openssl, 无法解码 gfwlist, 请安装 coreutils-base64" >&2
+		return 1
+	fi
+	[ -s /tmp/gfwlist.txt ] || { echo "gfwlist 下载或解码失败" >&2; return 1; }
+}
+
 checkmd5(){
 local nowmd5=$(md5sum /tmp/adguard.list 2>/dev/null)
 nowmd5=${nowmd5%% *}
@@ -23,7 +48,7 @@ if [ ! -f "$configpath" ]; then
 	echo "please make a config first"
 	exit 1
 fi
-wget-ssl --no-check-certificate https://cdn.jsdelivr.net/gh/gfwlist/gfwlist/gfwlist.txt -O- | base64 -d > /tmp/gfwlist.txt
+fetch_gfwlist || exit 1
 cat /tmp/gfwlist.txt | awk -v upst="$gfwupstream" 'BEGIN{getline;}{
 s1=substr($0,1,1);
 if (s1=="!")
@@ -77,13 +102,35 @@ if (white==0)
 else{
     print("  - '\''[/"fin"/]#'\''");}
 }END{print("  - '\''[/programaddend/]#'\''")}' > /tmp/adguard.list
-grep programaddstart $configpath
-if [ "$?" == "0" ]; then
-	sed -i '/programaddstart/,/programaddend/c\  - '\''\[\/programaddstart\/\]#'\''' $configpath
-	sed -i '/programaddstart/'r/tmp/adguard.list $configpath
-else
-	sed -i '1i\  - '\''[/programaddstart/]#'\''' /tmp/adguard.list
-	sed -i '/upstream_dns:/'r/tmp/adguard.list $configpath
+
+# 开始标记必须存在，否则下一次 del 找不到范围，会不断叠加新块
+{ echo "  - '[/programaddstart/]#'"; cat /tmp/adguard.list; } > /tmp/adguard.list.new
+mv -f /tmp/adguard.list.new /tmp/adguard.list
+
+cp -f "$configpath" /tmp/AdGuardHome.yaml.gfwbak
+
+# 统一缩进：AdGuardHome 0.107+ 的 upstream_dns 列表项是 4 空格，老脚本写死 2 空格，
+# 插入后块序列缩进不一致，YAML 会直接解析失败并把服务写挂。
+indent=$(awk '/^[[:space:]]*upstream_dns:/{f=1;next} f&&/^[[:space:]]*-/{match($0,/^[[:space:]]*/);print RLENGTH;exit}' "$configpath")
+[ -z "$indent" ] && indent=4
+if [ "$indent" -gt 2 ]; then
+	sed -i "s/^/$(printf "%$((indent - 2))s" "")/" /tmp/adguard.list
 fi
+
+# 先删旧块，再插到 upstream_dns: 之后
+sed -i '/programaddstart/,/programaddend/d' "$configpath"
+sed -i "/^[[:space:]]*upstream_dns:[[:space:]]*$/r /tmp/adguard.list" "$configpath"
+
+# 写完必须校验；失败就回滚，避免把正在运行的服务配置写坏
+binpath=$(uci get AdGuardHome.AdGuardHome.binpath 2>/dev/null)
+[ -z "$binpath" ] && binpath="/usr/bin/AdGuardHome"
+if [ -x "$binpath" ] && ! "$binpath" -c "$configpath" --check-config >/tmp/AdGuardHome_gfwcheck.log 2>&1; then
+	cp -f /tmp/AdGuardHome.yaml.gfwbak "$configpath"
+	echo "gfwlist 写入后配置校验失败, 已回滚:"
+	tail -n 5 /tmp/AdGuardHome_gfwcheck.log
+	rm -f /tmp/AdGuardHome_gfwcheck.log
+	exit 1
+fi
+
 checkmd5 "$2"
-rm -f /tmp/gfwlist.txt /tmp/adguard.list
+rm -f /tmp/gfwlist.txt /tmp/adguard.list /tmp/AdGuardHome_gfwcheck.log

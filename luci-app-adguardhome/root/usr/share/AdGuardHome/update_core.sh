@@ -1,4 +1,13 @@
 #!/bin/sh
+# AdGuardHome 内核更新脚本
+#
+# 设计要点：
+#  1. 版本号与内核文件都可能走 GitHub，国内直连经常失败；本脚本按
+#     “直连 → 内置加速站 → 用户自定义加速站” 的顺序自动回退，
+#     加速站列表可用 uci 选项 update_mirror 覆盖（空格分隔的前缀）。
+#  2. 不依赖 api.github.com：API 被限流（403）时退回解析
+#     https://github.com/.../releases/latest 的跳转地址。
+#  3. 下载后校验体积与 tar 内容，避免把错误页当成内核。
 
 PATH="/usr/sbin:/usr/bin:/sbin:/bin"
 update_mode=$1
@@ -21,43 +30,167 @@ beta)
 	core_api_url=https://api.github.com/repos/AdguardTeam/AdGuardHome/releases/latest
 ;;
 esac
+core_release_url=https://github.com/AdguardTeam/AdGuardHome/releases/latest
+core_download_url='https://github.com/AdguardTeam/AdGuardHome/releases/download/${Cloud_Version}/AdGuardHome_linux_${Arch}.tar.gz'
 
-Check_Task(){
-	running_tasks="$(ps w 2>/dev/null | grep -v grep | grep "AdGuardHome" | grep "update_core" | awk '{print $1}' | wc -l)"
-	case $1 in
-	force)
-		echo -e "执行: 强制更新核心"
-		echo -e "清除 ${running_tasks} 个进程 ..."
-		ps w 2>/dev/null | grep -v grep | grep -v $$ | grep "AdGuardHome" | grep "update_core" | awk '{print $1}' | xargs kill -9 2> /dev/null
+# 内置加速站（前缀形式，后接原始 GitHub URL）。只保留实测可用的。
+MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://ghfast.top/ https://gh-proxy.net/"
+
+# 调试/自检：AGH_DL_SKIP_DIRECT=1 时跳过直连，用来验证加速站回退链路。
+skip_direct=${AGH_DL_SKIP_DIRECT:-0}
+
+Get_Mirrors(){
+	local mode m list
+	mode=$(uci get AdGuardHome.AdGuardHome.mirror 2>/dev/null)
+	case "$mode" in
+	gh-proxy)	list="https://gh-proxy.com/ $MIRROR_LIST_DEFAULT" ;;
+	ghfast)		list="https://ghfast.top/ $MIRROR_LIST_DEFAULT" ;;
+	gh-proxy.net)	list="https://gh-proxy.net/ $MIRROR_LIST_DEFAULT" ;;
+	custom)
+		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+		[ -n "$m" ] || m="$MIRROR_LIST_DEFAULT"
+		list="$m $MIRROR_LIST_DEFAULT"
 	;;
 	*)
-		[[ ${running_tasks} -gt 2 ]] && echo -e "已经有 ${running_tasks} 个任务正在运行, 请等待其执行结束或将其强行停止!" && EXIT 2
+		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+		list="${m:-$MIRROR_LIST_DEFAULT}"
 	;;
 	esac
+	# 去重且保持顺序：所选站点优先，其余内置站点作为回退
+	echo "$list" | tr ' ' '\n' | awk 'NF && !seen[$0]++' | tr '\n' ' '
+}
+
+PIDFILE=/var/run/update_core.pid
+
+# 用 PID 文件判断/终止上一次更新。
+# 旧实现用 pgrep 匹配命令行，会把“调用本脚本的父进程”（例如 timeout、
+# 外层 shell）一起杀掉，实测会把自己 kill 掉（rc=137）。
+Check_Task(){
+	local pid
+	pid=$(cat "$PIDFILE" 2>/dev/null)
+	if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && [ "$pid" != "$$" ]; then
+		if [ "$1" = "force" ]; then
+			echo -e "执行: 强制更新核心"
+			echo -e "停止正在运行的更新任务 (PID $pid) ..."
+			kill -9 "$pid" 2>/dev/null
+			sleep 1
+		else
+			echo -e "已有更新任务在运行 (PID $pid), 请等待其结束或使用强制更新!"
+			EXIT 2
+		fi
+	fi
+	echo $$ > "$PIDFILE"
 }
 
 Check_Downloader(){
 	which curl > /dev/null 2>&1 && PKG="curl" && return
 	echo -e "\n未安装 curl"
-	which wget-ssl > /dev/null 2>&1 && PKG="wget-ssl" && return
+	which wget > /dev/null 2>&1 && PKG="wget" && return
 	echo "未安装 curl 和 wget, 无法检测更新!" && EXIT 1
+}
+
+# 从 api.github.com 拿 tag；被限流/超时(HTTP 403)时退回解析 /releases/latest 的跳转地址。
+# 两者都失败则逐个尝试加速站。返回形如 v1.0.1 的版本号, 失败时输出空串。
+Get_Cloud_Version(){
+	local ver="" m
+	case "${PKG}" in
+	curl)
+		if [ "${skip_direct}" != "1" ]; then
+			ver="$(curl -sS --connect-timeout 10 --max-time 30 "${core_api_url}" 2>/dev/null \
+				| grep -o '"tag_name"[^,]*' | head -n 1 | cut -d'"' -f4)"
+			[ -n "${ver}" ] && { echo "${ver}"; return; }
+			ver="$(curl -sS -o /dev/null -w '%{url_effective}' -L \
+				--connect-timeout 10 --max-time 30 "${core_release_url}" 2>/dev/null \
+				| sed -n 's#.*/tag/\(v[0-9][0-9.]*\).*#\1#p')"
+			[ -n "${ver}" ] && { echo "${ver}"; return; }
+		fi
+		for m in $(All_Mirrors); do
+			case "$m" in */) ;; *) m="$m/" ;; esac
+			ver="$(curl -sS --connect-timeout 8 --max-time 20 "${m}${core_api_url}" 2>/dev/null \
+				| grep -o '"tag_name"[^,]*' | head -n 1 | cut -d'"' -f4)"
+			[ -n "${ver}" ] && { echo "${ver}"; return; }
+			ver="$(curl -sS -o /dev/null -w '%{url_effective}' -L \
+				--connect-timeout 8 --max-time 20 "${m}${core_release_url}" 2>/dev/null \
+				| sed -n 's#.*/tag/\(v[0-9][0-9.]*\).*#\1#p')"
+			[ -n "${ver}" ] && { echo "${ver}"; return; }
+		done
+	;;
+	*)
+		ver="$(wget -q -T 10 -O - "${core_api_url}" 2>/dev/null \
+			| grep -o '"tag_name"[^,]*' | head -n 1 | cut -d'"' -f4)"
+		[ -n "${ver}" ] && { echo "${ver}"; return; }
+		ver="$(wget -q -T 15 -O - "${core_release_url}" 2>/dev/null \
+			| grep -o '/releases/tag/v[0-9][0-9.]*' | head -n 1 | sed 's#.*/##')"
+		[ -n "${ver}" ] && { echo "${ver}"; return; }
+		for m in $(All_Mirrors); do
+			case "$m" in */) ;; *) m="$m/" ;; esac
+			ver="$(wget -q -T 10 -O - "${m}${core_api_url}" 2>/dev/null \
+				| grep -o '"tag_name"[^,]*' | head -n 1 | cut -d'"' -f4)"
+			[ -n "${ver}" ] && { echo "${ver}"; return; }
+		done
+	;;
+	esac
+	echo ""
+}
+
+# 版本探测用：内置加速站 + 自定义前缀。与“下载所选站点”无关，
+# 只要有一个能通就能拿到版本号；下载阶段才按用户选择走 Get_Mirrors。
+All_Mirrors(){
+	local m
+	echo "$MIRROR_LIST_DEFAULT"
+	m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+	[ -n "$m" ] && echo "$m"
+}
+
+# 依次尝试 直连 → 各加速站。成功返回 0 并把实际使用的 URL 写到 $2。
+Try_Download(){
+	local out="$1" url="$2" srcfile="$3" minsize="${4:-1000000}" m u size
+	rm -f "$out"
+	echo -e "\n开始下载: ${url}"
+	if [ "${skip_direct}" != "1" ] && ${Downloader} "$out" "$url" >/dev/null 2>&1; then
+		size=$(wc -c < "$out" 2>/dev/null || echo 0)
+		if [ "${size:-0}" -ge "${minsize}" ]; then
+			echo "$url" > "$srcfile"
+			return 0
+		fi
+	fi
+	rm -f "$out"
+	[ "${skip_direct}" = "1" ] && echo -e "已跳过直连(自检模式), 使用加速站"
+	for m in $(Get_Mirrors); do
+		[ -n "$m" ] || continue
+		case "$m" in */) ;; *) m="$m/" ;; esac
+		u="${m}${url}"
+		echo -e "直连失败, 尝试加速站: ${m}"
+		if ${Downloader} "$out" "$u" >/dev/null 2>&1; then
+			size=$(wc -c < "$out" 2>/dev/null || echo 0)
+			if [ "${size:-0}" -ge "${minsize}" ]; then
+				echo "$u" > "$srcfile"
+				return 0
+			fi
+		fi
+		rm -f "$out"
+	done
+	return 1
 }
 
 Check_Updates(){
 	Check_Downloader
 	case "${PKG}" in
 	curl)
-		Downloader="curl -L -k --connect-timeout 10 -o"
-		_Downloader="curl -s --connect-timeout 10 --max-time 30"
+		Downloader="curl -L -k -f -sS --retry 1 --retry-delay 2 --connect-timeout 15 --max-time 300 -o"
 	;;
-	wget-ssl)
-		Downloader="wget-ssl --no-check-certificate -T 5 -O"
-		_Downloader="wget-ssl -q -T 10 -O -"
+	*)
+		Downloader="wget --no-check-certificate -T 30 -O"
 	;;
 	esac
 	echo "[${PKG}] 开始检查更新, 请耐心等待 ..."
-	Cloud_Version="$(${_Downloader} ${core_api_url} 2>/dev/null | grep 'tag_name' | grep -Eo "v[0-9].+[0-9.]" | awk 'NR==1')"
-	[[ -z ${Cloud_Version} ]] && echo -e "\n检查更新失败, 请检查网络或稍后重试!" && EXIT 1
+	Cloud_Version="$(Get_Cloud_Version)"
+	if [[ -z ${Cloud_Version} ]]; then
+		echo -e "\n检查更新失败: 无法从 GitHub 或其加速站获取最新版本号。"
+		echo -e "常见原因: GitHub API 被限流(匿名 60 次/小时)、DNS 污染、或加速站也不可用。"
+		echo -e "可在「内核设置」里填写自己的加速站，或手动设置 update_url 后重试。"
+		EXIT 1
+	fi
 	if [[ -f ${binpath} ]]; then
 		Current_Version="$(${binpath} --version 2>/dev/null | grep -Eo "v[0-9].+[0-9]" | sed -r 's/(.*), c(.*)/\1/')"
 	else
@@ -77,12 +210,25 @@ Check_Updates(){
 
 UPX_Compress(){
 	Arch_upx=$(GET_Arch )
-         # https://github.com/upx/upx/releases/download/v5.0.0/upx-5.0.0-amd64_linux.tar.xz
-	upx_latest_ver="$(${_Downloader} https://api.github.com/repos/upx/upx/releases/latest 2>/dev/null | grep -E 'tag_name' | grep -E  '[0-9.]+' -o 2>/dev/null)"
+	# 同样绕开 api.github.com 限流: 用 /releases/latest 的跳转地址取 tag
+	upx_latest_ver="$(curl -sS -o /dev/null -w '%{url_effective}' -L \
+		--connect-timeout 10 --max-time 30 https://github.com/upx/upx/releases/latest 2>/dev/null \
+		| sed -n 's#.*/tag/v\([0-9][0-9.]*\).*#\1#p')"
+	if [[ -z "${upx_latest_ver}" ]]; then
+		local m
+		for m in $(All_Mirrors); do
+			[ -n "$m" ] || continue
+			case "$m" in */) ;; *) m="$m/" ;; esac
+			upx_latest_ver="$(curl -sS -o /dev/null -w '%{url_effective}' -L \
+				--connect-timeout 8 --max-time 20 "${m}https://github.com/upx/upx/releases/latest" 2>/dev/null \
+				| sed -n 's#.*/tag/v\([0-9][0-9.]*\).*#\1#p')"
+			[ -n "${upx_latest_ver}" ] && break
+		done
+	fi
+	[[ -z "${upx_latest_ver}" ]] && echo -e "\n无法获取 UPX 版本, 跳过压缩" && return 0
 	upx_name="upx-${upx_latest_ver}-${Arch_upx}_linux.tar.xz"
 	echo -e "开始下载 ${upx_name} ...\n"
-	$Downloader /tmp/upx-${upx_latest_ver}-${Arch_upx}_linux.tar.xz "https://github.com/upx/upx/releases/download/v${upx_latest_ver}/${upx_name}"
-	if [[ ! -e /tmp/upx-${upx_latest_ver}-${Arch_upx}_linux.tar.xz ]]; then
+	if ! Try_Download "/tmp/${upx_name}" "https://github.com/upx/upx/releases/download/v${upx_latest_ver}/${upx_name}" /tmp/upx_src 100000; then
 		echo -e "\n${upx_name} 下载失败!\n" 
 		EXIT 1
 	else
@@ -100,7 +246,7 @@ UPX_Compress(){
 	fi
 	mkdir -p /tmp/upx-${upx_latest_ver}-${Arch_upx}_linux
 	echo -e "正在解压 ${upx_name} ...\n" 
-	xz -d -c /tmp/upx-${upx_latest_ver}-${Arch_upx}_linux.tar.xz | tar -x -C "/tmp"
+	xz -d -c "/tmp/${upx_name}" | tar -x -C "/tmp"
 	[[ ! -f /tmp/upx-${upx_latest_ver}-${Arch_upx}_linux/upx ]] && echo -e "\n${upx_name} 解压失败!" && EXIT 1
 }
 
@@ -110,22 +256,24 @@ Update_Core(){
 	
 	Arch=$(GET_Arch )
 	[ -z "${Arch}" ] && echo -e "\n无法识别设备架构, 核心更新失败!" && EXIT 1
-	eval link=$(uci get AdGuardHome.AdGuardHome.update_url 2>/dev/null)
+	# 不使用 eval: 只替换两个已知占位符, 避免 update_url 里的 shell 元字符被执行
+	link=$(uci get AdGuardHome.AdGuardHome.update_url 2>/dev/null)
+	[ -z "${link}" ] && link="${core_download_url}"
+	link=$(echo "${link}" | sed "s#\${Cloud_Version}#${Cloud_Version}#g; s#\${Arch}#${Arch}#g")
 	echo -e "下载链接:${link}"
 	echo -e "文件名称:${link##*/}"
-	echo -e "\n开始下载 AdGuardHome 核心文件 ...\n" 
-	$Downloader /tmp/AdGuardHome_Update/${link##*/} ${link}
-	if [[ $? != 0 ]];then
-		echo -e "\nAdGuardHome 核心下载失败 ..."
-		rm -r /tmp/AdGuardHome_Update
+	rm -f /tmp/AdGuardHome_dl_src
+	if ! Try_Download "/tmp/AdGuardHome_Update/${link##*/}" "${link}" /tmp/AdGuardHome_dl_src; then
+		echo -e "\nAdGuardHome 核心下载失败(直连与加速站均不可用) ..."
+		rm -rf /tmp/AdGuardHome_Update
 		EXIT 1
-	fi 
+	fi
+	echo -e "实际下载源: $(cat /tmp/AdGuardHome_dl_src 2>/dev/null)"
 	if [[ ${link##*.} == gz ]]; then
 		echo -e "\n正在解压 AdGuardHome ..."
-		tar -zxf "/tmp/AdGuardHome_Update/${link##*/}" -C "/tmp/AdGuardHome_Update/"
-		if [[ ! -e /tmp/AdGuardHome_Update/AdGuardHome ]]
-		then
-			echo "AdGuardHome 核心解压失败!" 
+		if ! tar -zxf "/tmp/AdGuardHome_Update/${link##*/}" -C "/tmp/AdGuardHome_Update/" 2>/dev/null \
+			|| [[ ! -e /tmp/AdGuardHome_Update/AdGuardHome ]]; then
+			echo "AdGuardHome 核心解压失败(下载内容可能不是合法的 tar.gz)!"
 			rm -rf "/tmp/AdGuardHome_Update" > /dev/null 2>&1
 			EXIT 1
 		fi
@@ -147,12 +295,14 @@ Update_Core(){
 	echo -e "\n移动 AdGuardHome 核心文件到 ${binpath%/*} ..."
 	rm -rf ${binpath}
 	mv -f ${downloadbin} ${binpath} > /dev/null 2>&1
-	if [[ ! -s ${binpath} && $? != 0 ]]; then
+	if [[ ! -s ${binpath} ]]; then
 		echo -e "AdGuardHome 核心移动失败!\n可能是设备空间不足导致, 请尝试开启 UPX 压缩, 或更改 [执行文件路径] 为 /tmp/AdGuardHome" 
 		EXIT 1
 	fi
-	rm -f /tmp/upx*.tar.xz
-	rm -rf /tmp/upx*	
+	# 只删本次用到的 upx 文件；旧写法 `rm -rf /tmp/upx*` 会误删 /tmp 下
+	# 任何以 upx 开头的文件（包括用户/日志文件）。
+	rm -f "/tmp/${upx_name}" 2>/dev/null
+	rm -rf "/tmp/upx-${upx_latest_ver}-${Arch_upx}_linux" 2>/dev/null
 	rm -rf /tmp/AdGuardHome_Update
 	chmod +x ${binpath}
 	if [[ ${enabled} == 1 ]]; then
@@ -174,59 +324,61 @@ GET_Arch() {
 		Archt="$(cat /etc/openwrt_release /etc/os-release /usr/lib/os-release 2>/dev/null | grep -m1 -E '^(DISTRIB_ARCH|OPENWRT_ARCH)=' | cut -d= -f2 | tr -d "'\"" | cut -d_ -f1)"
 	fi
 	[ -z "${Archt}" ] && Archt="$(uname -m | cut -d_ -f1)"
+	# 与 AdGuardHome 官方 release 资源名保持一致:
+	#   amd64 / 386 / arm64 / armv5|6|7 / mips_softfloat / mipsle_softfloat
+	#   / mips64_softfloat / mips64le_softfloat / ppc64le / riscv64
 	case "${Archt}" in
-	"i386")
+	"i386"|"i686")
 		Arch="386"
-		;;
-	"i686")
-		Arch="386"
-		;;
-	"x86")
-		Arch="amd64"
-		;;
-	"mipsel")
-		Arch="mipsle"
 	;;
-	"mips64el")
-		Arch="mips64le"
-		Arch="mipsle"
-		echo -e "mips64el use $Arch may have bug" >&2
+	"x86"|"x86_64"|"amd64")
+		Arch="amd64"
+	;;
+	"aarch64"|"arm64")
+		Arch="arm64"
+	;;
+	"arm"|"armv7"|"armv7l")
+		Arch="armv7"
+	;;
+	"armv6"|"armv6l")
+		Arch="armv6"
+	;;
+	"armv5"|"armv5l")
+		Arch="armv5"
+	;;
+	"mipsel"|"mipsle")
+		Arch="mipsle_softfloat"
+	;;
+	"mips64el"|"mips64le")
+		Arch="mips64le_softfloat"
 	;;
 	"mips")
-		Arch="mips"
+		Arch="mips_softfloat"
 	;;
 	"mips64")
-		Arch="mips64"
-		Arch="mips"
-		echo -e "mips64 use $Arch may have bug" >&2
+		Arch="mips64_softfloat"
 	;;
-	"arm")
-		Arch="arm"
-		;;
-	"aarch64")
-		Arch="arm64"
-		;;
-	"powerpc")
-		Arch="ppc"
-		echo -e "error not support $Archt" >&2
+	"ppc64le")
+		Arch="ppc64le"
+	;;
+	"riscv64")
+		Arch="riscv64"
+	;;
+	"powerpc"|"powerpc64"|"ppc")
+		echo -e "不支持的架构: ${Archt} (AdGuardHome 只发布 ppc64le)" >&2
 		EXIT 1
-		;;
-	"powerpc64")
-		Arch="ppc64"
-		echo -e "error not support $Archt" >&2
-		EXIT 1
-		;;
-
+	;;
 	*)
-		echo -e "error not support $Archt if you can use offical release please issue a bug" >&2
+		echo -e "不支持的架构: ${Archt}, 若官方有对应版本请提交 issue" >&2
 		EXIT 1
-		;;
+	;;
 	esac
-        echo  "$Arch"
+	echo "$Arch"
 }
 
 EXIT(){
 	rm -rf /var/run/update_core $LOCKU 2>/dev/null
+	[ "$(cat $PIDFILE 2>/dev/null)" = "$$" ] && rm -f "$PIDFILE"
 	[[ $1 != 0 ]] && touch /var/run/update_core_error
 	exit $1
 }

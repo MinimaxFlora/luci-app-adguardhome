@@ -3,15 +3,16 @@
 		"description": "Grant file, exec and UCI access for luci-app-adguardhome",
 		"read": {
 			"file": {
-				"/bin/sh": [ "exec" ],
 				"/etc/init.d/AdGuardHome": [ "exec" ],
-				"/etc/init.d/dnsmasq": [ "exec" ],
 				"/usr/share/AdGuardHome/*": [ "read", "exec" ],
 				"/etc/AdGuardHome.yaml": [ "read" ],
 				"/etc/AdGuardHome/*": [ "read", "list" ],
 				"/tmp/*": [ "read" ],
 				"/run/*": [ "read" ],
 				"/var/*": [ "read" ]
+			},
+			"ubus": {
+				"file": [ "read", "list", "stat" ]
 			},
 			"uci": [ "AdGuardHome" ]
 		},
@@ -21,6 +22,9 @@
 				"/run/*": [ "write" ],
 				"/var/*": [ "write" ],
 				"/etc/AdGuardHome.yaml": [ "write" ]
+			},
+			"ubus": {
+				"file": [ "write", "remove" ]
 			},
 			"uci": [ "AdGuardHome" ]
 		}
