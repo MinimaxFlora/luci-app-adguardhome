@@ -1,12 +1,14 @@
 <div align="center">
 
-# 🛡️ luci-app-adguardhome
+<img src="assets/logo.svg" alt="luci-app-adguardhome logo" width="160">
+
+# luci-app-adguardhome
 
 **Interface web LuCI para o AdGuard Home**
 
 </div>
 
-[English](../README.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [العربية](README_ar.md) | [Български](README_bg.md) | [বাংলা](README_bn.md) | [Deutsch](README_de.md) | [Ελληνικά](README_el.md) | [Español](README_es.md) | [فارسی](README_fa.md) | [Français](README_fr.md) | [हिन्दी](README_hi.md) | [Bahasa Indonesia](README_id.md) | [Italiano](README_it.md) | [മലയാളം](README_ml.md) | [Nederlands](README_nl.md) | [Polski](README_pl.md) | [Português (BR)](README_pt-BR.md) | [Română](README_ro.md) | [Русский](README_ru.md) | [ไทย](README_th.md) | [Türkçe](README_tr.md) | [Українська](README_uk.md) | [اردو](README_ur-Latn.md) | [Tiếng Việt](README_vi.md)
+<sub>[English](../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [العربية](README_ar.md) · [Български](README_bg.md) · [বাংলা](README_bn.md) · [Deutsch](README_de.md) · [Ελληνικά](README_el.md) · [Español](README_es.md) · [فارسی](README_fa.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [മലയാളം](README_ml.md) · [Nederlands](README_nl.md) · [Polski](README_pl.md) · [Português (BR)](README_pt-BR.md) · [Română](README_ro.md) · [Русский](README_ru.md) · [ไทย](README_th.md) · [Türkçe](README_tr.md) · [Українська](README_uk.md) · [اردو](README_ur-Latn.md) · [Tiếng Việt](README_vi.md)</sub>
 
 ---
 

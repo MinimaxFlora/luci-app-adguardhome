@@ -1,60 +1,49 @@
 <div align="center">
 
-# 🛡️ luci-app-adguardhome
+<img src="docs/assets/logo.svg" alt="luci-app-adguardhome logo" width="160">
 
-**LuCI web interface for AdGuard Home — rewritten on the modern client-side JS framework**
+# luci-app-adguardhome
 
-[![Release](https://img.shields.io/github/v/release/MinimaxFlora/luci-app-adguardhome?style=flat-square&label=Release&color=2f81f7)](https://github.com/MinimaxFlora/luci-app-adguardhome/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/MinimaxFlora/luci-app-adguardhome/build.yml?style=flat-square&label=Build)](https://github.com/MinimaxFlora/luci-app-adguardhome/actions)
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](../LICENSE)
-[![Arch](https://img.shields.io/badge/Architecture-all-brightgreen?style=flat-square)](#)
+**Run AdGuard Home on OpenWrt without touching a terminal.**
+
+A complete LuCI interface for [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome):
+install the core, point DNS at it, keep the blocklists fresh and edit the YAML —
+all from the router's web UI.
+
+[![Release](https://img.shields.io/github/v/release/MinimaxFlora/luci-app-adguardhome?style=flat-square&logo=github)](https://github.com/MinimaxFlora/luci-app-adguardhome/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/MinimaxFlora/luci-app-adguardhome/build.yml?style=flat-square&label=build)](https://github.com/MinimaxFlora/luci-app-adguardhome/actions)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+[![Architecture](https://img.shields.io/badge/architecture-all-brightgreen?style=flat-square)](#)
+
+<sub>**English** · [简体中文](docs/README_zh.md) · [繁體中文](docs/README_zh-TW.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md) · [Deutsch](docs/README_de.md) · [Español](docs/README_es.md) · [Français](docs/README_fr.md) · [Italiano](docs/README_it.md) · [Português (Brasil)](docs/README_pt-BR.md) · [Nederlands](docs/README_nl.md) · [Polski](docs/README_pl.md) · [Română](docs/README_ro.md) · [Русский](docs/README_ru.md) · [Українська](docs/README_uk.md) · [Български](docs/README_bg.md) · [Ελληνικά](docs/README_el.md) · [Türkçe](docs/README_tr.md) · [العربية](docs/README_ar.md) · [فارسی](docs/README_fa.md) · [हिन्दी](docs/README_hi.md) · [বাংলা](docs/README_bn.md) · [മലയാളം](docs/README_ml.md) · [ไทย](docs/README_th.md) · [Tiếng Việt](docs/README_vi.md) · [Bahasa Indonesia](docs/README_id.md) · [Roman Urdu](docs/README_ur-Latn.md)</sub>
+
+<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://github.com/MinimaxFlora/luci-app-adguardhome/releases"><img alt="Download" src="https://img.shields.io/badge/Download-2ea44f?style=for-the-badge" height="40"></a> <a href="docs/README_zh.md"><img alt="中文文档" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87%E6%96%87%E6%A1%A3-8957e5?style=for-the-badge" height="40"></a>
+
+<br />
+
+<img src="docs/assets/screenshot.png" alt="AdGuard Home page in LuCI: status banner, settings tabs and the update core row" width="900" />
+
+<sub>The service status, settings and core updater in LuCI — no SSH required.</sub>
 
 </div>
 
-**English** | [简体中文](docs/README_zh.md) | [繁體中文](docs/README_zh-TW.md) | [日本語](docs/README_ja.md) | [한국어](docs/README_ko.md) | [العربية](docs/README_ar.md) | [Български](docs/README_bg.md) | [বাংলা](docs/README_bn.md) | [Deutsch](docs/README_de.md) | [Ελληνικά](docs/README_el.md) | [Español](docs/README_es.md) | [فارسی](docs/README_fa.md) | [Français](docs/README_fr.md) | [हिन्दी](docs/README_hi.md) | [Bahasa Indonesia](docs/README_id.md) | [Italiano](docs/README_it.md) | [മലയാളം](docs/README_ml.md) | [Nederlands](docs/README_nl.md) | [Polski](docs/README_pl.md) | [Português (BR)](docs/README_pt-BR.md) | [Română](docs/README_ro.md) | [Русский](docs/README_ru.md) | [ไทย](docs/README_th.md) | [Türkçe](docs/README_tr.md) | [Українська](docs/README_uk.md) | [اردو](docs/README_ur-Latn.md) | [Tiếng Việt](docs/README_vi.md)
+## What it does
 
----
+`luci-app-adguardhome` turns AdGuard Home into a regular OpenWrt service with a
+LuCI front end. It downloads and updates the core, starts it through procd,
+redirects DNS at your choice, and keeps the YAML configuration editable from the
+browser.
 
-`luci-app-adguardhome` provides a complete LuCI web interface for [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome).
-It is a rewrite of [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome): the Lua controller, CBI models and templates were replaced with the modern LuCI client-side JS framework (`form` / `view`), while the procd service, core updater, firewall integration and shell tooling were kept and fixed.
+It is a rewrite of [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome):
+the Lua controller, CBI models and templates were replaced with the modern LuCI
+client-side JS framework, while the service script, updater and shell tooling
+were kept and fixed.
 
-> **Supported firmware:** OpenWrt 23.05+ / ImmortalWrt 24.10+ (LuCI with the client-side JS framework)
-> **Architecture:** all (`PKGARCH:=all`)
+## Get started
 
-## Contents
-
-- [Features](#features)
-- [Installation](#installation)
-- [Getting started](#getting-started)
-- [Download acceleration](#download-acceleration)
-- [GFW list modes](#gfw-list-modes)
-- [Project structure](#project-structure)
-- [Configuration reference](#configuration-reference)
-- [Permissions and security](#permissions-and-security)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License and acknowledgments](#license-and-acknowledgments)
-
-## Features
-
-| Module | Description |
-| --- | --- |
-| 🖥️ **Status overview** | Service status, redirection status, one-click access to the AdGuard Home web UI |
-| ⚙️ **Three settings tabs** | Basic settings, core settings and other settings, fully backed by UCI |
-| 🔄 **Core management** | One-click update and force update with live log output; automatic mirror fallback when GitHub is unreachable |
-| 🌐 **Download acceleration** | Selectable mirror (auto / gh-proxy / ghfast / gh-proxy.net / custom) with automatic fallback |
-| 🔑 **Password management** | Compute the administrator bcrypt password in the browser |
-| 📜 **Log viewer** | Ascending or descending order, UTC or local time, download and clear; large logs only read the tail |
-| 📝 **YAML editor** | Built-in CodeMirror with `--check-config` validation before saving; invalid configs are never applied |
-| 🧩 **DNS redirection** | None / dnsmasq upstream / port 53 DNAT / port 53 exchange |
-| 🚦 **GFW list** | Mode selection (none / upstream DNS split / IPSET split), live status and one-click sync |
-| 🌏 **Translations** | 16 languages shipped in separate `luci-i18n-adguardhome-*` packages |
-
-## Installation
-
-### From releases
-
-Download the package matching your firmware from [GitHub Releases](https://github.com/MinimaxFlora/luci-app-adguardhome/releases):
+Install the package for your firmware from
+[Releases](https://github.com/MinimaxFlora/luci-app-adguardhome/releases), then
+open **Services → AdGuard Home**.
 
 ```bash
 # opkg / ipk
@@ -64,9 +53,12 @@ opkg install luci-app-adguardhome_*.ipk luci-i18n-adguardhome-zh-cn_*.ipk
 apk add --allow-untrusted ./luci-app-adguardhome-*.apk ./luci-i18n-adguardhome-zh-cn-*.apk
 ```
 
-Language packs are shipped separately, e.g. `luci-i18n-adguardhome-zh-cn`, `luci-i18n-adguardhome-de`, and so on.
+Enable the service in **Basic settings**. If the core is not installed yet, click
+**Update core** — the download falls back to mirrors when GitHub is unreachable.
+When the core is running, open the AdGuard Home web UI (default
+`http://<router-ip>:3000`).
 
-### From source
+To build from source:
 
 ```bash
 ./scripts/feeds update -a
@@ -75,111 +67,97 @@ make menuconfig        # LuCI -> Applications -> luci-app-adguardhome
 make package/luci-app-adguardhome/compile V=s
 ```
 
-## Getting started
+## Features
 
-1. Open **Services → AdGuard Home** after installation.
-2. Enable the service in **Basic settings**. On first start the matching core is downloaded from GitHub.
-3. When GitHub is unreachable the updater automatically retries through the configured mirrors.
-4. Once the core is ready, open the AdGuard Home web UI (default `http://<router-ip>:3000`).
-5. In **Other settings** you can switch the GFW list mode, configure backups and manage cron tasks.
+- **Core management.** Install, update or force-update AdGuard Home with live
+  log output; the updater validates the archive and replaces the binary atomically.
+- **Mirror fallback.** Direct GitHub first, then the built-in accelerators
+  (`gh-proxy.com`, `ghfast.top`, `gh-proxy.net`) or your own prefixes; a preferred
+  mirror can be selected in the UI.
+- **DNS redirection.** None, dnsmasq upstream, port 53 DNAT or port 53 exchange —
+  switch modes with Save & Apply.
+- **GFW list modes.** None, upstream DNS split or IPSET split, with status and a
+  one-click sync; every write is checked with `--check-config` and rolled back on
+  failure.
+- **YAML editor.** CodeMirror with validation before saving; an invalid
+  configuration is never written to disk.
+- **Log viewer.** Ascending or descending, UTC or local time, download, clear —
+  large logs are read from the tail so the page stays responsive.
+- **Password tool.** Compute the administrator bcrypt hash in the browser.
+- **Translations.** 16 languages, each shipped as a separate
+  `luci-i18n-adguardhome-<lang>` package.
 
-## Download acceleration
+## How it works
 
-The updater tries, in order:
+1. **You enable the service** in LuCI and the init script reads the UCI config.
+2. **The updater** resolves the version, downloads the matching archive through
+   the mirror chain and verifies it before replacing the binary.
+3. **procd** starts the core with the workdir and YAML path from the config.
+4. **The redirect mode** is applied at start and on reload; dnsmasq or the
+   firewall forwards DNS to AdGuard Home.
+5. **The UI** talks to the router through rpcd: file operations for the config
+   and log, and fixed helper subcommands for privileged actions.
 
-```text
-direct GitHub -> built-in mirror 1 -> 2 -> 3 -> custom mirrors
-```
+## What you can configure
 
-- Version detection falls back as well: `api.github.com` (may be rate limited) -> `releases/latest` redirect -> mirrors.
-- Built-in mirrors: `https://gh-proxy.com/`, `https://ghfast.top/`, `https://gh-proxy.net/`.
-- Select a preferred mirror in **Core settings → Download acceleration**; when it fails the other built-in mirrors are tried automatically.
-- Custom prefixes can also be set with `uci set AdGuardHome.AdGuardHome.update_mirror='https://your-mirror/'` (space separated).
-- Downloaded archives are validated by size and tar structure before they replace the running core.
-- Self-test without direct access: `AGH_DL_SKIP_DIRECT=1 sh /usr/share/AdGuardHome/update_core.sh force`.
-
-## GFW list modes
-
-| Mode | Effect | Requirement |
-| --- | --- | --- |
-| None | Remove previously installed rules | — |
-| Upstream DNS split | Point gfwlist domains to the upstream configured in `gfwupstream`, written to `upstream_dns` | Access to jsdelivr/cdn |
-| IPSET split | Generate `ipset.txt`, set `ipset_file` and use it with firewall ipset | **`ipset` package** |
-
-After switching the mode, click **Save & Apply**; the init script re-synchronizes rules in the background. The **Apply GFW list now** button re-downloads at any time. Every write is validated with `--check-config` and rolled back on failure.
-
-## Project structure
-
-```text
-.
-├── Makefile
-├── htdocs/luci-static/resources/view/AdGuardHome/
-│   ├── common.js      # shared shell/file helpers
-│   ├── base.js        # basic settings, status, core update, GFW mode
-│   ├── log.js         # log viewer
-│   └── manual.js      # YAML editor
-├── po/                # 16 languages and the translation template
-└── root/
-    ├── etc/
-    │   ├── config/AdGuardHome
-    │   ├── init.d/AdGuardHome
-    │   └── uci-defaults/40_luci-AdGuardHome
-    └── usr/share/AdGuardHome/
-        ├── update_core.sh    # core updater with mirror fallback
-        ├── gfwmode.sh        # GFW mode entry point (idempotent)
-        ├── gfw2adg.sh        # upstream DNS split
-        └── gfwipset2adg.sh   # IPSET split
-```
-
-## Configuration reference
+The main options are stored in `/etc/config/AdGuardHome`:
 
 | Option | Default | Description |
 | --- | --- | --- |
 | `enabled` | `0` | Start the service at boot |
-| `binpath` | `/usr/bin/AdGuardHome` | Directory containing the `AdGuardHome` binary |
+| `binpath` | `/usr/bin/AdGuardHome` | Directory containing the core binary |
 | `configpath` | `/etc/AdGuardHome.yaml` | AdGuard Home configuration file |
 | `workdir` | `/etc/AdGuardHome` | Working directory for data files |
-| `httpport` | `3000` | AdGuard Home web UI port, synchronized into `http.address` |
+| `httpport` | `3000` | Web UI port, synchronized into `http.address` |
 | `redirect` | `dnsmasq-upstream` | DNS redirection mode |
-| `logfile` | `/tmp/AdGuardHome.log` | Service log file, `syslog` writes to the system log |
 | `core_version` | `latest` | Core channel: `latest` or `beta` |
-| `update_mirror` | empty | Custom mirror prefixes, space separated |
 | `gfwmode` | `none` | GFW list mode |
-| `gfwupstream` | `tcp://208.67.220.220:5353` | Upstream used by the upstream split mode |
-| `upprotect` | empty | Files preserved on sysupgrade |
-| `backupfile` | empty | Workdir files backed up on shutdown |
-| `crontab` | empty | Scheduled tasks |
+| `update_mirror` | empty | Custom mirror prefixes |
 
-## Permissions and security
+## Also in the box
 
-- The frontend never executes shell commands and does not request `exec` permission on `/bin/sh`.
-- Privileged actions go through fixed subcommands of `/usr/share/AdGuardHome/luci-helper.sh` (`version`, `check-config`, `log-*`, `gfw-state`, `update-start`, `gfw-sync`, `config-apply`).
-- File access uses ubus `file.read/stat/list/write`; the ACL only allows `/etc/AdGuardHome.yaml`, `/etc/AdGuardHome/*`, `/tmp/*`, `/run/*`, `/var/*` and the helper scripts.
-- **Save & Apply** uses the standard LuCI implementation; the service is reloaded through the `config.change` trigger registered with `procd_add_reload_trigger`.
+- **Self-test for mirrors.** `AGH_DL_SKIP_DIRECT=1 sh /usr/share/AdGuardHome/update_core.sh force`
+  skips direct access and exercises the mirror chain only.
+- **Upgrade migration.** `uci-defaults` and the post-install script add options
+  that older conffiles do not have.
+- **Least privilege.** The frontend does not execute shell commands and does not
+  request `exec` on `/bin/sh`; privileged actions go through fixed helper
+  subcommands and a scoped rpcd ACL.
 
-## Troubleshooting
+## Questions
 
-- **The UI is still in English:** install the matching `luci-i18n-adguardhome-<lang>` package.
-- **“Cannot get version” when updating:** the GitHub API is rate limited or poisoned by DNS; the updater falls back to mirrors. You can also pick another mirror in **Core settings**.
-- **Core update fails after upgrading from the old Lua version:** old conffiles lack the new options; `uci-defaults` and the post-install script add them automatically.
-- **GFW list download fails:** `cdn.jsdelivr.net` must be reachable; IPSET mode also needs the `ipset` package.
-- **Empty log page:** the log file is empty or not configured; logs larger than 200 KB are only loaded from the tail.
-- **The UI still looks old after an upgrade:** LuCI resource URLs carry the theme version, so the browser may keep old JS. Press `Ctrl+F5` once.
+- **The UI is still in English** — install the matching
+  `luci-i18n-adguardhome-<lang>` package.
+- **“Cannot get version” when updating** — the GitHub API is rate limited or
+  poisoned; the updater falls back to mirrors, or pick another one in the UI.
+- **The UI looks old after an upgrade** — LuCI resource URLs carry the theme
+  version; press `Ctrl+F5` once.
+
+## Documentation
+
+- [Chinese README](docs/README_zh.md) and the other languages under [`docs/`](docs/).
+- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup, checks and PR rules.
+- [SECURITY.md](SECURITY.md) — how to report vulnerabilities privately.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community expectations.
+
+## Community
+
+- **[GitHub issues](https://github.com/MinimaxFlora/luci-app-adguardhome/issues)** —
+  bug reports and feature requests.
+- **[Pull requests](https://github.com/MinimaxFlora/luci-app-adguardhome/pulls)** —
+  code, documentation and translation improvements.
+- **[Releases](https://github.com/MinimaxFlora/luci-app-adguardhome/releases)** —
+  ipk and apk builds for every tag.
 
 ## Contributing
 
-Issues and pull requests are welcome. Before submitting:
+Issues and pull requests are welcome. Before submitting, run the checks described
+in [CONTRIBUTING.md](CONTRIBUTING.md): shell syntax, JS syntax and JSON validity.
+Translation updates live in `po/<language>/adguardhome.po`.
 
-```bash
-for f in root/etc/init.d/AdGuardHome root/etc/uci-defaults/* root/usr/share/AdGuardHome/*.sh; do sh -n "$f"; done
-node --check htdocs/luci-static/resources/view/AdGuardHome/*.js
-python3 -m json.tool root/usr/share/luci/menu.d/luci-app-adguardhome.json >/dev/null
-python3 -m json.tool root/usr/share/rpcd/acl.d/luci-app-adguardhome.json >/dev/null
-```
+## License
 
-Releases are built by GitHub Actions: pushing a `v*` tag builds both ipk and apk packages with the ImmortalWrt SDK.
+[Apache License 2.0](LICENSE).
 
-## License and acknowledgments
-
-This project is based on [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome) and is released under the [Apache License 2.0](../LICENSE).
+This project is based on [sirpdboy/luci-app-adguardhome](https://github.com/sirpdboy/luci-app-adguardhome).
 Thanks to the AdGuard Home team and the OpenWrt/LuCI community.
