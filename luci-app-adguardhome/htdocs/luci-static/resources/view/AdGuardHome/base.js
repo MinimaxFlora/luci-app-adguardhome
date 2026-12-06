@@ -465,9 +465,12 @@ function setupSummary(dd) {
 			if (total > 0 && items.length >= total) {
 				sum.textContent = _('All selected');
 				dd.setAttribute('data-agh-all', '1');
+				/* 全部选完就禁用下拉，删掉一条后自动恢复 */
+				dd.style.pointerEvents = 'none';
 			}
 			else {
 				dd.removeAttribute('data-agh-all');
+				dd.style.pointerEvents = '';
 
 				if (items.length === 0) {
 					sum.textContent = phText || '--';
@@ -511,6 +514,12 @@ function setupSummary(dd) {
 	dd.addEventListener('click', function() {
 		window.setTimeout(refresh, 0);
 	});
+
+	if (dyn0) {
+		dyn0.addEventListener('cbi-dynlist-change', function() {
+			window.setTimeout(refresh, 0);
+		});
+	}
 
 	refresh();
 }
