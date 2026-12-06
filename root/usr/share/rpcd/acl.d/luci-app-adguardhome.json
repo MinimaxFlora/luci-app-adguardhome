@@ -15,7 +15,7 @@
 				"file": [ "read", "list", "stat" ],
 				"service": [ "list" ]
 			},
-			"uci": [ "AdGuardHome" ]
+			"uci": [ "AdGuardHome", "luci" ]
 		},
 		"write": {
 			"file": {
