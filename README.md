@@ -112,15 +112,14 @@ make package/luci-app-adguardhome/compile V=s
 ## 🗂️ 项目结构
 
 ```
-luci-app-adguardhome/
+.
 ├── Makefile
-├── LICENSE
 ├── htdocs/luci-static/resources/view/AdGuardHome/
 │   ├── common.js      # 三个视图共享的 shell/文件工具
 │   ├── base.js        # 主要设置 / 状态 / 内核更新 / GFW 模式
 │   ├── log.js         # 日志
 │   └── manual.js      # YAML 编辑器
-├── po/{templates,zh_Hans}/
+├── po/{templates,zh_Hans,zh_Hant,...}/   # 16 种语言
 └── root/
     ├── etc/
     │   ├── config/AdGuardHome
