@@ -425,11 +425,6 @@ var FIX_CSS = [
 	'  position: absolute; left: 12px; right: 36px; top: 50%; transform: translateY(-50%);',
 	'  font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
 	'  pointer-events: none;',
-	'}',
-	'#cbi-AdGuardHome-AdGuardHome-upprotect .cbi-dropdown > .agh-sum.agh-empty,',
-	'#cbi-AdGuardHome-AdGuardHome-backupfile .cbi-dropdown > .agh-sum.agh-empty,',
-	'#cbi-AdGuardHome-AdGuardHome-crontab .cbi-dropdown > .agh-sum.agh-empty {',
-	'  left: 0; right: 0; text-align: center; padding-left: 0;',
 	'}'
 ].join('\n');
 
@@ -458,7 +453,6 @@ function setupSummary(dd) {
 	dd.insertBefore(sum, dd.firstChild);
 
 	function refresh() {
-		sum.classList.remove('agh-empty');
 		/* 先把占位文案记下来，再移除“自定义输入”和占位行；
 		 * 已选项的 li 必须留在 DOM 里（只是 unselectable），删条目时控件靠它恢复可选。 */
 		var ph = dd.querySelector('li[placeholder]');
@@ -489,8 +483,7 @@ function setupSummary(dd) {
 				dd.classList.remove('agh-full');
 
 				if (items.length === 0) {
-					sum.textContent = phText || '--';
-					sum.classList.add('agh-empty');
+					sum.textContent = (phText || '--').replace(/^--\s*/, '').replace(/\s*--$/, '');
 				}
 				else if (items.length === 1) {
 					var sp = items[0].querySelector('span');
@@ -515,8 +508,7 @@ function setupSummary(dd) {
 		if (sel.length === 0) {
 			var more = dd.querySelector('.more');
 			var moreText = (more && more.textContent !== '···') ? more.textContent : '';
-			sum.textContent = phText || moreText || '--';
-			sum.classList.add('agh-empty');
+			sum.textContent = (phText || moreText || '--').replace(/^--\s*/, '').replace(/\s*--$/, '');
 		}
 		else if (total2 > 0 && sel.length >= total2) {
 			sum.textContent = _('All selected');

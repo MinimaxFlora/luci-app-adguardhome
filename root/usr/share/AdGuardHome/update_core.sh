@@ -134,7 +134,21 @@ Check_Downloader(){
 # 从 api.github.com 拿 tag；被限流/超时(HTTP 403)时退回解析 /releases/latest 的跳转地址。
 # 两者都失败则逐个尝试加速站。返回形如 v1.0.1 的版本号, 失败时输出空串。
 Get_Cloud_Version(){
-	local ver="" m
+	local ver="" m atom
+	if [ "${core_version}" = "beta" ]; then
+		for atom in $(Beta_Atom_URLs); do
+			if [ "${PKG}" = "curl" ]; then
+				ver="$(curl -sS -L --connect-timeout 8 --max-time 25 "$atom" 2>/dev/null \
+					| grep -o 'releases/tag/v[0-9][0-9A-Za-z.+-]*' | sed 's#.*/##' \
+					| grep -E 'b\.[0-9]+$' | head -n 1)"
+			else
+				ver="$(wget -q -T 25 -O - "$atom" 2>/dev/null \
+					| grep -o 'releases/tag/v[0-9][0-9A-Za-z.+-]*' | sed 's#.*/##' \
+					| grep -E 'b\.[0-9]+$' | head -n 1)"
+			fi
+			[ -n "${ver}" ] && { echo "${ver}"; return; }
+		done
+	fi
 	case "${PKG}" in
 	curl)
 		if [ "${skip_direct}" != "1" ]; then
@@ -182,6 +196,17 @@ All_Mirrors(){
 	echo "$MIRROR_LIST_DEFAULT"
 	m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
 	[ -n "$m" ] && echo "$m"
+}
+
+# 测试版（beta）没有 /releases/latest，只能从 releases.atom 里找带 -b.N 的 tag。
+Beta_Atom_URLs(){
+	echo "https://github.com/AdguardTeam/AdGuardHome/releases.atom"
+	local m
+	for m in $(All_Mirrors); do
+		[ -n "$m" ] || continue
+		case "$m" in */) ;; *) m="$m/" ;; esac
+		echo "${m}https://github.com/AdguardTeam/AdGuardHome/releases.atom"
+	done
 }
 
 # 直连 GitHub 是否可用（5 秒内能建立连接即认为可用）。
