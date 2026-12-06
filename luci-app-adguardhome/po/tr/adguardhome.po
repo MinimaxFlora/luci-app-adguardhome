@@ -1,0 +1,350 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(ipset only)"
+msgstr "(yalnızca ipset)"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Add gfwlist"
+msgstr "Gfwlist ekle"
+
+msgid "Added"
+msgstr "Eklendi"
+
+msgid "AdGuard Home"
+msgstr "AdGuard Ana Sayfası"
+
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "Hiçbir kutu otomatik olarak indirilmezse AdGuardHome Bin yolu"
+
+msgid "AdGuardHome config path"
+msgstr "AdGuardHome yapılandırma yolu"
+
+msgid "AdGuardHome redirect mode"
+msgstr "AdGuardHome yönlendirme modu"
+
+msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
+msgstr "AdGuardHome çalışma zamanı Günlük dosyası 'syslog' ise: sistem günlüğüne yazın; boşsa günlük yok"
+
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "AdGuardHome çalışma zamanı günlük dosyası; 'syslog' sistem günlüğüne yazar; boş, günlüğe kaydetmeyi devre dışı bırakır"
+
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "AdGuardHome çalışma dizini kuralları, denetim günlüğünü ve veritabanını içerir"
+
+msgid "All selected"
+msgstr "Hepsi seçildi"
+
+msgid "Apply GFW list now"
+msgstr "GFW listesini şimdi uygula"
+
+msgid "Auto (built-in mirrors)"
+msgstr "Otomatik (dahili aynalar)"
+
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "Gfwlist'i otomatik olarak güncelleyin ve AdGuardHome'u yeniden başlatın"
+
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "İpset listesini otomatik güncelleyin ve AdGuardHome'u yeniden başlatın"
+
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "İpv6 ana bilgisayarlarını otomatik olarak güncelleyin ve AdGuardHome'u yeniden başlatın"
+
+msgid "Backup workdir files when shutdown"
+msgstr "Kapatma sırasında çalışma dizini dosyalarını yedekle"
+
+msgid "Backup workdir path"
+msgstr "Yedekleme çalışma dizini yolu"
+
+msgid "Base Setting"
+msgstr "Temel Ayar"
+
+msgid "Beta Version"
+msgstr "Beta Sürümü"
+
+msgid "Bin Path"
+msgstr "Çöp Kutusu Yolu"
+
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin daha az yer kullanır ancak uyumluluk sorunları olabilir"
+
+msgid "Browser management port"
+msgstr "Tarayıcı yönetimi bağlantı noktası"
+
+msgid "Change management password"
+msgstr "Yönetim şifresini değiştir"
+
+msgid "Check..."
+msgstr "Kontrol et..."
+
+msgid "Collecting data..."
+msgstr "Veri toplanıyor..."
+
+msgid "compress best(can be slow for big files)"
+msgstr "en iyi şekilde sıkıştır (büyük dosyalar için yavaş olabilir)"
+
+msgid "compress better"
+msgstr "daha iyi sıkıştır"
+
+msgid "compress faster"
+msgstr "daha hızlı sıkıştır"
+
+msgid "config file"
+msgstr "yapılandırma dosyası"
+
+msgid "Config Path"
+msgstr "Yapılandırma Yolu"
+
+msgid "Configuration check failed"
+msgstr "Yapılandırma kontrolü başarısız oldu"
+
+msgid "core bin"
+msgstr "çekirdek kutusu"
+
+msgid "Core Config"
+msgstr "Çekirdek Yapılandırması"
+
+msgid "core error"
+msgstr "çekirdek hatası"
+
+msgid "Core Version"
+msgstr "Çekirdek Sürüm"
+
+msgid "Crontab task"
+msgstr "Crontab görevi"
+
+msgid "Culculate"
+msgstr "Hesapla"
+
+msgid "Current core version:"
+msgstr "Mevcut çekirdek sürüm:"
+
+msgid "Currently active:"
+msgstr "Şu anda aktif:"
+
+msgid "Custom"
+msgstr "Özel"
+
+msgid "Custom mirror prefixes"
+msgstr "Özel ayna önekleri"
+
+msgid "Del gfwlist"
+msgstr "Gfwlist'i sil"
+
+msgid "Download acceleration"
+msgstr "Hızlandırmayı indirin"
+
+msgid "download log"
+msgstr "günlüğü indir"
+
+msgid "Enable"
+msgstr "Etkinleştir"
+
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "Yeni şifreyi girin, \"Hesaplama modelini yükle\"ye ve ardından \"Hesaplama\"ya tıklayın, son olarak kaydedin/uygulayın"
+
+msgid "filters"
+msgstr "filtreler"
+
+msgid "Force update"
+msgstr "Güncellemeyi zorla"
+
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "Ücretsiz ve açık kaynaklı, ağ çapında güçlü reklamlar ve DNS sunucusunu engelleyen izleyiciler."
+
+msgid "GFW list mode"
+msgstr "GFW liste modu"
+
+msgid "Gfwlist domain upstream dns service"
+msgstr "Gfwlist etki alanı yukarı akış DNS hizmeti"
+
+msgid "Gfwlist upstream dns server"
+msgstr "Gfwlist yukarı akış DNS sunucusu"
+
+msgid "IPSET split"
+msgstr "IPSET bölünmesi"
+
+msgid "is empty"
+msgstr "boş"
+
+msgid "Keep files when system upgrade"
+msgstr "Sistem yükseltildiğinde dosyaları koruyun"
+
+msgid "Latest Version"
+msgstr "Son Sürüm"
+
+msgid "Load culculate model"
+msgstr "Yük hesaplama modeli"
+
+msgid "loading..."
+msgstr "yükleniyor..."
+
+msgid "localtime"
+msgstr "yerel saat"
+
+msgid "Log"
+msgstr "Günlük"
+
+msgid "log file"
+msgstr "günlük dosyası"
+
+msgid "Main Config"
+msgstr "Ana Yapılandırma"
+
+msgid "Manual Config"
+msgstr "Manuel Yapılandırma"
+
+msgid "no config"
+msgstr "yapılandırma yok"
+
+msgid "no core"
+msgstr "çekirdek yok"
+
+msgid "none"
+msgstr "hiçbiri"
+
+msgid "Not added"
+msgstr "Eklenmedi"
+
+msgid "Not redirect"
+msgstr "Yönlendirme değil"
+
+msgid "NOT RUNNING"
+msgstr "ÇALIŞMIYOR"
+
+msgid "Only used in Upstream DNS split mode"
+msgstr "Yalnızca Yukarı Akış DNS bölme modunda kullanılır"
+
+msgid "Open Web Interface"
+msgstr "Web Arayüzünü Aç"
+
+msgid "Other Config"
+msgstr "Diğer Yapılandırma"
+
+msgid "Path is a directory:"
+msgstr "Yol bir dizindir:"
+
+msgid "Path is a file:"
+msgstr "Yol bir dosyadır:"
+
+msgid "Please add log path in config to enable log"
+msgstr "Günlüğü etkinleştirmek için lütfen yapılandırmaya günlük yolunu ekleyin"
+
+msgid "Please change time and args in crontab"
+msgstr "Lütfen crontab'daki zamanı ve değişkenleri değiştirin"
+
+msgid "Please save/apply"
+msgstr "Lütfen kaydedin/uygulayın"
+
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "Önce aynayı tercih edin, ardından yerleşik olanlara geri dönün"
+
+msgid "Press load culculate model and culculate finally save/apply"
+msgstr "Yükle tuşuna basarak modeli hesaplayın ve hesaplayın, son olarak kaydedin/uygulayın"
+
+msgid "Redirect"
+msgstr "Yönlendir"
+
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "53 bağlantı noktasını AdGuardHome'a yönlendirin"
+
+msgid "Redirect mode"
+msgstr "Yönlendirme modu"
+
+msgid "Redirected"
+msgstr "Yönlendirildi"
+
+msgid "Reload Config"
+msgstr "Yapılandırmayı Yeniden Yükle"
+
+msgid "reverse"
+msgstr "ters"
+
+msgid "rules"
+msgstr "kurallar"
+
+msgid "Run as dnsmasq upstream server"
+msgstr "Dnsmasq yukarı akış sunucusu olarak çalıştır"
+
+msgid "RUNNING"
+msgstr "KOŞU"
+
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "Kaydedilmiş modu kullanarak arka planda çalışır; liste yenileme için ağ erişimi gerekiyor"
+
+msgid "Runtime log file"
+msgstr "Çalışma zamanı günlük dosyası"
+
+msgid "Selected"
+msgstr "Seçildi"
+
+msgid "sessions.db"
+msgstr "oturumlar.db"
+
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "Boşlukla ayrılmış URL önekleri, ör. https://gh-proxy.com/"
+
+msgid "Start up only when the network is normal"
+msgstr "Yalnızca ağ normal olduğunda başlatın"
+
+msgid "stats.db"
+msgstr "istatistik.db"
+
+msgid "Sync"
+msgstr "Senkronizasyon"
+
+msgid "Syncing..."
+msgstr "Senkronize ediliyor..."
+
+msgid "try all available compression methods & filters [slow]"
+msgstr "mevcut tüm sıkıştırma yöntemlerini ve filtrelerini deneyin [yavaş]"
+
+msgid "try even more compression variants [very slow]"
+msgstr "daha da fazla sıkıştırma çeşidi deneyin [çok yavaş]"
+
+msgid "Update core version"
+msgstr "Çekirdek sürümünü güncelle"
+
+msgid "Update failed"
+msgstr "Güncelleme başarısız oldu"
+
+msgid "Updated"
+msgstr "Güncellendi"
+
+msgid "Upgrade Core"
+msgstr "Çekirdeği Yükselt"
+
+msgid "Upstream DNS split"
+msgstr "Yukarı akış DNS bölünmesi"
+
+msgid "Use port 53 replace dnsmasq"
+msgstr "Bağlantı noktası 53'ü kullanın, dnsmasq'ı değiştirin"
+
+msgid "Use template"
+msgstr "Şablonu kullan"
+
+msgid "use upx to compress bin after download"
+msgstr "indirdikten sonra bin'i sıkıştırmak için upx'i kullanın"
+
+msgid "Verbose log"
+msgstr "Ayrıntılı günlük"
+
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "UYARI!!! hiçbir kutu bulunamadı yapılandırmayı uygula test edilmeyecek"
+
+msgid "Will be restore when workdir/data is empty"
+msgstr "Çalışma dizini/veriler boşaldığında geri yüklenecek"
+
+msgid "will set to name gfwlist"
+msgstr "gfwlist adını verecek"
+
+msgid "Work dir"
+msgstr "Çalışma yöneticisi"

@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "(ipset only)"
+msgstr "(только ipset)"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Add gfwlist"
+msgstr "Добавить список"
+
+msgid "Added"
+msgstr "Добавлено"
+
+msgid "AdGuard Home"
+msgstr "Главная страница AdGuard"
+
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "Путь к корзине AdGuardHome, если ни одна корзина не загрузится автоматически"
+
+msgid "AdGuardHome config path"
+msgstr "Путь конфигурации AdGuardHome"
+
+msgid "AdGuardHome redirect mode"
+msgstr "Режим перенаправления AdGuardHome"
+
+msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
+msgstr "Файл журнала выполнения AdGuardHome, если «syslog»: запись в системный журнал; если пустой, журнала нет."
+
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "Файл журнала выполнения AdGuardHome; «syslog» записывает в системный журнал; пустое отключает ведение журнала"
+
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "Рабочий каталог AdGuardHome включает правила, журнал аудита и базу данных."
+
+msgid "All selected"
+msgstr "Все выбрано"
+
+msgid "Apply GFW list now"
+msgstr "Применить список GFW прямо сейчас"
+
+msgid "Auto (built-in mirrors)"
+msgstr "Авто (встроенные зеркала)"
+
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "Автоматическое обновление gfwlist и перезапуск AdGuardHome"
+
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "Автоматическое обновление списка ipset и перезапуск AdGuardHome"
+
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "Автоматическое обновление хостов ipv6 и перезапуск AdGuardHome"
+
+msgid "Backup workdir files when shutdown"
+msgstr "Резервное копирование файлов рабочего каталога при выключении"
+
+msgid "Backup workdir path"
+msgstr "Путь к резервной рабочей папке"
+
+msgid "Base Setting"
+msgstr "Базовая настройка"
+
+msgid "Beta Version"
+msgstr "Бета-версия"
+
+msgid "Bin Path"
+msgstr "Путь мусорного ведра"
+
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin занимает меньше места, но может иметь проблемы с совместимостью"
+
+msgid "Browser management port"
+msgstr "Порт управления браузером"
+
+msgid "Change management password"
+msgstr "Сменить пароль управления"
+
+msgid "Check..."
+msgstr "Проверьте..."
+
+msgid "Collecting data..."
+msgstr "Сбор данных..."
+
+msgid "compress best(can be slow for big files)"
+msgstr "лучше всего сжимать (может быть медленно для больших файлов)"
+
+msgid "compress better"
+msgstr "лучше сжимать"
+
+msgid "compress faster"
+msgstr "сжимать быстрее"
+
+msgid "config file"
+msgstr "файл конфигурации"
+
+msgid "Config Path"
+msgstr "Путь конфигурации"
+
+msgid "Configuration check failed"
+msgstr "Проверка конфигурации не удалась"
+
+msgid "core bin"
+msgstr "стержневой бункер"
+
+msgid "Core Config"
+msgstr "Основная конфигурация"
+
+msgid "core error"
+msgstr "основная ошибка"
+
+msgid "Core Version"
+msgstr "Базовая версия"
+
+msgid "Crontab task"
+msgstr "Задача Кронтаба"
+
+msgid "Culculate"
+msgstr "Вычислить"
+
+msgid "Current core version:"
+msgstr "Текущая версия ядра:"
+
+msgid "Currently active:"
+msgstr "В настоящее время активны:"
+
+msgid "Custom"
+msgstr "Пользовательский"
+
+msgid "Custom mirror prefixes"
+msgstr "Пользовательские префиксы зеркал"
+
+msgid "Del"
+msgstr "Дель"
+
+msgid "Del gfwlist"
+msgstr "Дель gfwlist"
+
+msgid "dellog"
+msgstr "Деллог"
+
+msgid "Download acceleration"
+msgstr "Ускорение загрузки"
+
+msgid "download log"
+msgstr "скачать журнал"
+
+msgid "Enable"
+msgstr "Включить"
+
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "Введите новый пароль, нажмите «Загрузить модель вычисления», затем «Вычислить», наконец сохраните/примените."
+
+msgid "filters"
+msgstr "фильтры"
+
+msgid "Force update"
+msgstr "Принудительное обновление"
+
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "Бесплатная и мощная сетевая реклама с открытым исходным кодом и трекеры, блокирующие DNS-сервер."
+
+msgid "GFW list mode"
+msgstr "Режим списка GFW"
+
+msgid "Gfwlist domain upstream dns service"
+msgstr "Восходящий DNS-сервис домена Gfwlist"
+
+msgid "Gfwlist upstream dns server"
+msgstr "Восходящий DNS-сервер Gfwlist"
+
+msgid "IPSET split"
+msgstr "разделение IPSET"
+
+msgid "is empty"
+msgstr "пусто"
+
+msgid "Keep files when system upgrade"
+msgstr "Сохранять файлы при обновлении системы"
+
+msgid "Latest Version"
+msgstr "Последняя версия"
+
+msgid "Load culculate model"
+msgstr "Загрузить расчетную модель"
+
+msgid "loading..."
+msgstr "загрузка..."
+
+msgid "localtime"
+msgstr "местное время"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "log file"
+msgstr "файл журнала"
+
+msgid "Main Config"
+msgstr "Основная конфигурация"
+
+msgid "Manual Config"
+msgstr "Ручная настройка"
+
+msgid "no config"
+msgstr "нет конфигурации"
+
+msgid "no core"
+msgstr "нет ядра"
+
+msgid "none"
+msgstr "нет"
+
+msgid "Not added"
+msgstr "Не добавлено"
+
+msgid "Not redirect"
+msgstr "Не перенаправлять"
+
+msgid "NOT RUNNING"
+msgstr "НЕ БЕГАЮТ"
+
+msgid "Only used in Upstream DNS split mode"
+msgstr "Используется только в режиме разделения восходящего DNS."
+
+msgid "Open Web Interface"
+msgstr "Открыть веб-интерфейс"
+
+msgid "Other Config"
+msgstr "Другая конфигурация"
+
+msgid "Path is a directory:"
+msgstr "Путь — это каталог:"
+
+msgid "Path is a file:"
+msgstr "Путь — это файл:"
+
+msgid "Please add log path in config to enable log"
+msgstr "Пожалуйста, добавьте путь к журналу в конфигурации, чтобы включить журнал"
+
+msgid "Please change time and args in crontab"
+msgstr "Пожалуйста, измените время и аргументы в crontab"
+
+msgid "Please save/apply"
+msgstr "Пожалуйста, сохраните/примените"
+
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "Сначала предпочтительнее зеркало, затем вернитесь к встроенным."
+
+msgid "Press load culculate model and culculate finally save/apply"
+msgstr "Нажмите «Загрузить модель расчета» и «Вычислите», наконец, сохраните/примените."
+
+msgid "querylog.json"
+msgstr "запросlog.json"
+
+msgid "Redirect"
+msgstr "Перенаправление"
+
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "Перенаправить 53 порт на AdGuardHome"
+
+msgid "Redirect mode"
+msgstr "Режим перенаправления"
+
+msgid "Redirected"
+msgstr "Перенаправлено"
+
+msgid "Reload Config"
+msgstr "Перезагрузить конфигурацию"
+
+msgid "reverse"
+msgstr "реверс"
+
+msgid "rules"
+msgstr "правила"
+
+msgid "Run as dnsmasq upstream server"
+msgstr "Запуск от имени вышестоящего сервера dnsmasq"
+
+msgid "RUNNING"
+msgstr "БЕГ"
+
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "Запускается в фоновом режиме с использованием сохраненного режима; для обновления списка требуется доступ к сети"
+
+msgid "Runtime log file"
+msgstr "Файл журнала выполнения"
+
+msgid "Selected"
+msgstr "Выбрано"
+
+msgid "sessions.db"
+msgstr "session.db"
+
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "Префиксы URL-адресов, разделенные пробелами, например. https://gh-proxy.com/"
+
+msgid "Start up only when the network is normal"
+msgstr "Запуск только тогда, когда сеть в норме"
+
+msgid "Sync"
+msgstr "Синхронизировать"
+
+msgid "Syncing..."
+msgstr "Синхронизация..."
+
+msgid "try all available compression methods & filters [slow]"
+msgstr "попробуйте все доступные методы и фильтры сжатия [медленно]"
+
+msgid "try even more compression variants [very slow]"
+msgstr "попробуйте еще больше вариантов сжатия [очень медленно]"
+
+msgid "Update core version"
+msgstr "Обновить базовую версию"
+
+msgid "Update failed"
+msgstr "Обновление не выполнено"
+
+msgid "Updated"
+msgstr "Обновлено"
+
+msgid "Upgrade Core"
+msgstr "Обновление ядра"
+
+msgid "Upstream DNS split"
+msgstr "Разделение восходящего DNS"
+
+msgid "Use port 53 replace dnsmasq"
+msgstr "Используйте порт 53, замените dnsmasq"
+
+msgid "Use template"
+msgstr "Использовать шаблон"
+
+msgid "use upx to compress bin after download"
+msgstr "используйте upx для сжатия bin после загрузки"
+
+msgid "Verbose log"
+msgstr "Подробный журнал"
+
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "ВНИМАНИЕ!!! ни один контейнер не найден, применить конфигурацию не будет тестировать"
+
+msgid "Will be restore when workdir/data is empty"
+msgstr "Будет восстановлено, когда рабочий каталог/данные пусты"
+
+msgid "will set to name gfwlist"
+msgstr "будет присвоено имя gfwlist"
+
+msgid "Work dir"
+msgstr "Рабочий директор"

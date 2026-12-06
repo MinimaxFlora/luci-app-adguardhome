@@ -1,0 +1,350 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(ipset only)"
+msgstr "(somente ipset)"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Add gfwlist"
+msgstr "Adicionar lista gfw"
+
+msgid "Added"
+msgstr "Adicionado"
+
+msgid "AdGuard Home"
+msgstr "Página inicial do AdGuard"
+
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "Caminho do Bin AdGuardHome se nenhum bin for baixado automaticamente"
+
+msgid "AdGuardHome config path"
+msgstr "Caminho de configuração do AdGuardHome"
+
+msgid "AdGuardHome redirect mode"
+msgstr "Modo de redirecionamento AdGuardHome"
+
+msgid "AdGuardHome runtime Log file if 'syslog': write to system log;if empty no log"
+msgstr "Arquivo de log de tempo de execução do AdGuardHome se 'syslog': gravar no log do sistema; se estiver vazio, nenhum log"
+
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "Arquivo de log de tempo de execução do AdGuardHome; 'syslog' grava no log do sistema; vazio desativa o registro"
+
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "O diretório de trabalho do AdGuardHome inclui regras, registro de auditoria e banco de dados"
+
+msgid "All selected"
+msgstr "Todos selecionados"
+
+msgid "Apply GFW list now"
+msgstr "Aplique a lista GFW agora"
+
+msgid "Auto (built-in mirrors)"
+msgstr "Auto (espelhos embutidos)"
+
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "Atualize automaticamente o gfwlist e reinicie o AdGuardHome"
+
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "Atualize automaticamente a lista de ipset e reinicie o AdGuardHome"
+
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "Atualize automaticamente os hosts IPv6 e reinicie o AdGuardHome"
+
+msgid "Backup workdir files when shutdown"
+msgstr "Faça backup dos arquivos workdir ao desligar"
+
+msgid "Backup workdir path"
+msgstr "Caminho do diretório de trabalho de backup"
+
+msgid "Base Setting"
+msgstr "Configuração básica"
+
+msgid "Beta Version"
+msgstr "Versão beta"
+
+msgid "Bin Path"
+msgstr "Caminho do depósito"
+
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin usa menos espaço, mas pode ter problemas de compatibilidade"
+
+msgid "Browser management port"
+msgstr "Porta de gerenciamento do navegador"
+
+msgid "Change management password"
+msgstr "Alterar senha de gerenciamento"
+
+msgid "Check..."
+msgstr "Verifique..."
+
+msgid "Collecting data..."
+msgstr "Coletando dados..."
+
+msgid "compress best(can be slow for big files)"
+msgstr "compactar melhor (pode ser lento para arquivos grandes)"
+
+msgid "compress better"
+msgstr "comprimir melhor"
+
+msgid "compress faster"
+msgstr "comprimir mais rápido"
+
+msgid "config file"
+msgstr "arquivo de configuração"
+
+msgid "Config Path"
+msgstr "Caminho de configuração"
+
+msgid "Configuration check failed"
+msgstr "Falha na verificação de configuração"
+
+msgid "core bin"
+msgstr "compartimento central"
+
+msgid "Core Config"
+msgstr "Configuração principal"
+
+msgid "core error"
+msgstr "erro central"
+
+msgid "Core Version"
+msgstr "Versão principal"
+
+msgid "Crontab task"
+msgstr "Tarefa Crontab"
+
+msgid "Culculate"
+msgstr "Culcular"
+
+msgid "Current core version:"
+msgstr "Versão principal atual:"
+
+msgid "Currently active:"
+msgstr "Atualmente ativo:"
+
+msgid "Custom"
+msgstr "Personalizado"
+
+msgid "Custom mirror prefixes"
+msgstr "Prefixos de espelho personalizados"
+
+msgid "dellog"
+msgstr "delog"
+
+msgid "Download acceleration"
+msgstr "Aceleração de download"
+
+msgid "download log"
+msgstr "baixar registro"
+
+msgid "Enable"
+msgstr "Habilitar"
+
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "Digite a nova senha, clique em \"Carregar modelo culculado\" e depois em \"Culcular\", finalmente salve/aplicar"
+
+msgid "filters"
+msgstr "filtros"
+
+msgid "Force update"
+msgstr "Forçar atualização"
+
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "Anúncios e rastreadores poderosos em toda a rede, gratuitos e de código aberto, bloqueando o servidor DNS."
+
+msgid "GFW list mode"
+msgstr "Modo de lista GFW"
+
+msgid "Gfwlist domain upstream dns service"
+msgstr "Serviço DNS upstream de domínio Gfwlist"
+
+msgid "Gfwlist upstream dns server"
+msgstr "Servidor DNS upstream Gfwlist"
+
+msgid "IPSET split"
+msgstr "Divisão IPSET"
+
+msgid "is empty"
+msgstr "está vazio"
+
+msgid "Keep files when system upgrade"
+msgstr "Manter os arquivos quando o sistema for atualizado"
+
+msgid "Latest Version"
+msgstr "Versão mais recente"
+
+msgid "Load culculate model"
+msgstr "Carregar modelo de cultivo"
+
+msgid "loading..."
+msgstr "carregando..."
+
+msgid "localtime"
+msgstr "hora local"
+
+msgid "Log"
+msgstr "Registro"
+
+msgid "log file"
+msgstr "arquivo de registro"
+
+msgid "Main Config"
+msgstr "Configuração principal"
+
+msgid "Manual Config"
+msgstr "Configuração manual"
+
+msgid "no config"
+msgstr "sem configuração"
+
+msgid "no core"
+msgstr "sem núcleo"
+
+msgid "none"
+msgstr "nenhum"
+
+msgid "Not added"
+msgstr "Não adicionado"
+
+msgid "Not redirect"
+msgstr "Não redirecionar"
+
+msgid "NOT RUNNING"
+msgstr "NÃO FUNCIONA"
+
+msgid "Only used in Upstream DNS split mode"
+msgstr "Usado apenas no modo de divisão DNS upstream"
+
+msgid "Open Web Interface"
+msgstr "Interface Web aberta"
+
+msgid "Other Config"
+msgstr "Outra configuração"
+
+msgid "Path is a directory:"
+msgstr "Caminho é um diretório:"
+
+msgid "Path is a file:"
+msgstr "Caminho é um arquivo:"
+
+msgid "Please add log path in config to enable log"
+msgstr "Adicione o caminho do log na configuração para ativar o log"
+
+msgid "Please change time and args in crontab"
+msgstr "Por favor, altere a hora e os argumentos no crontab"
+
+msgid "Please save/apply"
+msgstr "Por favor salve/inscreva-se"
+
+msgid "Preferred mirror first, then fall back to the built-in ones"
+msgstr "Espelho preferido primeiro, depois volte para os embutidos"
+
+msgid "Press load culculate model and culculate finally save/apply"
+msgstr "Pressione carregar modelo de cálculo e calcular finalmente salvar/aplicar"
+
+msgid "Redirect"
+msgstr "Redirecionar"
+
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "Redirecionar porta 53 para AdGuardHome"
+
+msgid "Redirect mode"
+msgstr "Modo de redirecionamento"
+
+msgid "Redirected"
+msgstr "Redirecionado"
+
+msgid "Reload Config"
+msgstr "Recarregar configuração"
+
+msgid "reverse"
+msgstr "reverter"
+
+msgid "rules"
+msgstr "regras"
+
+msgid "Run as dnsmasq upstream server"
+msgstr "Execute como servidor upstream dnsmasq"
+
+msgid "RUNNING"
+msgstr "CORRIDA"
+
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "É executado em segundo plano usando o modo salvo; a atualização da lista precisa de acesso à rede"
+
+msgid "Runtime log file"
+msgstr "Arquivo de log de tempo de execução"
+
+msgid "Selected"
+msgstr "Selecionado"
+
+msgid "sessions.db"
+msgstr "sessões.db"
+
+msgid "Space separated URL prefixes, e.g. https://gh-proxy.com/"
+msgstr "Prefixos de URL separados por espaço, por ex. https://gh-proxy.com/"
+
+msgid "Start up only when the network is normal"
+msgstr "Inicie somente quando a rede estiver normal"
+
+msgid "stats.db"
+msgstr "estatísticas.db"
+
+msgid "Sync"
+msgstr "Sincronizar"
+
+msgid "Syncing..."
+msgstr "Sincronizando..."
+
+msgid "try all available compression methods & filters [slow]"
+msgstr "experimente todos os métodos e filtros de compactação disponíveis [lento]"
+
+msgid "try even more compression variants [very slow]"
+msgstr "experimente ainda mais variantes de compactação [muito lento]"
+
+msgid "Update core version"
+msgstr "Atualizar versão principal"
+
+msgid "Update failed"
+msgstr "Falha na atualização"
+
+msgid "Updated"
+msgstr "Atualizado"
+
+msgid "Upgrade Core"
+msgstr "Atualizar núcleo"
+
+msgid "Upstream DNS split"
+msgstr "Divisão DNS upstream"
+
+msgid "Use port 53 replace dnsmasq"
+msgstr "Use a porta 53 para substituir dnsmasq"
+
+msgid "Use template"
+msgstr "Usar modelo"
+
+msgid "use upx to compress bin after download"
+msgstr "use upx para compactar bin após o download"
+
+msgid "Verbose log"
+msgstr "Registro detalhado"
+
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "AVISO!!! nenhum bin encontrado aplicar configuração não será testado"
+
+msgid "Will be restore when workdir/data is empty"
+msgstr "Será restaurado quando workdir/data estiver vazio"
+
+msgid "will set to name gfwlist"
+msgstr "irá definir o nome gfwlist"
+
+msgid "Work dir"
+msgstr "Diretório de trabalho"

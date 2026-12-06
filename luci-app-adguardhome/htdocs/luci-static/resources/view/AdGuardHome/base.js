@@ -435,6 +435,9 @@ function setupSummary(dd) {
 
 	var ph0 = dd.querySelector('li[placeholder]');
 	var placeholderText = ph0 ? ph0.textContent.trim() : '';
+	var dyn0 = dd.closest('.cbi-dynlist');
+	var totalChoices = (dyn0 ? dyn0.querySelectorAll(':scope > .item').length : 0)
+		+ dd.querySelectorAll('ul.dropdown > li[data-value]:not([unselectable])').length;
 	var sum = E('span', { 'class': 'agh-sum' });
 	dd.insertBefore(sum, dd.firstChild);
 
@@ -447,12 +450,55 @@ function setupSummary(dd) {
 		for (var i = 0; i < cust.length; i++)
 			cust[i].parentNode.removeChild(cust[i]);
 
+		var dyn = dd.closest('.cbi-dynlist');
+
+		if (dyn) {
+			/* DynamicList：已选项在 .cbi-dynlist > .item 里，未选项还在下拉里 */
+			var items = dyn.querySelectorAll(':scope > .item');
+			var lis = dd.querySelectorAll('ul.dropdown > li[data-value]:not([unselectable])').length;
+
+			if (lis > 0)
+				totalChoices = items.length + lis;
+
+			var total = totalChoices;
+
+			if (total > 0 && items.length >= total) {
+				sum.textContent = _('All selected');
+				dd.setAttribute('data-agh-all', '1');
+			}
+			else {
+				dd.removeAttribute('data-agh-all');
+
+				if (items.length === 0) {
+					sum.textContent = phText || '--';
+				}
+				else if (items.length === 1) {
+					var sp = items[0].querySelector('span');
+					sum.textContent = sp ? sp.textContent.trim() : phText;
+				}
+				else {
+					sum.textContent = _('Selected') + ' ' + items.length;
+				}
+			}
+
+			return;
+		}
+
 		var sel = dd.querySelectorAll('ul.dropdown > li[selected]');
+		var lis2 = dd.querySelectorAll('ul.dropdown > li[data-value]').length;
+
+		if (lis2 > 0)
+			totalChoices = sel.length + lis2;
+
+		var total2 = totalChoices;
 
 		if (sel.length === 0) {
 			var more = dd.querySelector('.more');
 			var moreText = (more && more.textContent !== '···') ? more.textContent : '';
 			sum.textContent = phText || moreText || '--';
+		}
+		else if (total2 > 0 && sel.length >= total2) {
+			sum.textContent = _('All selected');
 		}
 		else if (sel.length === 1) {
 			sum.textContent = sel[0].textContent.trim();

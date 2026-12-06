@@ -7,8 +7,10 @@ PKG_NAME:=luci-app-adguardhome
 PKG_VERSION:=1.1.3
 PKG_RELEASE:=1
 PKG_LICENSE:=Apache-2.0
-PKG_LICENSE_FILES:=LICENSE
 PKG_MAINTAINER:=MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+
+# 让 luci-i18n-* 子包的版本与主包一致（默认取不到 git 信息时会变成 0）
+PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
 
 LUCI_TITLE:=LuCI app for AdGuardHome
 LUCI_PKGARCH:=all

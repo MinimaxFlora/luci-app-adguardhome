@@ -50,6 +50,10 @@ msgid "AdGuardHome work dir include rules,audit log and database"
 msgstr ""
 
 #: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
+msgid "All selected"
+msgstr ""
+
+#: luci-app-adguardhome/htdocs/luci-static/resources/view/AdGuardHome/base.js
 msgid "Apply GFW list now"
 msgstr ""
 
