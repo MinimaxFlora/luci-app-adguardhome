@@ -380,7 +380,7 @@ return view.extend({
 			]);
 		}
 
-		poll.add(L.bind(function() {
+		function updateStatus() {
 			return common.isRunning().then(function(running) {
 				if (!running)
 					return buildStatus(false, false);
@@ -393,7 +393,27 @@ return view.extend({
 			}).catch(function() {
 				dom.content(statusP, buildStatus(false, false));
 			});
-		}, this), 5);
+		}
+
+		poll.add(updateStatus, 2);
+
+		/* 保存并应用后立即刷新一次状态，不用等下一轮轮询 */
+		document.addEventListener('click', function(ev) {
+			var el = ev.target && ev.target.closest ? ev.target.closest('li, button, a') : null;
+			if (el && /保存并应用/.test(el.textContent || '')) {
+				window.setTimeout(updateStatus, 1200);
+				window.setTimeout(updateStatus, 4000);
+			}
+		}, true);
+
+		/* ---- 状态横幅（作为表单 section，重新渲染时不会丢） ---- */
+		var sStatus = m.section(form.NamedSection, 'AdGuardHome', 'AdGuardHome');
+		sStatus.anonymous = true;
+		var oStatus = sStatus.option(form.DummyValue, '_agh_status');
+		oStatus.rawhtml = true;
+		oStatus.cfgvalue = function() {
+			return E('fieldset', { 'class': 'cbi-section' }, statusP);
+		};
 
 		/* ---- 表单 ---- */
 		s = m.section(form.NamedSection, 'AdGuardHome', 'AdGuardHome');
@@ -607,14 +627,6 @@ return view.extend({
 					.observe(dd, { childList: true, subtree: true });
 				clean();
 			});
-
-			var status = E('fieldset', { 'class': 'cbi-section' }, statusP);
-			var first = wrap.querySelector('.cbi-section');
-
-			if (first)
-				first.parentNode.insertBefore(status, first);
-			else
-				wrap.appendChild(status);
 
 			return wrap;
 		});
