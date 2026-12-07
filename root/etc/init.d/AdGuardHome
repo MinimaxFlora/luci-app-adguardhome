@@ -89,6 +89,7 @@ clear_firewall()
 
 service_triggers() {
 	procd_add_reload_trigger "$CONFIGURATION"
+	procd_add_interface_trigger "interface.*.up" wan /etc/init.d/AdGuardHome reload
 	[ "$(uci get AdGuardHome.AdGuardHome.redirect)" == "redirect" ] && procd_add_reload_trigger firewall
 }
 
@@ -376,6 +377,22 @@ start_service() {
 	if [ "$enabled" == "0" ]; then
 		_do_redirect 0
 		return
+	fi
+
+	# 清理非 procd 管理的残留进程，避免端口被旧进程占用导致新实例启动失败
+	# 只匹配真正的二进制进程，避免误杀本 init 脚本
+	local _bin=""
+	config_get _bin "$CONFIGURATION" binpath "/usr/bin/AdGuardHome"
+	if [ -n "$_bin" ]; then
+		for _p in /proc/[0-9]*; do
+			[ "$_p" = "/proc/$$" ] && continue
+			case "$(tr '\0' ' ' < "$_p/cmdline" 2>/dev/null)" in
+				"$_bin"*)
+					kill -9 "${_p##*/}" 2>/dev/null
+				;;
+			esac
+		done
+		sleep 1
 	fi
 	#what need to do before reload
 	config_get workdir $CONFIGURATION workdir "/etc/AdGuardHome"
