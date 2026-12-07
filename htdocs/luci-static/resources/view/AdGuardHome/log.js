@@ -1,8 +1,6 @@
 'use strict';
 'require fs';
 'require uci';
-'require ui';
-'require dom';
 'require poll';
 'require view';
 'require view.AdGuardHome.common as common';
