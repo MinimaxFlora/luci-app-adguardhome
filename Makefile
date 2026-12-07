@@ -38,21 +38,20 @@ endef
 define Package/$(PKG_NAME)/postinst
 
 #!/bin/sh
+	# 固件镜像构建阶段：只在镜像根目录里创建 rc.d 链接，不操作宿主机的服务
+	if [ -n "$${IPKG_INSTROOT}" ]; then
+		"$${IPKG_INSTROOT}/etc/init.d/AdGuardHome" enable >/dev/null 2>&1
+		exit 0
+	fi
+
 	chmod +x /usr/share/AdGuardHome/*
 	chmod +x /etc/init.d/AdGuardHome
 	# 升级时补齐旧 conffile 缺失的新选项（update_url/core_version/waitonboot 等）
 	[ -x /etc/uci-defaults/40_luci-AdGuardHome ] && /etc/uci-defaults/40_luci-AdGuardHome
 	/etc/init.d/AdGuardHome enable >/dev/null 2>&1
-	ln -sf ../init.d/AdGuardHome /etc/rc.d/S95AdGuardHome 2>/dev/null
-	ln -sf ../init.d/AdGuardHome /etc/rc.d/K01AdGuardHome 2>/dev/null
-	enable=$$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)
-	if [ "$$enable" = "1" ]; then
-		/etc/init.d/AdGuardHome restart >/dev/null 2>&1
-	else
-		# 先向 procd 注册服务（不注册实例），之后在 LuCI 里启用时
-		# config.change 才能触发 reload_service 启动进程
-		/etc/init.d/AdGuardHome start >/dev/null 2>&1
-	fi
+	# restart = stop + start：enabled=1 时启动；enabled=0 时注册空服务，
+	# 这样之后在 LuCI 里启用时 config.change 才能触发 reload_service
+	/etc/init.d/AdGuardHome restart >/dev/null 2>&1
 	rm -f /tmp/luci-indexcache
 	rm -f /tmp/luci-modulecache/*
 exit 0
