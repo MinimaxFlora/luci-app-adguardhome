@@ -421,9 +421,13 @@ Update_Core(){
 	rm -rf /tmp/AdGuardHome_Update
 	chmod +x ${binpath}
 	echo -e "  已安装: ${binpath}"
+	# 与 sirpdboy 原版一致：安装完无条件 restart。
+	# restart = stop + start，既清掉 procd 里可能残留的“空实例”状态，
+	# 又能在 enabled=0 时重新注册服务、enabled=1 时直接启动
+	/etc/init.d/AdGuardHome enable >/dev/null 2>&1
+	/etc/init.d/AdGuardHome restart >/dev/null 2>&1
 	if [[ ${enabled} == 1 ]]; then
 		echo -e "  服务: 已重启"
-		/etc/init.d/AdGuardHome restart
 	fi
 	echo -e "\n更新完成。"
 }
