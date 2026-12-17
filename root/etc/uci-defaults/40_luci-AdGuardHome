@@ -38,7 +38,7 @@ fi
 if ! uci -q get AdGuardHome.AdGuardHome.mirror >/dev/null 2>&1; then
 	um=$(uci -q get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
 	case "$um" in
-	""|"https://gh-proxy.net/")	mirror=auto ;;
+	"")	mirror=auto ;;
 	"https://gh-proxy.com/")	mirror=gh-proxy ;;
 	"https://gh-proxy.tatalvpai.vip/gh-proxy/")	mirror=tatalvpai ;;
 	"https://ghfast.top/")	mirror=ghfast ;;
@@ -55,9 +55,6 @@ if ! uci -q get AdGuardHome.AdGuardHome.mirror >/dev/null 2>&1; then
 	*)			mirror=custom ;;
 	esac
 	uci set AdGuardHome.AdGuardHome.mirror="$mirror"
-elif [ "$(uci -q get AdGuardHome.AdGuardHome.mirror)" = "gh-proxy.net" ]; then
-	# gh-proxy.net 已失效，老配置回退自动测速
-	uci set AdGuardHome.AdGuardHome.mirror='auto'
 fi
 
 uci -q commit AdGuardHome

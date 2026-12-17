@@ -60,11 +60,8 @@ async function getCoreInfo() {
 	/* 下载加速：老配置没有 mirror 选项，按 update_mirror 反推 */
 	var mirror = uci.get('AdGuardHome', 'AdGuardHome', 'mirror') || '';
 	var um = uci.get('AdGuardHome', 'AdGuardHome', 'update_mirror') || '';
-	/* gh-proxy.net 已失效，老配置选了它就回退自动 */
-	if (mirror === 'gh-proxy.net')
-		mirror = 'auto';
 	if (!mirror) {
-		if (!um || um === 'https://gh-proxy.net/')
+		if (!um)
 			mirror = 'auto';
 		else if (um === 'https://gh-proxy.com/')
 			mirror = 'gh-proxy';

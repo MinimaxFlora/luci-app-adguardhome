@@ -30,7 +30,7 @@ core_release_url=https://github.com/AdguardTeam/AdGuardHome/releases/latest
 core_download_url='https://github.com/AdguardTeam/AdGuardHome/releases/download/${Cloud_Version}/AdGuardHome_linux_${Arch}.tar.gz'
 
 # 内置加速站（前缀形式，后接原始 GitHub URL）：OpenClash cdn.list 的站点
-# 加自建 gh-proxy.tatalvpai.vip。gh-proxy.net 已失效（跳无关站点），移除。
+# 加自建 gh-proxy.tatalvpai.vip。
 MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://gh-proxy.tatalvpai.vip/ https://ghfast.top/ https://github.chenc.dev/ https://g.z321.cc.cd/ https://ghp.keleyaa.com/ https://xsadwsd.kdns.fr/ https://777.z321.cc.cd/ https://git.yylx.win/ https://gh.acmsz.top/ https://gh.jjj.gv.uy/ https://g.blfrp.cn/"
 
 # 调试/自检：AGH_DL_SKIP_DIRECT=1 时跳过直连，用来验证加速站回退链路。
