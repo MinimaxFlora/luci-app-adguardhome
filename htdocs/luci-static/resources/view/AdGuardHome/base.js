@@ -60,15 +60,36 @@ async function getCoreInfo() {
 	/* 下载加速：老配置没有 mirror 选项，按 update_mirror 反推 */
 	var mirror = uci.get('AdGuardHome', 'AdGuardHome', 'mirror') || '';
 	var um = uci.get('AdGuardHome', 'AdGuardHome', 'update_mirror') || '';
+	/* gh-proxy.net 已失效，老配置选了它就回退自动 */
+	if (mirror === 'gh-proxy.net')
+		mirror = 'auto';
 	if (!mirror) {
-		if (!um)
+		if (!um || um === 'https://gh-proxy.net/')
 			mirror = 'auto';
 		else if (um === 'https://gh-proxy.com/')
 			mirror = 'gh-proxy';
+		else if (um === 'https://gh-proxy.tatalvpai.vip/gh-proxy/')
+			mirror = 'tatalvpai';
 		else if (um === 'https://ghfast.top/')
 			mirror = 'ghfast';
-		else if (um === 'https://gh-proxy.net/')
-			mirror = 'gh-proxy.net';
+		else if (um === 'https://github.chenc.dev/')
+			mirror = 'github.chenc.dev';
+		else if (um === 'https://g.z321.cc.cd/')
+			mirror = 'g.z321.cc.cd';
+		else if (um === 'https://ghp.keleyaa.com/')
+			mirror = 'ghp.keleyaa.com';
+		else if (um === 'https://xsadwsd.kdns.fr/')
+			mirror = 'xsadwsd.kdns.fr';
+		else if (um === 'https://777.z321.cc.cd/')
+			mirror = '777.z321.cc.cd';
+		else if (um === 'https://git.yylx.win/')
+			mirror = 'git.yylx.win';
+		else if (um === 'https://gh.acmsz.top/')
+			mirror = 'gh.acmsz.top';
+		else if (um === 'https://gh.jjj.gv.uy/')
+			mirror = 'gh.jjj.gv.uy';
+		else if (um === 'https://g.blfrp.cn/')
+			mirror = 'g.blfrp.cn';
 		else if (um === 'https://gh-proxy.tatalvpai.vip/')
 			mirror = 'tatalvpai';
 		else
@@ -505,9 +526,17 @@ return view.extend({
 			_('Auto detects and uses the fastest mirror; a manual choice always uses that mirror'));
 		o.value('auto', _('Auto (built-in mirrors)'));
 		o.value('gh-proxy', 'gh-proxy.com');
-		o.value('ghfast', 'ghfast.top');
-		o.value('gh-proxy.net', 'gh-proxy.net');
 		o.value('tatalvpai', 'gh-proxy.tatalvpai.vip');
+		o.value('ghfast', 'ghfast.top');
+		o.value('github.chenc.dev', 'github.chenc.dev');
+		o.value('g.z321.cc.cd', 'g.z321.cc.cd');
+		o.value('ghp.keleyaa.com', 'ghp.keleyaa.com');
+		o.value('xsadwsd.kdns.fr', 'xsadwsd.kdns.fr');
+		o.value('777.z321.cc.cd', '777.z321.cc.cd');
+		o.value('git.yylx.win', 'git.yylx.win');
+		o.value('gh.acmsz.top', 'gh.acmsz.top');
+		o.value('gh.jjj.gv.uy', 'gh.jjj.gv.uy');
+		o.value('g.blfrp.cn', 'g.blfrp.cn');
 		o.default = info.mirror;
 		o.rmempty = false;
 
