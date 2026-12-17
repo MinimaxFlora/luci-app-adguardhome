@@ -46,6 +46,7 @@ define Package/$(PKG_NAME)/postinst
 
 	chmod +x /usr/share/AdGuardHome/*
 	chmod +x /etc/init.d/AdGuardHome
+	chmod +x /etc/uci-defaults/40_luci-AdGuardHome
 	# 升级时补齐旧 conffile 缺失的新选项（update_url/core_version/waitonboot 等）
 	[ -x /etc/uci-defaults/40_luci-AdGuardHome ] && /etc/uci-defaults/40_luci-AdGuardHome
 	/etc/init.d/AdGuardHome enable >/dev/null 2>&1
