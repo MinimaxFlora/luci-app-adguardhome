@@ -65,8 +65,6 @@ async function getCoreInfo() {
 			mirror = 'auto';
 		else if (um === 'https://gh-proxy.com/')
 			mirror = 'gh-proxy';
-		else if (um === 'https://gh-proxy.tatalvpai.vip/gh-proxy/')
-			mirror = 'tatalvpai';
 		else if (um === 'https://ghfast.top/')
 			mirror = 'ghfast';
 		else if (um === 'https://github.chenc.dev/')
@@ -523,7 +521,6 @@ return view.extend({
 			_('Auto detects and uses the fastest mirror; a manual choice always uses that mirror'));
 		o.value('auto', _('Auto (built-in mirrors)'));
 		o.value('gh-proxy', 'gh-proxy.com');
-		o.value('tatalvpai', 'gh-proxy.tatalvpai.vip');
 		o.value('ghfast', 'ghfast.top');
 		o.value('github.chenc.dev', 'github.chenc.dev');
 		o.value('g.z321.cc.cd', 'g.z321.cc.cd');
@@ -534,6 +531,7 @@ return view.extend({
 		o.value('gh.acmsz.top', 'gh.acmsz.top');
 		o.value('gh.jjj.gv.uy', 'gh.jjj.gv.uy');
 		o.value('g.blfrp.cn', 'g.blfrp.cn');
+		o.value('tatalvpai', 'gh-proxy.tatalvpai.vip');
 		o.default = info.mirror;
 		o.rmempty = false;
 

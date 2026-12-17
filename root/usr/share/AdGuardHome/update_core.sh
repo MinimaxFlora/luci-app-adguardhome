@@ -29,9 +29,8 @@ esac
 core_release_url=https://github.com/AdguardTeam/AdGuardHome/releases/latest
 core_download_url='https://github.com/AdguardTeam/AdGuardHome/releases/download/${Cloud_Version}/AdGuardHome_linux_${Arch}.tar.gz'
 
-# 内置加速站（前缀形式，后接原始 GitHub URL）：OpenClash cdn.list 的站点
-# 加自建 gh-proxy.tatalvpai.vip。
-MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://gh-proxy.tatalvpai.vip/ https://ghfast.top/ https://github.chenc.dev/ https://g.z321.cc.cd/ https://ghp.keleyaa.com/ https://xsadwsd.kdns.fr/ https://777.z321.cc.cd/ https://git.yylx.win/ https://gh.acmsz.top/ https://gh.jjj.gv.uy/ https://g.blfrp.cn/"
+# 内置加速站（前缀形式，后接原始 GitHub URL）。只保留实测可用的。
+MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://gh-proxy.tatalvpai.vip/ https://ghfast.top/"
 
 # 调试/自检：AGH_DL_SKIP_DIRECT=1 时跳过直连，用来验证加速站回退链路。
 skip_direct=${AGH_DL_SKIP_DIRECT:-0}
@@ -41,8 +40,7 @@ Get_Mirrors(){
 	mode=$(uci get AdGuardHome.AdGuardHome.mirror 2>/dev/null)
 	case "$mode" in
 	gh-proxy)	list="https://gh-proxy.com/" ;;
-	tatalvpai)	list="https://gh-proxy.tatalvpai.vip/" ;;
-	ghfast)	list="https://ghfast.top/" ;;
+	ghfast)		list="https://ghfast.top/" ;;
 	github.chenc.dev)	list="https://github.chenc.dev/" ;;
 	g.z321.cc.cd)	list="https://g.z321.cc.cd/" ;;
 	ghp.keleyaa.com)	list="https://ghp.keleyaa.com/" ;;
@@ -52,6 +50,7 @@ Get_Mirrors(){
 	gh.acmsz.top)	list="https://gh.acmsz.top/" ;;
 	gh.jjj.gv.uy)	list="https://gh.jjj.gv.uy/" ;;
 	g.blfrp.cn)	list="https://g.blfrp.cn/" ;;
+	tatalvpai)	list="https://gh-proxy.tatalvpai.vip/" ;;
 	custom)
 		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
 		[ -n "$m" ] || m="$MIRROR_LIST_DEFAULT"

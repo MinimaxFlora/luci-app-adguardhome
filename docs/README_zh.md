@@ -66,7 +66,7 @@ make package/luci-app-adguardhome/compile V=s
 | | |
 | :-- | :-- |
 | **内核管理** | 安装、更新或强制更新 AdGuard Home，实时输出日志；归档校验通过后才替换二进制。 |
-| **加速站回退** | 直连 GitHub 失败后走内置加速站（`gh-proxy.com`、`gh-proxy.tatalvpai.vip`、`ghfast.top`、`github.chenc.dev`、`g.z321.cc.cd`、`ghp.keleyaa.com`、`xsadwsd.kdns.fr`、`777.z321.cc.cd`、`git.yylx.win`、`gh.acmsz.top`、`gh.jjj.gv.uy`、`g.blfrp.cn`），自动测速选最快，界面上也可手动选择。 |
+| **加速站回退** | 直连 GitHub 失败后依次尝试 `gh-proxy.com`、`gh-proxy.tatalvpai.vip`、`ghfast.top`，界面上还可选择 OpenClash 的其它加速站点。 |
 | **DNS 重定向** | 无 / dnsmasq 上游 / 53 端口 DNAT / 53 端口替换，保存并应用即可切换。 |
 | **GFW 列表模式** | 无 / 上游 DNS 分流 / IPSET 分流，带状态显示与一键同步；每次写入都执行 `--check-config`。 |
 | **YAML 编辑器** | CodeMirror + 保存前校验，非法配置不会写入磁盘。 |

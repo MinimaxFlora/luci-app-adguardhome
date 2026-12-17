@@ -38,10 +38,9 @@ fi
 if ! uci -q get AdGuardHome.AdGuardHome.mirror >/dev/null 2>&1; then
 	um=$(uci -q get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
 	case "$um" in
-	"")	mirror=auto ;;
+	"")			mirror=auto ;;
 	"https://gh-proxy.com/")	mirror=gh-proxy ;;
-	"https://gh-proxy.tatalvpai.vip/gh-proxy/")	mirror=tatalvpai ;;
-	"https://ghfast.top/")	mirror=ghfast ;;
+	"https://ghfast.top/")		mirror=ghfast ;;
 	"https://github.chenc.dev/")	mirror=github.chenc.dev ;;
 	"https://g.z321.cc.cd/")	mirror=g.z321.cc.cd ;;
 	"https://ghp.keleyaa.com/")	mirror=ghp.keleyaa.com ;;
@@ -51,7 +50,6 @@ if ! uci -q get AdGuardHome.AdGuardHome.mirror >/dev/null 2>&1; then
 	"https://gh.acmsz.top/")	mirror=gh.acmsz.top ;;
 	"https://gh.jjj.gv.uy/")	mirror=gh.jjj.gv.uy ;;
 	"https://g.blfrp.cn/")	mirror=g.blfrp.cn ;;
-	"https://gh-proxy.tatalvpai.vip/")	mirror=tatalvpai ;;
 	*)			mirror=custom ;;
 	esac
 	uci set AdGuardHome.AdGuardHome.mirror="$mirror"
